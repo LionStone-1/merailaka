@@ -19,18 +19,12 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - uses: supabase/setup-cli@v1
-        with:
-          version: latest
-      - name: Download and validate source snapshot
+      - name: Refresh validated public snapshot
         env:
           KAUN_DATABASE_URL: ${{ secrets.KAUN_DATABASE_URL }}
           PGPASSWORD: ${{ secrets.KAUN_DATABASE_PASSWORD }}
+          NODE_EXTRA_CA_CERTS: /tmp/supabase-ca.crt
         run: |
           curl --fail --location --retry 3 --max-time 120 https://raw.githubusercontent.com/Vonter/blr-tenders-bids/main/data/tenders.parquet -o /tmp/tenders.parquet
-          node scripts/refresh-historical-tenders.mjs /tmp/tenders.parquet /tmp/tenders.sql
-      - name: Apply validated snapshot atomically
-        env:
-          KAUN_DATABASE_URL: ${{ secrets.KAUN_DATABASE_URL }}
-          PGPASSWORD: ${{ secrets.KAUN_DATABASE_PASSWORD }}
-        run: supabase db query --remote="$KAUN_DATABASE_URL" --file /tmp/tenders.sql --yes
+          curl --fail --location --retry 3 --max-time 30 https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt -o /tmp/supabase-ca.crt
+          node scripts/refresh-historical-tenders.mjs /tmp/tenders.parquet

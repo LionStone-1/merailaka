@@ -1,28 +1,28 @@
-import { readFileSync, writeFileSync } from "node:fs"
-import { spawnSync } from "node:child_process"
-import { readDataset, stageSql, swapSql } from "./adapters/blr-tenders-bids.mjs"
+import { readFileSync } from "node:fs"
+import pg from "pg"
+import { readDataset, liveState, planLoad, replaceRows, rematchContractors } from "./adapters/blr-tenders-bids.mjs"
 
-const input = process.argv[2]
-const output = process.argv[3]
-if (!input || !output) throw new Error("Usage: node scripts/refresh-historical-tenders.mjs input.parquet output.sql")
-const file = readFileSync(input)
-const dataset = await readDataset(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength))
-if (!dataset.rows.length) throw new Error("Empty snapshot")
-const state = spawnSync("supabase", ["db", "query", `--remote=${process.env.KAUN_DATABASE_URL || ""}`, "--read-only",
-  "select count(*)::int as count, max(dataset_generated_at) as generated_at from public.procurement_tenders;",
-  "--output", "json"], { encoding: "utf8" })
-if (state.status !== 0) throw new Error("Could not inspect the existing historical snapshot")
-const current = JSON.parse(state.stdout).rows[0]
-if (current.generated_at && new Date(current.generated_at) >= new Date(dataset.generatedAt)) {
-  writeFileSync(output, "SELECT 'Historical snapshot is current' AS status;")
-} else {
-  if (dataset.rows.length < Number(current.count) * 0.9) throw new Error("Snapshot unexpectedly shrank")
-  const statements = ["DO $civic_import$ BEGIN SET LOCAL statement_timeout='180s'; TRUNCATE public.procurement_tenders_staging;"]
-  for (let index = 0; index < dataset.rows.length; index += 500) {
-    statements.push(stageSql(dataset.rows.slice(index, index + 500)))
-  }
-  statements.push(swapSql().replace(/^BEGIN;\n/, "").replace(/COMMIT;$/, ""))
-  statements.push("TRUNCATE public.procurement_tenders_staging; END $civic_import$;")
-  writeFileSync(output, statements.join("\n"))
+if (!process.env.KAUN_DATABASE_URL || !process.env.PGPASSWORD) {
+  throw new Error("KAUN_DATABASE_URL and PGPASSWORD are required")
 }
-console.log(`Validated ${dataset.rows.length} historical tenders from ${dataset.generatedAt}`)
+const connection = new URL(process.env.KAUN_DATABASE_URL)
+connection.password = process.env.PGPASSWORD
+const client = new pg.Client({
+  connectionString: connection.toString(),
+  ssl: { rejectUnauthorized: true },
+  connectionTimeoutMillis: 30_000,
+})
+await client.connect()
+try {
+  await client.query("SET statement_timeout='180s'")
+  const file = readFileSync(process.argv[2])
+  const dataset = await readDataset(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength))
+  const query = async sql => (await client.query(sql)).rows
+  await client.query("SELECT pg_advisory_lock(20261201)")
+  const plan = planLoad({ generatedAt: dataset.generatedAt, count: dataset.rows.length }, await liveState(query))
+  if (plan.load) await replaceRows(query, dataset.rows)
+  if (plan.current) await rematchContractors(query, dataset.rows)
+  console.log(`Validated ${dataset.rows.length} historical tenders. ${plan.reason}`)
+} finally {
+  await client.end()
+}
