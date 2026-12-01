@@ -1,12 +1,12 @@
-# KAUN?
+# Merailaka
 
 **Pin a place. Know who's responsible.**
 
 Civic accountability for Indian cities — drop a pin anywhere in Bengaluru and instantly see your elected representative, who gets the contracts, how public money is spent, and what you can do about it.
 
-**[kaun.city](https://kaun.city)** — live for Bengaluru (369 current GBA wards across five corporations). Open source. City-agnostic architecture.
+**[Merailaka](https://merailaka.vercel.app)** is an independently operated deployment of [Kaun.city](https://kaun.city), with Bengaluru ward lookup and an India parliamentary constituency and project tracker. See [deployment status](DEPLOYMENT_STATUS.md) for available datasets and integrations.
 
-**[data.kaun.city](https://data.kaun.city)** — the civic data commons that powers kaun.city. Every source, methodology, and dataset used by the platform is documented here with citations, so anyone (journalists, researchers, citizens, other civic tech builders) can verify, reuse, or challenge the data.
+**[data.kaun.city](https://data.kaun.city)** is the upstream civic data commons.
 
 ---
 
@@ -29,7 +29,7 @@ Civic accountability for Indian cities — drop a pin anywhere in Bengaluru and 
 | **Citizen** | Demographics, infrastructure (road length, streetlights, schools, police/fire stations, clinics). Traffic signals + bus stops vs city average. Neighbourhood amenities (hospitals, pharmacies, ATMs, public toilets, EV charging, metro stations — from OSM). Water body health (pH, BOD, DO, coliform — from KSPCB). Road crashes. Air quality. Pothole complaints. Civic reports. Reddit community buzz. |
 | **Reach** | Civic agency helplines (GBA, BWSSB, BESCOM, BTP, BDA). Local offices (BESCOM division, police station, SRO). RTI draft generator for 5 civic issues. Service delivery performance (Sakala). Grievance trends. |
 
-**Ask Kaun** — AI assistant (GPT-4.1 mini by default, configurable with `OPENAI_ASK_KAUN_MODEL`) for Bengaluru civic records. Compare historical ward data, find who has the worst attendance, look up contractors, and check if someone is blacklisted.
+**Ask Merailaka** — AI assistant (Groq-hosted `openai/gpt-oss-20b` by default, configurable with `GROQ_ASK_KAUN_MODEL`) for Bengaluru civic records. Compare historical ward data, find who has the worst attendance, look up contractors, and check if someone is blacklisted.
 
 ---
 
@@ -74,13 +74,13 @@ All data is sourced from public records and open datasets.
 
 | Layer | Tech |
 |---|---|
-| Frontend — kaun.city | Next.js 15 + Leaflet.js + Tailwind CSS, hosted on Vercel |
+| Frontend — Merailaka | Next.js 16 + Leaflet.js + Tailwind CSS, hosted on Vercel |
 | Wiki — data.kaun.city | MkDocs Material, hosted on GitHub Pages |
 | Public JSON APIs | Next.js route handlers under `apps/web/app/api/data/*`, CORS-open, 1-hour cache |
 | Database | Supabase (PostgreSQL + PostGIS) |
-| AI | OpenAI GPT-4.1 mini by default (Ask Kaun tools) |
+| AI | Groq for Ask Merailaka and RTI drafting. Optional OpenAI web search for project research. |
 | DNS / Protection | Cloudflare (Bot Fight Mode + WAF) |
-| Monitoring | [kaun.city/status](https://kaun.city/status) |
+| Monitoring | [Merailaka status](https://merailaka.vercel.app/status) |
 
 No separate API server. The Next.js app talks directly to Supabase via PostgREST + RPC. The wiki is a static site built from `wiki/` and deployed on push to `master`.
 
@@ -128,8 +128,8 @@ scripts/
 ## Running Locally
 
 ```bash
-git clone https://github.com/kaun-city/kaun
-cd kaun/apps/web
+git clone https://github.com/LionStone-1/merailaka
+cd merailaka/apps/web
 cp .env.example .env.local
 # Fill in NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, OPENAI_API_KEY
 npm install
@@ -189,7 +189,7 @@ Kaun is designed to work for any Indian city. To add yours:
 4. **Adapters** — write one adapter per data portal your city has (see `scripts/adapters/kppp.mjs` as template) and add a GitHub Actions workflow to cron it
 5. **Wiki** — add a `wiki/docs/<your-city>/` folder documenting what data you have and where it came from
 
-Open a [City Request issue](https://github.com/kaun-city/kaun/issues/new?template=city-request.yml&labels=city-request) if you want to help bring Kaun to your city.
+Open a [City Request issue](https://github.com/kaun-city/kaun/issues/new?template=city-request.yml&labels=city-request) if you want to help bring Merailaka to your city.
 
 ---
 
