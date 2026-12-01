@@ -2,47 +2,58 @@
 
 Updated 1 December 2026.
 
-## Source and ownership
+## Ownership and release
 
-- The complete tracked tree was downloaded from [upstream commit 8c9a98eb00abcce8faaf14cbf69e24c6e6e0ceda](https://github.com/kaun-city/kaun/commit/8c9a98eb00abcce8faaf14cbf69e24c6e6e0ceda). GitHub reported a successful test check. The archive contains source history only as a pinned SHA, so this repository starts with an independent snapshot commit.
-- [LionStone-1/kaun](https://github.com/LionStone-1/kaun) is private. The MIT license and copyright notice are included. The app identifies itself as an independent deployment.
-- The upstream Vercel project link was removed. Upstream operations workflows are archived in `.github/upstream-workflows/`. The test workflow remains active. Treat archived workflows as templates and review all targets before enabling them.
-- Next.js serves both the frontend and backend from `apps/web` on Node 24. Both the Bengaluru and India surfaces remain in the tree. Deployed site URLs and Supabase settings come from the deployment environment.
+| Resource | Location |
+| --- | --- |
+| Public application | [kaun-pied.vercel.app](https://kaun-pied.vercel.app) |
+| Private source repository | [LionStone-1/kaun](https://github.com/LionStone-1/kaun) |
+| Vercel project | [cotra-ders-projects/kaun](https://vercel.com/cotra-ders-projects/kaun) |
+| Supabase Free, Mumbai | [uhfiiwbjaqgtdbffpkyu](https://supabase.com/dashboard/project/uhfiiwbjaqgtdbffpkyu) |
+| Upstream source | [8c9a98eb00abcce8faaf14cbf69e24c6e6e0ceda](https://github.com/kaun-city/kaun/commit/8c9a98eb00abcce8faaf14cbf69e24c6e6e0ceda) |
+
+The complete tracked source was imported from the pinned archive. Upstream CI passed at that commit. The archive preserves the tree and MIT attribution. Its Git commit history starts at the import. The app identifies itself as an independent deployment. The upstream Vercel project link was removed and original operational workflows are archived in `.github/upstream-workflows/`. The active workflows are the tests and the independently configured KPPP refresh.
+
+The production deployment uses Next.js on Node 24, project root `apps/web`, the default Vercel domain and owned environment settings. The authenticated CLI deployment works. Vercel’s private GitHub connection still rejected the repository after an access grant, and its build blocked the Git author identity, so releases have been staged and promoted from a clean source export via the authenticated Vercel CLI.
+
+## Database and imported records
+
+All 21 migrations applied, including the schema baseline, PostGIS 3.3.7, functions, indexes, RLS, distinct timestamps for the upstream November migrations, the report write restrictions and two photo buckets. PostGIS validation found zero invalid imported ward shapes after topology repair. The report submission server is the write path. An additional database trigger protects the Supabase-owned spatial reference table, whose catalog grants could not be revoked by the project role.
+
+| Dataset | Verified records |
+| --- | --- |
+| Current OpenCity/GBA ward boundaries | 369 across five corporations |
+| Historical Bengaluru ward boundaries | 243 |
+| National parliamentary constituency boundaries | 543 from the DataMeet and shijithpk sources in the upstream crosswalk |
+| Parliament roster | 789 current and historical member rows from Sansad, with 536 seats linked to a sitting MP at import |
+| Karnataka public procurement | 2,492 unique published tenders from 11 agencies at initial load |
+| Bengaluru MLA records | 26 source-linked Election Commission affidavit records via MyNeta |
+| Municipal budget | 1,379 coded BBMP budget estimate lines for 2019–20 and 2020–21 |
+| Source-cited Bengaluru civic project records | 6 seeded by the upstream migrations |
+
+The national loader left four roster rows without a verified constituency match. It reported that the PRS supplemental CSV lacked an expected column. Budget estimates are historical and do not represent actual disbursements. The KPPP import is a bounded snapshot of published notices with portal attribution. Historical award, contractor and work-order coverage is incomplete.
+
+OpenCity’s work-order download returned HTTP 403. IFMS established a session and then returned HTTP 500 for its public ward list. For production-only historical records, obtain a privacy-filtered export or source manifest from the [Kaun maintainers](https://github.com/kaun-city/kaun/issues). Request public work orders, derived contractor profiles, ward statistics, representative performance and office records with dataset redistribution terms and source URLs. Exclude citizen submissions, precise private report coordinates, votes, analytics and internal credentials. The [upstream data commons](https://data.kaun.city/) and `docs/data-sources.md` describe the original sources.
 
 ## Verification
 
 | Check | Result |
 | --- | --- |
-| Project tests on Node 24 | 883 passed, four skipped. Skips require a live database or external workbook. |
-| Production build | Passed on Node 24, including Next.js TypeScript checks. |
-| Web lint | Passed with 20 warnings and zero errors. |
-| Production npm audit | Zero reported advisories. |
-| Local HTTP checks | Home, India, Data, How it works, Status, health endpoint and GBA GeoJSON returned 200. |
-| Local error and permission checks | Invalid pin POST returned 400. Unauthenticated ingestion returned 401. Ask Kaun and report POSTs returned 503 without the production rate limiter. Ward API returned 500 without a database. |
-| Live maps, ward selection, location search and ward files | Map asset verified. Browser interaction and data-backed flows still need an owned database and deployment. |
-| Representatives, contractor profiles, work orders, tenders, spending and citizen reports | Code retained. Hosted records, writes, role boundaries, storage, moderation and mobile behavior remain unverified. |
-| AI and tools | Existing read tools and rate-limiter integration retained. Requires owned Supabase, Redis credentials and an OpenAI key. Paid tests are pending approval. |
+| Application | Public homepage and ward API return 200. The map rendered at 1280 px and 390 px without horizontal overflow. The local browser searched for Jayanagar East and selected corporation 4, ward 11. |
+| Civic APIs | Ward, spending and contractor APIs returned 200 on the database-backed deployment. Contractor coverage still depends on historical source ingestion. |
+| Spatial lookup | A deployed pin resolved to Tilak Nagara and its overlapping legacy ward, Byrasandra. |
+| Reporting and permissions | Redis is connected. Invalid submissions return 400 and unauthenticated admin requests return 401. Pending photos have a private bucket and approved photos have a public bucket. A production synthetic write was declined by automatic approval review, leaving actual submission and photo moderation unverified. |
+| AI | Ask Kaun uses the owned free Groq account and read-only civic tools. The earlier model request completed, and direct ward lookup now uses the matched database records for the answer. Other OpenAI-dependent automation and live research have no paid key. |
+| Local checks | 884 Node tests passed and four were skipped. Type checking and the Vercel production build passed. Web lint reported no errors. The production dependency audit reported zero advisories. |
 
-## Database and data
+## Maintenance
 
-- An owned Supabase project and deployment URL are pending. The Supabase CLI has no login session. Vercel rejected its saved session.
-- No migrations or data writes have run. The archive contains a public schema baseline, PostGIS setup, functions, indexes and RLS migrations. Two migrations shared the same CLI version. They now have distinct timestamps, with safe vote functions ordered before the migration that revokes their direct execution. This ordering has yet to run against PostgreSQL.
-- The GBA loader validated all 369 bundled ward shapes across five corporations in dry-run mode. A bounded KPPP adapter dry run fetched and deduplicated 2,492 published tenders across 11 agencies, preserving portal provenance. These rows were not imported.
-- The archive includes ward and constituency boundaries, crosswalks, budget files, property tax, public goods and selected India reference records. No government records were imported. Review file-level provenance before loading records. Keep the India fixture switch off in production.
-- Remaining data includes the historical work order and contractor corpus, representative and local office records, and additional ward and India time series. Use the source and adapter inventories in `docs/DATA_SOURCES.md`, `docs/data-sources.md`, `scripts/adapters/` and the [Kaun data commons](https://data.kaun.city/).
-- For production-only historical tables, ask the [upstream maintainers](https://github.com/kaun-city/kaun/issues) for an authorized, privacy-filtered export of public civic tables, with a source manifest and redistribution terms. Exclude user submissions, precise report coordinates, votes, analytics, private tokens and private DB credentials. The exclusion list for the upstream seed is in `docs/local-database.md`. Use original public sources for any tables an export cannot cover.
+1. Keep secrets in Vercel and GitHub encrypted settings. `apps/web/.env.example` lists the application settings. Groq uses `GROQ_API_KEY`. The free Vercel Marketplace Upstash resource provides `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Rotate credentials in the owning dashboards when needed.
+2. Rehearse new migrations against a disposable database, review `supabase db push --remote --dry-run` for the owned project, then apply and verify. The documented `db:sync` path requires an authorized privacy-filtered source and local Docker.
+3. The independent KPPP workflow refreshes on Sundays at 06:30 IST. Check its run logs and reconcile distinct tender counts and source dates. Use the original India and Bengaluru adapters, preserving source provenance, conflict keys and review queues.
+4. Run `npm test`, web lint and type checks before a release. While Git integration is unresolved, stage from a clean tracked-source export without a Git directory, using the local Vercel project link. Deploy with `vercel deploy --prod --skip-domain`. Verify the deployment, then promote with `vercel promote`. Restore automatic Git deployment after Vercel can see the private repository and authorize its committer.
+5. Review private pending reports through the authenticated moderation endpoints. Confirm the report and photo path with an authorized genuine submission before announcing that flow as verified.
 
-## Deployment and maintenance
+## Estimated costs
 
-1. Link the owned GitHub repository in Vercel with Next.js, Node 24 and project root `apps/web`. Use the default Vercel domain. Set `NEXT_PUBLIC_SITE_URL` to that origin before the production build.
-2. Rehearse migrations on an empty owned Supabase database with PostGIS, including `supabase db push --dry-run`. Verify anonymous and service-role grants, read-only public RPCs, rejection of unauthorized writes and spatial lookup. The report-photo bucket and its moderation permissions need separate verification because the schema baseline only exports `public`.
-3. Set owned Supabase URL and anon key using `apps/web/.env.example` as the template. Keep the service role key, Redis REST token, cron secret and OpenAI key in server-side environment settings. Reporting and AI normally require Upstash Redis in production.
-4. Load validated boundaries before ward-dependent records. Use adapter dry runs, then check row counts, conflict keys, dates and provenance on the owned database. Repoint archived refresh workflows to the owned services before scheduling them. Keep Telegram disabled until an owned bot is configured.
-5. Using the deployed URL, verify desktop and mobile interaction, ward and India dashboards, source-backed answers, public exports, reporting and moderation, authentication, error states and job retries. Schedule alerts only once production permissions and ingestion have been verified.
-6. Before subsequent releases, back up the owned database, rehearse migration changes and run `npm test`, web lint and the production build. Check freshness and sample source records after refreshes.
-
-## Estimated operating costs
-
-A low-traffic pilot may fit the Vercel, Supabase and Upstash free tiers if eligible and within quotas. Vercel Pro and Supabase Pro total about US$45 per month before overages. Supabase Free currently limits databases to 500 MB. The full ingestion footprint has yet to be measured. [Vercel pricing](https://vercel.com/pricing) [Supabase pricing](https://supabase.com/pricing) [Upstash pricing](https://upstash.com/pricing/redis)
-
-As an illustration, 1,000 GPT-4.1 mini requests averaging 4,000 input and 500 output tokens would cost about US$2.40 for model tokens. Multi-step calls, web search and report moderation can increase that cost. [GPT-4.1 mini pricing](https://developers.openai.com/api/docs/models/gpt-4.1-mini)
+The current deployment uses Vercel Hobby, Supabase Free, Upstash Free and a Groq free-tier key. Estimated baseline is US$0/month within applicable quotas. Vercel Pro and Supabase Pro together would start at about US$45/month before overages. No paid plan was enabled during setup. [Vercel pricing](https://vercel.com/pricing) [Supabase pricing](https://supabase.com/pricing) [Upstash pricing](https://upstash.com/pricing/redis) [Groq limits](https://console.groq.com/docs/rate-limits)

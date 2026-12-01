@@ -253,17 +253,33 @@ function makeTools(supabase: any) {
     }),
 
     find_ward: tool({
-      description: "Look up a ward by name to get its number, assembly constituency and zone. Use when the user mentions a ward you don't have in context.",
+      description: "Find current GBA wards and historical BBMP wards by name. Returns the boundary system with each ward.",
       inputSchema: zodSchema(z.object({
-        query: z.string().describe("Ward name or partial name to search"),
+        query: z.string().trim().min(1).max(80).describe("Ward name or part of a ward name"),
       })),
-      execute: async ({ query }): Promise<unknown> => {
-        const { data } = await supabase
-          .from("wards")
-          .select("ward_no, ward_name, assembly_constituency, zone")
-          .ilike("ward_name", `%${query}%`)
-          .limit(5)
-        return data ?? []
+      execute: async ({ query }) => {
+        const normalize = (value: string) => value.normalize("NFKC").toLocaleLowerCase("en-IN")
+          .replace(/[^\p{L}\p{N}]+/gu, " ").trim()
+        const term = normalize(query)
+        if (!term) return []
+        const pattern = `%${query.replace(/[%_\\]/g, "\\$&")}%`
+        const [current, historical] = await Promise.all([
+          supabase.from("gba_wards").select("gba_ward_no, gba_ward_name, gba_corporation, gba_ac")
+            .ilike("gba_ward_name", pattern).order("gba_ward_no").limit(20),
+          supabase.from("wards").select("ward_no, ward_name, assembly_constituency, zone")
+            .ilike("ward_name", pattern).order("ward_no").limit(20),
+        ])
+        const matches = (wardName: string) => ` ${normalize(wardName)} `.includes(` ${term} `)
+        return [
+          ...(current.data ?? []).filter((row: { gba_ward_name: string }) => matches(row.gba_ward_name))
+            .slice(0, 5).map((row: { gba_ward_name: string, gba_ward_no: number, gba_corporation: string }) => ({
+              ward_name: row.gba_ward_name, ward_no: row.gba_ward_no, boundary: row.gba_corporation,
+            })),
+          ...(historical.data ?? []).filter((row: { ward_name: string }) => matches(row.ward_name))
+            .slice(0, 5).map((row: { ward_name: string, ward_no: number }) => ({
+              ward_name: row.ward_name, ward_no: row.ward_no, boundary: "historical BBMP",
+            })),
+        ]
       },
     }),
 
@@ -360,7 +376,9 @@ export async function POST(req: Request) {
     const context = buildContext(ward_context)
 
     const model = process.env.GROQ_ASK_KAUN_MODEL?.trim() || "openai/gpt-oss-20b"
-    const { text } = await generateText({
+    const directWardLookup = /\bfind_ward\b|\b(?:find|look up|ward number)\b.*\bward\b/i.test(question)
+      && !/\b(?:compare|highest|lowest|contractor|spending)\b/i.test(question)
+    const { text, steps } = await generateText({
       model: createGroq({ apiKey })(model),
       providerOptions: model.startsWith("openai/gpt-oss-")
         ? { groq: { reasoningEffort: "low" } }
@@ -369,6 +387,9 @@ export async function POST(req: Request) {
       maxRetries: 0,
       tools: makeTools(supabase),
       stopWhen: stepCountIs(4),
+      prepareStep: ({ stepNumber }) => directWardLookup && stepNumber === 0
+        ? { toolChoice: { type: "tool", toolName: "find_ward" } }
+        : undefined,
       system: `You are Kaun, a civic accountability assistant for Bengaluru, India.
 You have current GBA ward identity plus explicitly-labelled estimates derived from historical 243-ward records. Never describe an historical estimate as a current-ward measurement.
 
@@ -399,17 +420,34 @@ Rules:
       prompt: `Current ward data:\n${context}\n\nQuestion: ${question}`,
     })
 
+    let answer = text
+    if (directWardLookup) {
+      const lookup = steps.flatMap(step => step.staticToolResults).find(result => result.toolName === "find_ward")
+      const matches = z.array(z.object({
+        ward_no: z.number(), ward_name: z.string(), boundary: z.string(),
+      })).safeParse(lookup?.output)
+      const historicalOnly = /\b(?:historical|legacy|old)\b/i.test(question)
+      const currentOnly = /\b(?:current|GBA)\b/i.test(question)
+      const rows = matches.success ? matches.data.filter(row =>
+        (!historicalOnly || row.boundary === "historical BBMP") &&
+        (!currentOnly || row.boundary !== "historical BBMP")) : []
+      answer = rows.length
+        ? `Ward records: ${rows.map(row => `${row.ward_name} (ward ${row.ward_no}, ${row.boundary})`).join(", ")}.`
+        : "I found no matching ward in Kaun’s records for those boundaries."
+
+    }
+
     const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
     if (serviceKey) {
       await createClient(url, serviceKey).from("ask_kaun_logs").insert({
         ward_no: ward_context.ward_no,
         ward_name: ward_context.ward_name,
         question: question.trim(),
-        answer: text,
+        answer,
       })
     }
 
-    return Response.json({ answer: text })
+    return Response.json({ answer })
   } catch (err: unknown) {
     if (APICallError.isInstance(err)) {
       console.error("Ask Kaun provider call failed:", err.statusCode ?? "unknown status")

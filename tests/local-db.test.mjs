@@ -84,6 +84,8 @@ test("rows inserted by migrations are never duplicated by the data seed", () => 
     // A statement ends at a semicolon that closes its line; prose values may contain semicolons.
     for (const insert of sql.match(/^INSERT INTO[\s\S]*?;$/gm) ?? []) {
       const table = qualified(insert.match(/^INSERT INTO ([\w."]+)/)[1])
+      // db:sync dumps only public; platform-owned schemas never enter the seed.
+      if (!table.startsWith("public.")) continue
       if (replayed.has(name)) {
         // Derived from rows the seed already holds and replayed after it loads,
         // so production's copies must stay in the seed and the insert must
