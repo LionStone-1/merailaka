@@ -62,7 +62,12 @@ function parseDate(s) {
 
 async function fetchPage(path, body, page) {
   const url = `${KPPP_BASE}/${path}?page=${page}&size=100&order-by-tender-publish=true`
-  const res = await fetch(url, { method: "POST", headers: HEADERS, body: JSON.stringify(body) })
+  const res = await fetch(url, {
+    method: "POST",
+    headers: HEADERS,
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(15_000),
+  })
   if (!res.ok) throw new Error(`KPPP ${path} page ${page}: ${res.status}`)
   const total = parseInt(res.headers.get("X-Total-Count") || "0", 10)
   const data = await res.json()
@@ -146,12 +151,14 @@ async function main() {
   // De-dupe by kppp_id with first-agency-wins since cross-agency overlap is rare.
   const byId = new Map()
   const perAgency = {}
+  let successfulCategories = 0
 
   for (const agency of AGENCIES) {
     perAgency[agency.name] = { fetched: 0, kept: 0 }
     for (const { path, category } of CATEGORIES) {
       try {
         const tenders = await scrapeCategory(path, category, agency, sinceDate)
+        successfulCategories++
         perAgency[agency.name].fetched += tenders.length
 
         for (const t of tenders) {
@@ -168,6 +175,8 @@ async function main() {
       }
     }
   }
+
+  if (!successfulCategories) throw new Error("KPPP could not be reached for any agency or category")
 
   const rows = Array.from(byId.values())
   console.log(`  Unique tenders to upsert: ${rows.length}`)

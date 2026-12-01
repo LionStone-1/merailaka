@@ -12,7 +12,7 @@ Updated 1 December 2026.
 | Supabase Free, Mumbai | [uhfiiwbjaqgtdbffpkyu](https://supabase.com/dashboard/project/uhfiiwbjaqgtdbffpkyu) |
 | Upstream source | [8c9a98eb00abcce8faaf14cbf69e24c6e6e0ceda](https://github.com/kaun-city/kaun/commit/8c9a98eb00abcce8faaf14cbf69e24c6e6e0ceda) |
 
-The complete tracked source was imported from the pinned archive. Upstream CI passed at that commit. The archive preserves the tree and MIT attribution. Its Git commit history starts at the import. The app identifies itself as an independent deployment. The upstream Vercel project link was removed and original operational workflows are archived in `.github/upstream-workflows/`. The active workflows are the tests and the independently configured KPPP refresh.
+The complete tracked source was imported from the pinned archive. Upstream CI passed at that commit. The archive preserves the tree and MIT attribution. Its Git commit history starts at the import. The app identifies itself as an independent deployment. The upstream Vercel project link was removed and original operational workflows are archived in `.github/upstream-workflows/`. The active workflows are the tests and a manually dispatched KPPP refresh.
 
 The production deployment uses Next.js on Node 24, project root `apps/web`, the default Vercel domain and owned environment settings. The authenticated CLI deployment works. Vercel’s private GitHub connection still rejected the repository after an access grant, and its build blocked the Git author identity, so releases have been staged and promoted from a clean source export via the authenticated Vercel CLI.
 
@@ -43,14 +43,14 @@ OpenCity’s work-order download returned HTTP 403. IFMS established a session a
 | Civic APIs | Ward, spending and contractor APIs returned 200 on the database-backed deployment. Contractor coverage still depends on historical source ingestion. |
 | Spatial lookup | A deployed pin resolved to Tilak Nagara and its overlapping legacy ward, Byrasandra. |
 | Reporting and permissions | Redis is connected. Invalid submissions return 400 and unauthenticated admin requests return 401. Pending photos have a private bucket and approved photos have a public bucket. A production synthetic write was declined by automatic approval review, leaving actual submission and photo moderation unverified. |
-| AI | Ask Kaun uses the owned free Groq account and read-only civic tools. The earlier model request completed, and direct ward lookup now uses the matched database records for the answer. Other OpenAI-dependent automation and live research have no paid key. |
-| Local checks | 884 Node tests passed and four were skipped. Type checking and the Vercel production build passed. Web lint reported no errors. The production dependency audit reported zero advisories. |
+| AI | Ask Kaun uses the owned free Groq account and read-only civic tools. The deployed assistant returned Jayanagar East, ward 11, South. This matched the spatial database record. Other OpenAI-dependent automation and live research have no paid key. |
+| Local checks | 884 Node tests passed and four were skipped. Type checking and the Vercel production build passed. Web lint reported no errors. The production dependency audit reported zero advisories. The release GitHub Actions CI passed. |
 
 ## Maintenance
 
 1. Keep secrets in Vercel and GitHub encrypted settings. `apps/web/.env.example` lists the application settings. Groq uses `GROQ_API_KEY`. The free Vercel Marketplace Upstash resource provides `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Rotate credentials in the owning dashboards when needed.
 2. Rehearse new migrations against a disposable database, review `supabase db push --remote --dry-run` for the owned project, then apply and verify. The documented `db:sync` path requires an authorized privacy-filtered source and local Docker.
-3. The independent KPPP workflow refreshes on Sundays at 06:30 IST. Check its run logs and reconcile distinct tender counts and source dates. Use the original India and Bengaluru adapters, preserving source provenance, conflict keys and review queues.
+3. KPPP imported successfully from the local terminal. The GitHub-hosted test runner failed to reach the portal and wrote zero rows, so scheduled dispatch is paused. Run the adapter from an authorized reachable environment, then reconcile distinct tender counts and source dates before enabling a schedule. Use the original India and Bengaluru adapters, preserving source provenance, conflict keys and review queues.
 4. Run `npm test`, web lint and type checks before a release. While Git integration is unresolved, stage from a clean tracked-source export without a Git directory, using the local Vercel project link. Deploy with `vercel deploy --prod --skip-domain`. Verify the deployment, then promote with `vercel promote`. Restore automatic Git deployment after Vercel can see the private repository and authorize its committer.
 5. Review private pending reports through the authenticated moderation endpoints. Confirm the report and photo path with an authorized genuine submission before announcing that flow as verified.
 

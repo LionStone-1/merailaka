@@ -1,8 +1,7 @@
 name: Refresh KPPP Tenders
 
 on:
-  schedule:
-    - cron: '0 1 * * 0'
+  # The hosted runner cannot reach KPPP. Test an authorized reachable runner before scheduling.
   workflow_dispatch:
 
 permissions:
