@@ -1,0 +1,43 @@
+{
+  "name": "kaun-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "3.0.118",
+    "@ai-sdk/openai": "3.0.104",
+    "@supabase/supabase-js": "2.112.4",
+    "@upstash/ratelimit": "^2.0.8",
+    "@upstash/redis": "1.38.3",
+    "@vercel/analytics": "^1.6.1",
+    "ai": "6.0.271",
+    "leaflet": "^1.9.4",
+    "next": "16.4.6",
+    "openai": "6.49.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "twitter-api-v2": "1.29.1"
+  },
+  "devDependencies": {
+    "@types/leaflet": "1.9.22",
+    "@types/node": "22.20.1",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.5",
+    "autoprefixer": "10.5.4",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "postcss": "8.5.26",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5"
+  }
+}

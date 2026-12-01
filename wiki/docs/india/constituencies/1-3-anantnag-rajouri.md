@@ -1,0 +1,162 @@
+# Anantnag-Rajouri — Lok Sabha, Jammu & Kashmir
+
+_`1-3` · अनंतनाग · General seat · 18 assembly segments_
+
+**[Open Anantnag-Rajouri on kaun.city →](https://kaun.city/india/c/1-3)** for the interactive view — the seat
+on the national map, the choropleth layers (declared cases, MPLADS utilization, attendance) and
+side-by-side comparison against any other seat.
+
+---
+
+## Identity
+
+| Field | Value |
+|---|---|
+| Kaun seat key | `1-3` |
+| State / UT | Jammu & Kashmir |
+| Seat number within the state | 3 |
+| Reservation | General (source: `2008-delimitation-order-table-b`) |
+| Name (Hindi) | अनंतनाग |
+| Former name | Anantnag |
+| Districts | Anantnag (31%), Punch (22%), Rajouri (18%), Kulgam (16%), Data Not Available (8%), Ramban (2%), Reasi (1%), Shupiyan (1%), Ganderbal (1%), Pulwama (0%) _(share of the seat's area by district, measured from polygon overlap — this state was re-delimited after 2008 and only the newer order's seat composition was transcribed, without district headings)_ |
+| Assembly segments | 18 |
+| Wikidata | [Q4751497](https://www.wikidata.org/wiki/Q4751497) |
+| Crosswalk verification | verified |
+| Boundary source | `shijithpk-2024` |
+
+_Reservation is shown only when it comes from the Delimitation Order. Kaun does not repeat the
+SC/ST flags published in boundary files and roster APIs, because both were checked and both
+undercount ST seats._
+
+---
+
+## Assembly segments
+
+18 assembly constituencies make up this Lok Sabha seat, as listed in Table B of the delimitation order in force for this state.
+
+| AC # | Assembly constituency | Reserved | District (per the Order) | Independent polygon check |
+|---:|---|---|---|---|
+| 36 | Zainapora | — | — | not testable |
+| 38 | D.H. Pora | — | — | not testable |
+| 39 | Kulgam | — | — | agrees |
+| 40 | Devsar | — | — | agrees |
+| 41 | Dooru | — | — | not testable |
+| 42 | Kokernag | ST | — | agrees |
+| 43 | Anantnag West | — | — | not testable |
+| 44 | Anantnag | — | — | agrees |
+| 45 | Srigufwara-Bijbehara | — | — | not testable |
+| 46 | Shangus-Anantnag East | — | — | not testable |
+| 47 | Pahalgam | — | — | agrees |
+| 84 | Nowshera | — | — | not testable |
+| 85 | Rajouri | ST | — | not testable |
+| 86 | Budhal | ST | — | not testable |
+| 87 | Thanamandi | ST | — | not testable |
+| 88 | Surankote | ST | — | agrees |
+| 89 | Poonch Haveli | — | — | agrees |
+| 90 | Mendhar | ST | — | agrees |
+
+_Independent check: 8 of 8 testable segments agree with the polygon geometry; 10 could not be tested. Where the text and the
+geometry disagree the order's text is the fixed point — the published AC boundaries predate the
+2008 delimitation in several states. Every disagreement is published rather than hidden; see the
+[crosswalk page](../pc-crosswalk.md)._
+
+---
+
+## Who holds this seat
+
+**Mian Altaf Ahmad** (Jammu and Kashmir National Conference) holds this seat.
+
+| Field | Value |
+|---|---|
+| Name | Mian Altaf Ahmad |
+| Party | Jammu and Kashmir National Conference (J&KNC) |
+| Term | LS18 |
+| Status | Sitting |
+| Terms served | 1 |
+| Age | 69 |
+| Gender | Male |
+| Official profile | [sansad.in](https://sansad.in/ls/members/biography/5781) |
+
+
+---
+
+## Declared record
+
+From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Kaun
+reproduces the declaration, it does not verify it.
+
+| Declared | Value |
+|---|---|
+| Election | LokSabha2024 |
+| Candidate as named on the affidavit | Mian Altaf Ahmad |
+| Pending criminal cases | none declared |
+| Total assets | ₹20.93 Cr |
+| Liabilities | — |
+| Education | Graduate Professional — L.L.B Bachelor of Law From Kashmir University in1980 |
+| Profession (self-declared) | Politics and Social Srevice |
+| Age at nomination | 66 |
+| Affidavit source | [myneta.info](https://myneta.info/LokSabha2024/candidate.php?candidate_id=4199) |
+
+
+---
+
+## In Parliament
+
+Components, not a score. Kaun publishes what Parliament records and does not compose it into a
+single ranking — attendance, questions and debates measure different things and a weighted
+average of them measures none of them.
+
+| Period | Sittings | Attended | Attendance | Questions | Debates | Private member bills | Committees |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 20/07/2026 to 13/08/2026 | 19 | 13 | 68.4% | — | — | — | — |
+| 01/12/2025 to 19/12/2025 | 15 | 15 | 100.0% | — | — | — | — |
+| 21/07/2025 to 21/08/2025 | 21 | 13 | 61.9% | — | 56 | — | — |
+| 31/01/2025 to 13/02/2025; 10/03/2025 to 04/04/2025 | 26 | 12 | 46.1% | — | 101 | — | — |
+| 25/11/2024 to 20/12/2024 | 20 | 12 | 60.0% | — | 176 | — | — |
+| 22/07/2024 to 09/08/2024 | 16 | 9 | 56.3% | — | 156 | — | — |
+| 24/06/2024 to 02/07/2024 | 8 | 7 | 87.5% | — | 55 | — | — |
+| Term to date (First Term) | — | — | 64.9% | 12 | 17 | 0 | — |
+
+_A dash is a value the source does not record. It is never a zero._
+
+---
+
+## Local area development funds (MPLADS)
+
+**MPLADS figures have not been loaded for this seat yet.** Each MP is entitled to recommend works
+worth ₹5 crore a year in their constituency; the allocation, the release and the unspent balance
+come from eSAKSHI (MoSPI) on a weekly cadence, and this section fills in once that pipeline has run.
+
+---
+
+## Central projects in Jammu & Kashmir
+
+MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
+
+The 6 projects in Jammu & Kashmir furthest above sanctioned cost, as of the Sep 2026 report.
+
+| Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
+|---|---|---:|---:|---:|---|---:|
+| [Pakal Dul [Drangdhuran] Hydroelectric Project, 1000 MW](https://kaun.city/india/projects/602525) | Ministry of Power | ₹8,112 Cr | ₹12,728 Cr | +₹4,616 Cr | 6 months earlier | 89% |
+| [Kiru HE Project](https://kaun.city/india/projects/602532) | Ministry of Power | ₹4,288 Cr | ₹5,409 Cr | +₹1,121 Cr | 3 months earlier | 92% |
+| [Delhi-Amritsar-Katra Expressway Phase-II Pkg-XV [Junction with Hiranagar Road near village Gurha Baildaran to Junction with Jammu Ring Road NH-244A near Jakh village from Km 468100 to Km 503250]](https://kaun.city/india/projects/618494) | Ministry of Road Transport & Highways | ₹2,715 Cr | ₹3,717 Cr | +₹1,002 Cr | 27 months later | 90% |
+| [AIIMS Kashmir at Awantipora Jammu & Kashmir](https://kaun.city/india/projects/701167) | Ministry of Health & Family Welfare | ₹1,828 Cr | ₹2,570 Cr | +₹742 Cr | 12 months later | 81% |
+| [Delhi-Amritsar-Katra Expressway Phase-II Pkg-XVI Existing Jakh Vijaypur-Kunjwani section of NH-44 including spur Connectivity to Jammu Airport NH-144A [Km 503500 to km 514500]](https://kaun.city/india/projects/618496) | Ministry of Road Transport & Highways | ₹1,822 Cr | ₹2,523 Cr | +₹701 Cr | 30 months later | 94% |
+| [Construction of twin tube tunnels on Jammu Kashmir Ring Road NH-244A Between Design Ch. 50600 to 51700 and design Ch. 53535 to 55700 on EPC mode under residual NHDP component of Bharatmala Pariyojna](https://kaun.city/india/projects/618549) | Ministry of Road Transport & Highways | ₹243 Cr | ₹732 Cr | +₹489 Cr | 18 months later | 84% |
+
+[All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=1)
+
+---
+
+## Sources
+
+| Dataset | Publisher | Notes |
+|---|---|---|
+| Seat identity and boundaries (543) | [DataMeet + shijithpk 2024 supplement](https://github.com/datameet/maps/tree/master/parliamentary-constituencies) | 2008 delimitation, with the 2022 J&K and 2023 Assam orders applied. Assam, J&K and Ladakh outlines were re-georeferenced from ECI press-note PDFs and are not survey-grade. |
+| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Kaun, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
+| MP roster — 18th Lok Sabha | [sansad.in (Lok Sabha Secretariat)](https://sansad.in) | sansad.in publishes constituency names with no seat number. Names resolve to a `pc_code` through an alias table and exact normalized matching only — never by similarity. |
+| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Kaun reproduces the declaration; it does not verify it. |
+| Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
+| Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
+
+_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._

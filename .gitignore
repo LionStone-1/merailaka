@@ -1,0 +1,34 @@
+.env
+.env.local
+__pycache__/
+*.pyc
+node_modules/
+.next/
+dist/
+.DS_Store
+*.log
+
+# Python venv
+.venv/
+venv/
+
+# Test files
+test_*.py
+*.py.bak
+
+# TypeScript incremental build artifacts
+*.tsbuildinfo
+
+# India loaders: dry-run reports + on-disk HTTP/PDF cache (scripts/india/)
+.artifacts/
+.cache/
+.claude/settings.local.json
+.mcp.json
+
+# Local Supabase clone: generated civic data and web credentials never commit.
+supabase/.local/
+
+# Deployment links are local to the owning account.
+.vercel/
+.env.*
+!.env.example

@@ -1,0 +1,155 @@
+# Banka — Lok Sabha, Bihar
+
+_`10-27` · बांका · General seat · 6 assembly segments_
+
+**[Open Banka on kaun.city →](https://kaun.city/india/c/10-27)** for the interactive view — the seat
+on the national map, the choropleth layers (declared cases, MPLADS utilization, attendance) and
+side-by-side comparison against any other seat.
+
+---
+
+## Identity
+
+| Field | Value |
+|---|---|
+| Kaun seat key | `10-27` |
+| State / UT | Bihar |
+| Seat number within the state | 27 |
+| Reservation | General (source: `2008-delimitation-order-table-b`) |
+| Name (Hindi) | बांका |
+| Districts | Bhagalpur; Banka |
+| Assembly segments | 6 |
+| Wikidata | [Q4856235](https://www.wikidata.org/wiki/Q4856235) |
+| Crosswalk verification | verified |
+| Boundary source | `datameet` |
+
+_Reservation is shown only when it comes from the Delimitation Order. Kaun does not repeat the
+SC/ST flags published in boundary files and roster APIs, because both were checked and both
+undercount ST seats._
+
+---
+
+## Assembly segments
+
+6 assembly constituencies make up this Lok Sabha seat, as listed in Table B of the delimitation order in force for this state.
+
+| AC # | Assembly constituency | Reserved | District (per the Order) | Independent polygon check |
+|---:|---|---|---|---|
+| 157 | Sultanganj | — | Bhagalpur | agrees |
+| 159 | Amarpur | — | Banka | agrees |
+| 160 | Dhoraiya | SC | Banka | not testable |
+| 161 | Banka | — | Banka | agrees |
+| 162 | Katoria | ST | Banka | agrees |
+| 163 | Belhar | — | Banka | agrees |
+
+_Independent check: 5 of 5 testable segments agree with the polygon geometry; 1 could not be tested. Where the text and the
+geometry disagree the order's text is the fixed point — the published AC boundaries predate the
+2008 delimitation in several states. Every disagreement is published rather than hidden; see the
+[crosswalk page](../pc-crosswalk.md)._
+
+---
+
+## Who holds this seat
+
+**Giridhari Yadav** (Janata Dal (United)) holds this seat.
+
+| Field | Value |
+|---|---|
+| Name | Giridhari Yadav |
+| Party | Janata Dal (United) (JD(U)) |
+| Term | LS18 |
+| Status | Sitting |
+| Terms served | 4 |
+| Age | 65 |
+| Gender | Male |
+| Profession | Agriculturist; SOCIAL WORKER |
+| Official profile | [sansad.in](https://sansad.in/ls/members/biography/3830) |
+
+
+---
+
+## Declared record
+
+From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Kaun
+reproduces the declaration, it does not verify it.
+
+| Declared | Value |
+|---|---|
+| Election | LokSabha2024 |
+| Candidate as named on the affidavit | Giridhari Yadav |
+| Pending criminal cases | none declared |
+| Total assets | ₹1.73 Cr |
+| Liabilities | ₹56.96 L |
+| Education | Post Graduate — M.A. History from Dr Harisinghgour university 1989, LLB from Bhagalpur university 1994 |
+| Profession (self-declared) | Salary and Allowances |
+| Age at nomination | 63 |
+| Affidavit source | [myneta.info](https://myneta.info/LokSabha2024/candidate.php?candidate_id=2229) |
+
+
+---
+
+## In Parliament
+
+Components, not a score. Kaun publishes what Parliament records and does not compose it into a
+single ranking — attendance, questions and debates measure different things and a weighted
+average of them measures none of them.
+
+| Period | Sittings | Attended | Attendance | Questions | Debates | Private member bills | Committees |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 20/07/2026 to 13/08/2026 | 19 | 14 | 73.7% | — | — | — | — |
+| 28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026 | 30 | 21 | 70.0% | — | — | — | — |
+| 01/12/2025 to 19/12/2025 | 15 | 13 | 86.7% | — | — | — | — |
+| 21/07/2025 to 21/08/2025 | 21 | 12 | 57.1% | — | 1 | — | — |
+| 31/01/2025 to 13/02/2025; 10/03/2025 to 04/04/2025 | 26 | 19 | 73.1% | — | 2 | — | — |
+| 25/11/2024 to 20/12/2024 | 20 | 16 | 80.0% | — | — | — | — |
+| 22/07/2024 to 09/08/2024 | 16 | 13 | 81.3% | — | — | — | — |
+| 24/06/2024 to 02/07/2024 | 8 | 7 | 87.5% | — | — | — | — |
+| Term to date (Fourth Term) | — | — | 74.7% | 128 | 3 | 0 | — |
+
+_A dash is a value the source does not record. It is never a zero._
+
+---
+
+## Local area development funds (MPLADS)
+
+| Source | Allocated | Spent | Unspent | Utilization | Works recommended | Sanctioned | Completed | As of |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| eSAKSHI (official) | ₹14.70 Cr | ₹11.78 Cr | ₹2.92 Cr | 80.1% | 124 | 99 | 96 | 2026-11-06 |
+
+_eSAKSHI is the official MPLADS portal and reports aggregates only. Where a second, unofficial
+row is present it is kept separate rather than merged, so every figure carries its own provenance._
+
+---
+
+## Central projects in Bihar
+
+MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
+
+The 6 projects in Bihar furthest above sanctioned cost, as of the Sep 2026 report.
+
+| Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
+|---|---|---:|---:|---:|---|---:|
+| [Hajipur-Sagauli via Vaishali 148.3 km](https://kaun.city/india/projects/705366) | Ministry of Railways | ₹2,067 Cr | ₹3,991 Cr | +₹1,924 Cr | 87 months later | 74% |
+| [Barauni Refinery Capacity Expansion from 6.0 to 9.0 MMTPA](https://kaun.city/india/projects/701324) | Ministry of Petroleum & Natural Gas | ₹14,810 Cr | ₹16,724 Cr | +₹1,914 Cr | 44 months later | 93% |
+| [Fatuah-Islampur incl. material modification for extension of new line from Neora to Daniawan Daniawan to Biharsharif Biharsharif to Barbigha Barbigha to Sheikhpura](https://kaun.city/india/projects/705373) | Ministry of Railways | ₹1,473 Cr | ₹3,259 Cr | +₹1,786 Cr | 29 months later | 95% |
+| [Araria-Supaul 92 km](https://kaun.city/india/projects/705368) | Ministry of Railways | ₹1,605 Cr | ₹2,621 Cr | +₹1,016 Cr | 34 months later | 40% |
+| [Bakhtiyarpur-Rajauli Pkg-III from km. 101.630 to km.152.520](https://kaun.city/india/projects/618862) | Ministry of Road Transport & Highways | ₹2,156 Cr | ₹3,047 Cr | +₹890 Cr | 28 months later | 99% |
+| [Khagaria-Kusheshwarsthan 44 km](https://kaun.city/india/projects/705364) | Ministry of Railways | ₹614 Cr | ₹1,384 Cr | +₹770 Cr | 95 months later | 51% |
+
+[All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=10)
+
+---
+
+## Sources
+
+| Dataset | Publisher | Notes |
+|---|---|---|
+| Seat identity and boundaries (543) | [DataMeet + shijithpk 2024 supplement](https://github.com/datameet/maps/tree/master/parliamentary-constituencies) | 2008 delimitation, with the 2022 J&K and 2023 Assam orders applied. Assam, J&K and Ladakh outlines were re-georeferenced from ECI press-note PDFs and are not survey-grade. |
+| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Kaun, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
+| MP roster — 18th Lok Sabha | [sansad.in (Lok Sabha Secretariat)](https://sansad.in) | sansad.in publishes constituency names with no seat number. Names resolve to a `pc_code` through an alias table and exact normalized matching only — never by similarity. |
+| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Kaun reproduces the declaration; it does not verify it. |
+| Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
+| MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
+| Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
+
+_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._

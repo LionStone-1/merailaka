@@ -1,0 +1,157 @@
+# Surat — Lok Sabha, Gujarat
+
+_`24-24` · सूरत · General seat · 7 assembly segments_
+
+**[Open Surat on kaun.city →](https://kaun.city/india/c/24-24)** for the interactive view — the seat
+on the national map, the choropleth layers (declared cases, MPLADS utilization, attendance) and
+side-by-side comparison against any other seat.
+
+---
+
+## Identity
+
+| Field | Value |
+|---|---|
+| Kaun seat key | `24-24` |
+| State / UT | Gujarat |
+| Seat number within the state | 24 |
+| Reservation | General (source: `2008-delimitation-order-table-b`) |
+| Name (Hindi) | सूरत |
+| Districts | Surat |
+| Assembly segments | 7 |
+| Wikidata | [Q7645435](https://www.wikidata.org/wiki/Q7645435) |
+| Crosswalk verification | verified |
+| Boundary source | `datameet` |
+
+_Reservation is shown only when it comes from the Delimitation Order. Kaun does not repeat the
+SC/ST flags published in boundary files and roster APIs, because both were checked and both
+undercount ST seats._
+
+---
+
+## Assembly segments
+
+7 assembly constituencies make up this Lok Sabha seat, as listed in Table B of the delimitation order in force for this state.
+
+| AC # | Assembly constituency | Reserved | District (per the Order) | Independent polygon check |
+|---:|---|---|---|---|
+| 155 | Olpad | — | Surat | agrees |
+| 159 | Surat East | — | Surat | agrees |
+| 160 | Surat North | — | Surat | not testable |
+| 161 | Varachha Road | — | Surat | not testable |
+| 162 | Karanj | — | Surat | not testable |
+| 166 | Katargam | — | Surat | not testable |
+| 167 | Surat West | — | Surat | not testable |
+
+_Independent check: 2 of 2 testable segments agree with the polygon geometry; 5 could not be tested. Where the text and the
+geometry disagree the order's text is the fixed point — the published AC boundaries predate the
+2008 delimitation in several states. Every disagreement is published rather than hidden; see the
+[crosswalk page](../pc-crosswalk.md)._
+
+---
+
+## Who holds this seat
+
+**Mukeshkumar Chandrakaant Dalal** (Bharatiya Janata Party) holds this seat.
+
+| Field | Value |
+|---|---|
+| Name | Mukeshkumar Chandrakaant Dalal |
+| Party | Bharatiya Janata Party (BJP) |
+| Term | LS18 |
+| Status | Sitting |
+| Terms served | 1 |
+| Age | 65 |
+| Gender | Male |
+| Profession | BUSINESSPERSON |
+| Official profile | [sansad.in](https://sansad.in/ls/members/biography/5574) |
+
+
+---
+
+## Declared record
+
+From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Kaun
+reproduces the declaration, it does not verify it.
+
+| Declared | Value |
+|---|---|
+| Election | LokSabha2024 |
+| Candidate as named on the affidavit | Mukeshkumar Chandrakaant Dalal |
+| Pending criminal cases | none declared |
+| Total assets | ₹17.80 Cr |
+| Liabilities | ₹1.80 Cr |
+| Education | Post Graduate — M.B.A. In 1995 from Veer Narmad South Gujarat University, LLB In 1988 from V.T. Choksi Law College, Veer Narmad South Gujarat University |
+| Profession (self-declared) | Textile (Clothing Industry) |
+| Age at nomination | 62 |
+| Affidavit source | [myneta.info](https://myneta.info/LokSabha2024/candidate.php?candidate_id=3783) |
+
+
+---
+
+## In Parliament
+
+Components, not a score. Kaun publishes what Parliament records and does not compose it into a
+single ranking — attendance, questions and debates measure different things and a weighted
+average of them measures none of them.
+
+| Period | Sittings | Attended | Attendance | Questions | Debates | Private member bills | Committees |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 20/07/2026 to 13/08/2026 | 19 | 19 | 100.0% | — | — | — | — |
+| 28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026 | 30 | 30 | 100.0% | — | — | — | — |
+| 01/12/2025 to 19/12/2025 | 15 | 15 | 100.0% | — | — | — | — |
+| 21/07/2025 to 21/08/2025 | 21 | 21 | 100.0% | — | 7 | — | — |
+| 21/07/2025 to 21/08/2025 | 21 | 21 | 100.0% | — | 7 | — | — |
+| 31/01/2025 to 13/02/2025; 10/03/2025 to 04/04/2025 | 26 | 26 | 100.0% | — | 204 | — | — |
+| 25/11/2024 to 20/12/2024 | 20 | 19 | 95.0% | — | 75 | — | — |
+| 22/07/2024 to 09/08/2024 | 16 | 15 | 93.8% | — | 32 | — | — |
+| 24/06/2024 to 02/07/2024 | 8 | 7 | 87.5% | — | — | — | — |
+| Term to date (First Term) | — | — | 99.3% | 203 | 28 | 0 | — |
+
+_A dash is a value the source does not record. It is never a zero._
+
+---
+
+## Local area development funds (MPLADS)
+
+| Source | Allocated | Spent | Unspent | Utilization | Works recommended | Sanctioned | Completed | As of |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| eSAKSHI (official) | ₹14.70 Cr | ₹4.30 Cr | ₹10.40 Cr | 29.3% | 234 | 180 | 110 | 2026-11-06 |
+
+_eSAKSHI is the official MPLADS portal and reports aggregates only. Where a second, unofficial
+row is present it is kept separate rather than merged, so every figure carries its own provenance._
+
+---
+
+## Central projects in Gujarat
+
+MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
+
+The 6 projects in Gujarat furthest above sanctioned cost, as of the Sep 2026 report.
+
+| Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
+|---|---|---:|---:|---:|---|---:|
+| [Sardar Sarovar Project](https://kaun.city/india/projects/701372) | Department of Water Resources, River Development & GR | ₹20,718 Cr | ₹33,413 Cr | +₹12,694 Cr | 99 months later | 94% |
+| [Vadodara Mumbai Expressway Kim to Ankleshwar Phase IA - Pkg V](https://kaun.city/india/projects/618463) | Ministry of Road Transport & Highways | ₹1,325 Cr | ₹2,807 Cr | +₹1,483 Cr | 62 months later | 91% |
+| [Barejadi Nandej Geratpur - Sanand - 4th line 38.20 km](https://kaun.city/india/projects/612072) | Ministry of Railways | ₹962 Cr | ₹2,403 Cr | +₹1,441 Cr | 16 months later | 25% |
+| [Bhuj-Naliya 101.35 km with extension from Naliya to Vayor 24.65 km](https://kaun.city/india/projects/706758) | Ministry of Railways | ₹322 Cr | ₹1,696 Cr | +₹1,374 Cr | 58 months later | 75% |
+| [National Maritime Heritage Complex [NMHC] Phase-I](https://kaun.city/india/projects/707215) | Ministry of Ports, Shipping and Waterways | ₹573 Cr | ₹1,238 Cr | +₹665 Cr | 2 months earlier | 82% |
+| [New BG line intersection 5 nos between Geratpur-Sanand & Botad-Ahmedabad 16.51 km PB29/NR/2022-23](https://kaun.city/india/projects/709813) | Ministry of Railways | ₹437 Cr | ₹1,067 Cr | +₹630 Cr | on original schedule | 22% |
+
+[All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=24)
+
+---
+
+## Sources
+
+| Dataset | Publisher | Notes |
+|---|---|---|
+| Seat identity and boundaries (543) | [DataMeet + shijithpk 2024 supplement](https://github.com/datameet/maps/tree/master/parliamentary-constituencies) | 2008 delimitation, with the 2022 J&K and 2023 Assam orders applied. Assam, J&K and Ladakh outlines were re-georeferenced from ECI press-note PDFs and are not survey-grade. |
+| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Kaun, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
+| MP roster — 18th Lok Sabha | [sansad.in (Lok Sabha Secretariat)](https://sansad.in) | sansad.in publishes constituency names with no seat number. Names resolve to a `pc_code` through an alias table and exact normalized matching only — never by similarity. |
+| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Kaun reproduces the declaration; it does not verify it. |
+| Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
+| MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
+| Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
+
+_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._

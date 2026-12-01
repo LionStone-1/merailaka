@@ -1,0 +1,92 @@
+{
+  "id": "bengaluru",
+  "name": "Bengaluru",
+  "aliases": ["Bangalore", "BLR", "BBMP"],
+  "country": "IN",
+  "state": "Karnataka",
+  "language_primary": "kn",
+  "language_secondary": "en",
+  "ward_count": 369,
+  "ward_boundary_source": "https://data.opencity.in/dataset/gba-wards-delimitation-2025/resource/9013d656-8051-4e2d-9648-46efd0d86d3d",
+  "ward_boundary_license": "Public Domain",
+
+  "agencies": {
+    "roads_local": {
+      "name": "Greater Bengaluru Authority",
+      "short": "GBA",
+      "formerly": "BBMP",
+      "helpline": "1533",
+      "website": "https://bbmp.gov.in",
+      "complaint_url": "https://bbmpgov.sahaaya.in",
+      "rti_address": "Public Information Officer, GBA Zonal Office, {zone}, Bengaluru"
+    },
+    "water": {
+      "name": "Bangalore Water Supply and Sewerage Board",
+      "short": "BWSSB",
+      "helpline": "1916",
+      "website": "https://bwssb.gov.in",
+      "complaint_url": "https://bwssb.gov.in/content/complaints",
+      "rti_address": "Public Information Officer, BWSSB, Cauvery Bhavan, Bengaluru - 560009"
+    },
+    "electricity": {
+      "name": "Bangalore Electricity Supply Company",
+      "short": "BESCOM",
+      "helpline": "1912",
+      "website": "https://bescom.karnataka.gov.in",
+      "complaint_url": "https://bescom.karnataka.gov.in/page/Online-Services/Complaint/en",
+      "rti_address": "Public Information Officer, BESCOM, K.R. Circle, Bengaluru - 560001"
+    },
+    "traffic": {
+      "name": "Bengaluru Traffic Police",
+      "short": "BTP",
+      "helpline": "103",
+      "website": "https://ksp.karnataka.gov.in",
+      "complaint_url": "https://ksp.karnataka.gov.in/page/Citizen-Services/Grievance/en",
+      "rti_address": "Public Information Officer, DCP Traffic, Bengaluru City Police"
+    },
+    "roads_arterial": {
+      "name": "Bangalore Development Authority",
+      "short": "BDA",
+      "helpline": null,
+      "website": "https://bda.karnataka.gov.in",
+      "complaint_url": "https://bda.karnataka.gov.in",
+      "rti_address": "Public Information Officer, BDA, T.T. Nagar, Bengaluru - 560032"
+    }
+  },
+
+  "jurisdiction_resolver": {
+    "pothole": "roads_local",
+    "road_repair": "roads_local",
+    "footpath": "roads_local",
+    "streetlight": "roads_local",
+    "garbage": "roads_local",
+    "park": "roads_local",
+    "drain_stormwater": "roads_local",
+    "water_supply": "water",
+    "sewage": "water",
+    "electricity": "electricity",
+    "traffic_signal": "traffic",
+    "road_arterial": "roads_arterial"
+  },
+
+  "tender_sources": [
+    {
+      "name": "KPPP",
+      "url": "https://kppp.karnataka.gov.in",
+      "api": "https://kppp.karnataka.gov.in/supplier-registration-service/v1/api/portal-service/works/search-eproc-tenders",
+      "ward_extraction": "regex",
+      "notes": "Undocumented REST API. Ward number extractable from tender title ~65% of time."
+    }
+  ],
+
+  "rti": {
+    "fee_inr": 10,
+    "fee_bpl": 0,
+    "response_days": 30,
+    "first_appeal_days": 30,
+    "portal": null,
+    "notes": "Karnataka state govt bodies. Fee via IPO/DD/Court fee stamp. No online portal for state-level RTI."
+  },
+
+  "data_notes": "Current map: final 369 GBA wards across five city corporations, including December 2025 ward-name updates. Historical ward-level records remain keyed to the earlier 243-ward BBMP system and are resolved by location; they must not be joined by ward number alone. Officer directory not publicly available — requires RTI or manual compilation."
+}

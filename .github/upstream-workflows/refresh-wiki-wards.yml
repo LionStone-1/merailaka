@@ -1,0 +1,75 @@
+name: Refresh Wiki Ward Pages
+
+on:
+  schedule:
+    # Sundays 03:00 UTC (8:30am IST) — after refresh-kppp Sunday 01:00 and
+    # refresh-pulse daily, so the ward pages reflect the freshest weekly data.
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+
+      - name: Regenerate ward pages
+        run: node scripts/generate-wiki/ward-index.mjs
+
+      - name: Open PR if content changed
+        env:
+          # See refresh-india-wiki.yml for why this is not GITHUB_TOKEN.
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BOT_TOKEN: ${{ secrets.KAUN_BOT_TOKEN }}
+          HAVE_BOT_TOKEN: ${{ secrets.KAUN_BOT_TOKEN != '' }}
+        run: |
+          git config user.name "bharatnyusta"
+          git config user.email "bharatnyusta@users.noreply.github.com"
+          if git diff --quiet --exit-code -- \
+              wiki/docs/bengaluru/wards/ \
+              wiki/docs/bengaluru/work-orders.md; then
+            echo "No ward data changes; skipping PR."
+            exit 0
+          fi
+
+          BRANCH="auto/wiki-wards-$(date -u +%Y-%m-%d)"
+          # If the branch already exists (same-day re-run), suffix with epoch.
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            BRANCH="${BRANCH}-$(date -u +%H%M%S)"
+          fi
+
+          git checkout -b "$BRANCH"
+          git add wiki/docs/bengaluru/wards/ wiki/docs/bengaluru/work-orders.md
+          git commit -m "wiki: auto-refresh ward pages from public APIs (scheduled by refresh-wiki-wards)"
+          git push -u origin "$BRANCH"
+
+          STATS=$(git diff --shortstat master -- \
+            wiki/docs/bengaluru/wards/ \
+            wiki/docs/bengaluru/work-orders.md | xargs)
+          gh pr create \
+            --title "wiki: auto-refresh ward pages ($(date -u +%Y-%m-%d))" \
+            --body "Scheduled refresh by \`refresh-wiki-wards\` workflow. Pulls from the kaun.city public APIs; pushes only if content actually changed. $STATS."
+
+          # Two identities on purpose. The PR is opened by GITHUB_TOKEN, so its
+          # author is github-actions[bot]; KAUN_BOT_TOKEN (a PAT owned by the org
+          # admin) then approves and merges it. Opening it with the PAT instead
+          # makes the admin the author, and nobody may approve their own PR — the
+          # ruleset's one-review rule then blocks the very merge the PAT is there
+          # to perform. Generated content, reproducible by re-running: the review
+          # records who stands behind the automation, not a line-by-line read.
+          if [ "$HAVE_BOT_TOKEN" = "true" ]; then
+            GH_TOKEN="$BOT_TOKEN" gh pr review "$BRANCH" --approve \
+              --body "Approved by the scheduled refresh: generated content, reproducible by re-running the workflow."
+            GH_TOKEN="$BOT_TOKEN" gh pr merge "$BRANCH" --squash --delete-branch
+          else
+            echo "::notice::KAUN_BOT_TOKEN is not set - PR opened but left for a manual merge."
+          fi

@@ -1,0 +1,116 @@
+site_name: Civic Data Commons
+site_description: Open knowledge base for Indian civic data — contractors, findings, RTI responses, data sources
+site_url: https://data.kaun.city
+repo_url: https://github.com/kaun-city/kaun
+repo_name: kaun-city/kaun
+edit_uri: edit/master/wiki/docs/
+docs_dir: docs
+
+theme:
+  name: material
+  font:
+    text: Inter
+    code: JetBrains Mono
+  # Signal on Paper, the same single light scheme as kaun.city. One mapping
+  # (not a list) means no scheme toggle; "custom" hands every colour to
+  # stylesheets/extra.css, which mirrors apps/web/lib/design-tokens.ts.
+  palette:
+    scheme: default
+    primary: custom
+    accent: custom
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+    - content.action.view
+  icon:
+    repo: fontawesome/brands/github
+    edit: material/pencil
+    view: material/eye
+
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - Home: index.md
+  - Bengaluru:
+    - Overview: bengaluru/index.md
+    - Contractors:
+      - Overview: bengaluru/contractors/index.md
+      - KRIDL: bengaluru/contractors/kridl.md
+      - Add new contractor: bengaluru/contractors/_template.md
+    - Findings:
+      - Overview: bengaluru/findings/index.md
+      - Ghost Workers Scam (Rs 934 Cr): bengaluru/findings/ghost-workers-scam.md
+      - KRIDL 4(g) Exemption (Rs 4,700 Cr): bengaluru/findings/kridl-4g-exemption.md
+      - Add new finding: bengaluru/findings/_template.md
+    - Civic Projects:
+      - Overview: bengaluru/projects/index.md
+      - Varthur–Gunjur Road: bengaluru/projects/varthur-gunjur-road.md
+      - Ejipura Flyover: bengaluru/projects/ejipura-kendriya-sadan-flyover.md
+      - ORR Metro (Phase 2A): bengaluru/projects/namma-metro-phase-2a-orr.md
+      - Mallige Line (Suburban Rail): bengaluru/projects/bsrp-corridor-2-mallige-line.md
+      - Peripheral Ring Road: bengaluru/projects/peripheral-ring-road-bengaluru-business-corridor.md
+      - Cauvery Stage V: bengaluru/projects/cauvery-water-supply-scheme-stage-v.md
+    - Data Sources:
+      - BBMP IFMS: bengaluru/sources/bbmp-ifms.md
+      - blr-tenders-bids (tender awards): bengaluru/sources/blr-tenders-bids.md
+      - KPPP: bengaluru/sources/kppp.md
+      - OpenCity.in: bengaluru/sources/opencity.md
+    - Wards:
+      - Current 369 + historical 243: bengaluru/wards/index.md
+      - Add ward info: bengaluru/wards/_template.md
+    - Ward Crosswalks (225/198↔243): bengaluru/ward-crosswalk.md
+    - Work Orders (city-wide): bengaluru/work-orders.md
+    - RTI Responses:
+      - Upload RTI: bengaluru/rti-responses/_template.md
+  - India:
+    - Constituencies (all 543): india/constituencies/index.md
+    - Central Projects (overruns): india/projects.md
+    - PC Crosswalk (543 seats ↔ ACs): india/pc-crosswalk.md
+    - Live India map ↗: https://kaun.city/india
+  - Pan-India Sources: sources/index.md
+  - About:
+    - Partners & Contributors: about/partners.md
+    - API Reference: about/api.md
+    - Contributing: about/contributing.md
+  # The wiki is the reference half of Kaun; the interactive map and per-seat
+  # pages are the other half. A top-level nav entry with an absolute URL renders
+  # as a header tab under navigation.tabs, so the live app is one click away
+  # from every page here — the same direction the generated pages link in.
+  - kaun.city ↗: https://kaun.city
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - footnotes
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - toc:
+      permalink: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/kaun-city/kaun
+    - icon: material/web
+      link: https://kaun.city
+  generator: false
+
+copyright: |
+  &copy; 2026 kaun.city &middot; Data is public; wiki content is
+  <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
