@@ -81,7 +81,7 @@ export function sessionEndDate(label: string | null | undefined): string | null 
  * Has this session finished sitting as of `todayIso` ("yyyy-mm-dd")?
  *
  * Deliberately conservative: an unparseable or absent label answers false. A
- * session Hisab cannot date is one Hisab cannot certify as complete, and the
+ * session Merailaka cannot date is one Merailaka cannot certify as complete, and the
  * cost of being wrong here is publishing a part-figure as a finished one.
  */
 export function isSessionComplete(row: MpActivity, todayIso: string): boolean {

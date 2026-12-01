@@ -2,7 +2,7 @@ import type { NextConfig } from "next"
 import { DB_PROXY_PATH, publicSupabaseConfig } from "./lib/supabase-config"
 
 /**
- * The two committed map assets are the largest things Hisab serves and the
+ * The two committed map assets are the largest things Merailaka serves and the
  * slowest-changing: 1.4 MB of parliamentary constituency outlines that move
  * when a delimitation does, and 156 KB of ward crosswalk that moves when the
  * crosswalk is rebuilt. Both are otherwise served with `max-age=0,

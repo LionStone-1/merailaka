@@ -81,7 +81,7 @@ const DATA_SOURCES = [
   { name: "Rep Report Cards", records: "28 MLAs", period: "2018-23 term", source: "CIVIC Bengaluru via opencity.in", url: "https://opencity.in" },
   { name: "Current Ward Boundaries", records: "369 wards / 5 corporations", period: "Final, Dec 2025", source: "OpenCity (GBA delimitation)", url: "https://data.opencity.in/dataset/gba-wards-delimitation-2025" },
   { name: "Historical Data Boundaries", records: "243 wards", period: "2022 delimitation", source: "DataMeet", url: "https://github.com/datameet" },
-  { name: "Ward Crosswalk (225↔243)", records: "225 wards", period: "v2023f-2026.05", source: "Hisab-derived (opencity KML + datameet)", url: "https://data.kaun.city/bengaluru/ward-crosswalk/" },
+  { name: "Ward Crosswalk (225↔243)", records: "225 wards", period: "v2023f-2026.05", source: "Merailaka-derived (opencity KML + datameet)", url: "https://data.kaun.city/bengaluru/ward-crosswalk/" },
   { name: "Traffic Signals", records: "Per ward", period: "2026", source: "OpenStreetMap Overpass API", url: "https://openstreetmap.org" },
   { name: "Bus Stops + Routes", records: "Per ward", period: "2026", source: "BMTC via opencity.in", url: "https://data.opencity.in" },
   { name: "Ward Spending", records: "198 wards", period: "2018-2023", source: "BBMP work orders categorised", url: "https://data.opencity.in/dataset/bbmp-work-orders-categorised-2018-2023" },
@@ -170,7 +170,7 @@ export default function DataCatalog() {
         <section className="mb-12">
           <h2 className={SECTION_LABEL}>Bulk Datasets</h2>
           <div className="bg-paper border border-ink/15 p-5">
-            <p className="text-ink text-sm font-semibold">Hisab Ward Crosswalk — BBMP-Final-2023 (225) ↔ KGIS/DataMeet (243)</p>
+            <p className="text-ink text-sm font-semibold">Merailaka Ward Crosswalk — BBMP-Final-2023 (225) ↔ KGIS/DataMeet (243)</p>
             <p className="text-ink/75 text-sm leading-relaxed mt-1">
               The first public correspondence between BBMP&apos;s 225-ward delimitation (used for work
               orders, payments and tenders) and the historical 243-ward data layer. The public map now

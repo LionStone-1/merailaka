@@ -13,7 +13,7 @@ export interface CityFeatures {
    * non-Bengaluru calls. The RPC functions need a matching parameter added
    * in SQL when a second city's data lands in those tables.
    *
-   * Ask Hisab (askKaun flag) is separately gated because its tools and
+   * Ask Merailaka (askKaun flag) is separately gated because its tools and
    * system prompt are Bengaluru-specific and need per-city adaptation.
    */
   workOrders: boolean

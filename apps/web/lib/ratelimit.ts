@@ -48,7 +48,7 @@ export function makeResearchSubmissionLimiter() {
 // ---------------------------------------------------------------------------
 // Live project research runs a paid OpenAI web search (about $10 per 1,000
 // searches, plus model tokens; one answer can run several searches). Two daily
-// caps bound that spend. Only live searches count: answers from Hisab's record,
+// caps bound that spend. Only live searches count: answers from Merailaka's record,
 // reviewed research and the research cache are free. Windows are fixed UTC
 // days, so both caps reset at 05:30 IST.
 // ---------------------------------------------------------------------------
@@ -59,7 +59,7 @@ export const RESEARCH_SEARCHES_PER_IP_PER_DAY = 5
 /** Live research searches all visitors together may start per day: a hard ceiling of a few dollars a day. */
 export const RESEARCH_SEARCHES_PER_DAY = 200
 
-/** Per-IP daily bucket for live research searches, separate from Ask Hisab's per-minute AI bucket. */
+/** Per-IP daily bucket for live research searches, separate from Ask Merailaka's per-minute AI bucket. */
 export function makeResearchSearchLimiter() {
   return new Ratelimit({
     redis: makeRedis(),
@@ -86,8 +86,8 @@ function researchLimitResponse(scope: "visitor" | "desk", reset: number): Respon
   const hours = Math.max(Math.ceil(seconds / 3600), 1)
   const reopens = `New searches reopen in about ${hours} ${hours === 1 ? "hour" : "hours"}.`
   const error = scope === "visitor"
-    ? `You’ve reached today’s limit of ${RESEARCH_SEARCHES_PER_IP_PER_DAY} new web searches. Questions Hisab has already answered still work. ${reopens}`
-    : `The research desk has reached today’s limit for new web searches. Questions Hisab has already answered still work. ${reopens}`
+    ? `You’ve reached today’s limit of ${RESEARCH_SEARCHES_PER_IP_PER_DAY} new web searches. Questions Merailaka has already answered still work. ${reopens}`
+    : `The research desk has reached today’s limit for new web searches. Questions Merailaka has already answered still work. ${reopens}`
   return Response.json(
     { error, code: "RESEARCH_SEARCH_LIMIT" },
     { status: 429, headers: { "Retry-After": String(seconds), "X-RateLimit-Reset": String(reset) } },

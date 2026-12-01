@@ -2,16 +2,16 @@ import Link from "next/link"
 import { surfaceLinks, type SurfaceId } from "@/lib/host-routing"
 
 /**
- * SurfaceSwitcher — the one control that says which Hisab you are looking at.
+ * SurfaceSwitcher — the one control that says which Merailaka you are looking at.
  *
- * Hisab is a family of surfaces: the national India layer, a city site, and the
+ * Merailaka is a family of surfaces: the national India layer, a city site, and the
  * open-data wiki. They are three deploys' worth of different chrome, so without
  * a shared marker a visitor who follows a constituency link has no way to tell
  * they are still on the same project. This renders on every one of them, in the
  * same order, with the same words.
  *
  * A segmented pill, not a dropdown: three destinations do not earn a menu, and
- * a menu costs a tap on the phones that are most of Hisab's traffic. It renders
+ * a menu costs a tap on the phones that are most of Merailaka's traffic. It renders
  * inside PageHeader on every page, beside the wordmark.
  *
  * Every href comes from surfaceLinks() in lib/host-routing.ts, which is pure and
@@ -57,7 +57,7 @@ export function SurfaceSwitcher({
 
   return (
     <nav
-      aria-label="Hisab surfaces"
+      aria-label="Merailaka surfaces"
       className={`inline-flex items-stretch shrink-0 overflow-hidden border border-ink/55 divide-x divide-ink/15 bg-paper
         ${variant === "overlay" ? "pointer-events-auto" : ""}
         ${className}`}

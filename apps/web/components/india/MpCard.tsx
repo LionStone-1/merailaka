@@ -145,7 +145,7 @@ export function MpCard({ mp, affidavit, affidavitFiledByPredecessor = false }: {
           <p className="text-ink/60 text-xs mt-1 leading-snug">
             MyNeta numbers its constituencies its own way and shares no identifier with the parliamentary
             roster, so an affidavit is only published here once its seat is confirmed and reviewed. Until
-            then Hisab shows nothing rather than a guess.
+            then Merailaka shows nothing rather than a guess.
           </p>
         </div>
       )}

@@ -1,5 +1,5 @@
 /**
- * Signal on Paper — the single source of Hisab's colours.
+ * Signal on Paper — the single source of Merailaka's colours.
  *
  * Tailwind reads these (tailwind.config.ts), and code that cannot use classes
  * (Leaflet markers, OG images, icons) imports them directly. globals.css

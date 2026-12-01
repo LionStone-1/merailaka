@@ -72,3 +72,7 @@ Imported the upstream platform's publicly readable national civic records throug
 ## Hisab branding
 
 The independently operated application is now named Hisab. Visible labels, social previews and page metadata use Hisab. The existing hosting addresses and upstream MIT attribution are retained.
+
+## Merailaka branding
+
+The application is now named Merailaka. Visible labels, page metadata and social previews use the new name.

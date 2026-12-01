@@ -44,7 +44,7 @@ export function OgWordmark({ scale = 1 }: { scale?: number }) {
         fontSize: `${34 * scale}px`,
         fontWeight: 700,
         letterSpacing: "-1px",
-      }}>Hisab</span>
+      }}>Merailaka</span>
       <span style={{
         color: ACCENT,
         fontSize: `${38 * scale}px`,

@@ -4,7 +4,7 @@ import { BackLink, PageHeader } from "@/components/shared/PageHeader"
 import { CIVIC_PROJECTS, isBehindSchedule, projectWardLabels, type CivicProject } from "@/lib/civic-projects"
 
 export const metadata: Metadata = {
-  title: "Project records — Bengaluru | Hisab",
+  title: "Project records — Bengaluru | Merailaka",
   description: "Public records of multi-ward civic projects in Bengaluru: status, deadline and cost history, and open accountability gaps, each with its sources.",
 }
 

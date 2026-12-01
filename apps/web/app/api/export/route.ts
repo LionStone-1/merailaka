@@ -52,7 +52,7 @@ export async function GET(req: Request) {
         ...rest,
       }))
       return csvResponse(rows, "kaun-ward-spending-bbmp198.csv", [
-        `"# Ward numbers in this file are BBMP's 198-ward map (2010 delimitation), not DataMeet-243 or current GBA wards. Do not join them to other Hisab ward numbers; use the crosswalk: ${WARD_CROSSWALK_PAGE}"`,
+        `"# Ward numbers in this file are BBMP's 198-ward map (2010 delimitation), not DataMeet-243 or current GBA wards. Do not join them to other Merailaka ward numbers; use the crosswalk: ${WARD_CROSSWALK_PAGE}"`,
       ])
     }
 
@@ -122,7 +122,7 @@ export async function GET(req: Request) {
       const crashes = crashesRes.data ?? []
       const airQuality = airRes.data ?? []
       // Count work orders per ward using bbmp_ward_no (DataMeet-243, from the
-      // Hisab ward crosswalk). Skip city-wide / unmapped rows so they don't
+      // Merailaka ward crosswalk). Skip city-wide / unmapped rows so they don't
       // inflate a ward. Defensive fallback to raw ward_no pre-backfill.
       const woCountMap = new Map<number, number>()
       for (const wo of workOrderRes.data ?? []) {

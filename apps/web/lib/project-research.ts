@@ -202,7 +202,7 @@ export function projectQuestionSimilarity(first: string, second: string): number
 // A topic word alone is never enough. A question that names a politician,
 // party, or a person, place, company or project absent from the record is out
 // of scope even when it also uses project words: politicians' records belong
-// to other parts of Hisab, not to this desk.
+// to other parts of Merailaka, not to this desk.
 // ---------------------------------------------------------------------------
 
 const OFF_TOPIC_REASON = "Ask about this project’s work, agency, contractor, cost, deadlines, land, court record or public documents."
@@ -465,7 +465,7 @@ function namesSomeoneElse(project: CivicProject, question: string, spaced: strin
 export function assessProjectQuestion(project: CivicProject, question: string): { relevant: boolean; reason?: string } {
   const normalized = normalizeProjectQuestion(question)
   if (PROMPT_ATTACK_PHRASES.some(phrase => normalized.includes(phrase))) {
-    return { relevant: false, reason: "Ask about the project itself—not Hisab’s instructions or system." }
+    return { relevant: false, reason: "Ask about the project itself—not Merailaka’s instructions or system." }
   }
   if (OUT_OF_SCOPE_PHRASES.some(phrase => normalized.includes(phrase))) {
     return { relevant: false, reason: "That request is outside this civic research desk." }
@@ -617,7 +617,7 @@ function recordSentence(record: CivicProjectRecord): string {
 }
 
 /**
- * Answer from Hisab's own record only when the question is in scope, is not
+ * Answer from Merailaka's own record only when the question is in scope, is not
  * about a person, and matches exactly one record topic better than any other.
  * Anything less clear goes on to cached research or a live search.
  */
@@ -661,7 +661,7 @@ export function findAnswerInProjectRecord(project: CivicProject, question: strin
   if (statements.length === 0) return null
 
   return {
-    answer: `Hisab’s existing record already addresses this.\n\n${statements.join("\n\n")}\n\nRecord last reviewed ${project.latestAsOf}.`,
+    answer: `Merailaka’s existing record already addresses this.\n\n${statements.join("\n\n")}\n\nRecord last reviewed ${project.latestAsOf}.`,
     sources,
     searched_at: project.latestAsOf,
     can_submit: false,

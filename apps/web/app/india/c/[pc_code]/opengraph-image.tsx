@@ -39,7 +39,7 @@ import type { MpActivity } from "@/lib/india/types"
 
 export const size = OG_SIZE
 export const contentType = "image/png"
-export const alt = "Hisab — who holds this Lok Sabha seat and what they declared"
+export const alt = "Merailaka — who holds this Lok Sabha seat and what they declared"
 
 /** Hourly. The underlying rows move when a loader runs, not when a link spreads. */
 export const revalidate = 3600
@@ -116,7 +116,7 @@ export default async function Image({ params }: Props) {
         headerRight="Lok Sabha constituency"
         footerLeft={card.facts.length > 0
           ? "Every figure is self-declared or officially published, and named beside it."
-          : "Hisab publishes what it can cite, and says plainly what it cannot."}
+          : "Merailaka publishes what it can cite, and says plainly what it cannot."}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
           {/* identity */}

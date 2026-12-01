@@ -23,13 +23,13 @@ export const metadata: Metadata = {
    * WhatsApp will not follow, and the unfurl silently loses its picture.
    */
   metadataBase: new URL(SITE_URL),
-  title: "Hisab — India",
+  title: "Merailaka — India",
   description:
     "All 543 Lok Sabha constituencies: who holds the seat, what they declared, what they have spent, and which central projects in their state are over budget or behind schedule.",
   openGraph: {
-    title: "Hisab — India",
+    title: "Merailaka — India",
     description: OG_DESCRIPTION,
-    siteName: "Hisab",
+    siteName: "Merailaka",
     type: "website",
     locale: "en_IN",
   },
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
    */
   twitter: {
     card: "summary_large_image",
-    title: "Hisab — India",
+    title: "Merailaka — India",
     description: OG_DESCRIPTION,
   },
 }

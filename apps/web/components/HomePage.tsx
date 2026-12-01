@@ -67,7 +67,7 @@ function OutOfBoundsCard({ onClose }: { onClose: () => void }) {
           <div>
             <p className="text-ink font-semibold text-base">Not in Bengaluru?</p>
             <p className="text-ink/60 text-sm mt-1">
-              Hisab only covers Bengaluru right now.
+              Merailaka only covers Bengaluru right now.
             </p>
           </div>
           <button
@@ -80,7 +80,7 @@ function OutOfBoundsCard({ onClose }: { onClose: () => void }) {
         </div>
 
         <p className="text-ink/75 text-sm leading-relaxed">
-          We want to expand to every Indian city. If you want Hisab in your city,
+          We want to expand to every Indian city. If you want Merailaka in your city,
           open a request on GitHub -- others can vote on it and it helps us
           prioritise where to go next.
         </p>
@@ -900,7 +900,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
                   <a
                     href="/how-it-works"
                     className="flex items-center justify-center w-11 h-11 bg-paper border border-ink/55 text-ink hover:bg-paper-muted font-mono text-xs font-bold shrink-0"
-                    aria-label="How Hisab works and where its data comes from"
+                    aria-label="How Merailaka works and where its data comes from"
                     title="How it works & data sources"
                   >
                     i

@@ -145,7 +145,7 @@ export default function AdminPage() {
       <div className="signal-page fixed inset-0 flex items-center justify-center overflow-y-auto bg-paper-canvas p-4 text-ink">
         <div className="w-80 border border-ink/55 bg-paper p-6">
           <p className={EYEBROW}>Private desk</p>
-          <h1 className="mt-1 text-xl font-bold text-ink">Hisab<span className="text-accent">?</span> Review</h1>
+          <h1 className="mt-1 text-xl font-bold text-ink">Merailaka<span className="text-accent">?</span> Review</h1>
           <p className="mb-4 mt-1 text-sm text-ink/70">Enter the moderation password.</p>
           <label htmlFor="admin-password" className="sr-only">Admin password</label>
           <input
@@ -178,7 +178,7 @@ export default function AdminPage() {
         <header className="signal-page-header mb-6 flex items-end justify-between gap-4 border-b-2 border-ink pb-4">
           <div>
             <p className={EYEBROW}>Evidence review</p>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">Hisab<span className="text-accent">?</span> Admin</h1>
+            <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">Merailaka<span className="text-accent">?</span> Admin</h1>
             <p className="mt-1 text-sm text-ink/70">Publish only what can be checked.</p>
           </div>
           <button onClick={() => signOut()} className={SECONDARY}>Sign out</button>
