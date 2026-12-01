@@ -6,7 +6,7 @@ Updated 1 December 2026.
 
 | Resource | Location |
 | --- | --- |
-| Public application | [kaun-pied.vercel.app](https://kaun-pied.vercel.app) |
+| Public application | [merailaka.vercel.app](https://merailaka.vercel.app) |
 | Private source repository | [LionStone-1/kaun](https://github.com/LionStone-1/kaun) |
 | Vercel project | [cotra-ders-projects/kaun](https://vercel.com/cotra-ders-projects/kaun) |
 | Supabase Free, Mumbai | [uhfiiwbjaqgtdbffpkyu](https://supabase.com/dashboard/project/uhfiiwbjaqgtdbffpkyu) |
