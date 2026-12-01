@@ -28,7 +28,7 @@ export const peripheralRingRoadBengaluruBusinessCorridor: CivicProject = {
     { corporationId: 2, corporation: "North", wardNo: 21, name: "Kogilu" },
     { corporationId: 4, corporation: "South", wardNo: 34, name: "Chikkathoguru" },
   ],
-  wardBasis: "Wards within 50 m of the alignment traced from OpenCity's October 2023 PRR alignment map, as mapped in OpenStreetMap (checked 17 September 2026). CivicLens derived this list; the agency does not publish one. About 59 km of that alignment lies outside GBA wards.",
+  wardBasis: "Wards within 50 m of the alignment traced from OpenCity's October 2023 PRR alignment map, as mapped in OpenStreetMap (checked 17 September 2026). Hisab derived this list; the agency does not publish one. About 59 km of that alignment lies outside GBA wards.",
   aliases: [
     "PRR",
     "PRR-1",

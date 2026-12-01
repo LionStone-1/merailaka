@@ -51,7 +51,7 @@ function buildShareText(result: PinResult): string {
   if (result.gba_population != null) {
     lines.push(`Population: ${result.gba_population.toLocaleString("en-IN")}`)
   }
-  lines.push("Explore this ward on CivicLens")
+  lines.push("Explore this ward on Hisab")
   return lines.join("\n")
 }
 
@@ -98,7 +98,7 @@ export default function WardCard({ result, loading, onClose }: Props) {
   const [shareState, setShareState] = useState<"idle" | "copied" | "failed">("idle")
   /** Phones only: fold the sheet down to the ward's name so the map shows. */
   const [collapsed, setCollapsed] = useState(false)
-  /** Ask CivicLens opens over the record on request instead of always taking space. */
+  /** Ask Hisab opens over the record on request instead of always taking space. */
   const [askOpen, setAskOpen] = useState(false)
   const scrollRef = useRef<HTMLDivElement>(null)
   const recordEndRef = useRef<HTMLDivElement>(null)
@@ -169,7 +169,7 @@ export default function WardCard({ result, loading, onClose }: Props) {
      *   Desktop : static flex sidebar (map shrinks to accommodate)
      *
      * One scroll region holds the record and the active tab; the tab bar stays
-     * pinned at the bottom, as in the Signal on Paper reference. Ask CivicLens opens
+     * pinned at the bottom, as in the Signal on Paper reference. Ask Hisab opens
      * in place of the scroll region only when asked for. On phones the sheet
      * folds down to the ward's name.
      */
@@ -424,7 +424,7 @@ export default function WardCard({ result, loading, onClose }: Props) {
         )}
       </div>
 
-      {/* Ask CivicLens — mounted while the ward is open so a conversation survives */}
+      {/* Ask Hisab — mounted while the ward is open so a conversation survives */}
       {askEnabled && result?.found && !loading && (
         <div className={`contents ${foldedAway}`}>
           <AskKaunPanel
@@ -498,7 +498,7 @@ export default function WardCard({ result, loading, onClose }: Props) {
                 onClick={() => setAskOpen(value => !value)}
                 aria-expanded={askOpen}
                 aria-controls="ask-kaun-panel"
-                aria-label={askOpen ? "Close Ask CivicLens" : "Ask CivicLens about this ward"}
+                aria-label={askOpen ? "Close Ask Hisab" : "Ask Hisab about this ward"}
                 className={`min-h-11 shrink-0 border-l border-ink/20 px-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors
                   ${askOpen ? "bg-ink text-paper" : "text-ink hover:bg-ink/5"}`}
               >

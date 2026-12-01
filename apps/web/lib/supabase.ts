@@ -1,5 +1,5 @@
 /**
- * Supabase client for CivicLens.
+ * Supabase client for Hisab.
  *
  * All data lives in Supabase (PostgREST + PostgreSQL functions).
  * No separate API server needed. In the browser every request goes to the

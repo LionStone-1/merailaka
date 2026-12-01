@@ -177,7 +177,7 @@ export async function POST(req: Request) {
 
     // Notifications are best-effort: Telegram outages must not block reports.
     await sendTelegramMessage(
-      `📍 New CivicLens report\nIssue: ${issue_type}\nWard: ${ward_name || (ward_no ? `#${ward_no}` : "Unknown")}\nStatus: pending moderation\n${SITE_URL}/status`,
+      `📍 New Hisab report\nIssue: ${issue_type}\nWard: ${ward_name || (ward_no ? `#${ward_no}` : "Unknown")}\nStatus: pending moderation\n${SITE_URL}/status`,
     )
 
     return Response.json({ ok: true, id: report?.id ?? null })

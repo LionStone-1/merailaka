@@ -17,7 +17,7 @@ export const maxDuration = 20
 
 const NOT_OPEN = "Research submissions are not open yet."
 const QUEUE_FAILED = "Could not add this research to the review queue."
-const UNSIGNED = "Only research produced by CivicLens’s research desk, unchanged, can be proposed."
+const UNSIGNED = "Only research produced by Hisab’s research desk, unchanged, can be proposed."
 const PROPOSABLE_ORIGINS: ResearchOrigin[] = ["live_research", "recent_research"]
 
 interface SubmissionBody {

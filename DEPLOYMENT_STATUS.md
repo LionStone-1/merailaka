@@ -68,3 +68,7 @@ The historical awards snapshot imported atomically and its committed counts were
 ## National profile data import
 
 Imported the upstream platform's publicly readable national civic records through its anonymous public API on 1 December 2026. The import includes 804 parliamentary roster rows, 543 reviewed affidavits, 4,878 activity rows, 553 MPLADS rows, 5,599 central projects and 49,067 monthly project snapshots. Original source URLs and source dates are retained. Database MP IDs are remapped by the upstream natural identity of Sansad member number, house and term, with the import committed atomically. Generated project cost differences are recomputed by PostgreSQL. These datasets have their original reporting dates and should not be read as real-time government updates.
+
+## Hisab branding
+
+The independently operated application is now named Hisab. Visible labels, social previews and page metadata use Hisab. The existing hosting addresses and upstream MIT attribution are retained.

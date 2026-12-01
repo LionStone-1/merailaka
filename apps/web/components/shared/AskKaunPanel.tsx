@@ -24,7 +24,7 @@ const SUGGESTIONS = [
 ]
 
 /**
- * Ask CivicLens, on demand. The ward record owns the sheet; the conversation opens
+ * Ask Hisab, on demand. The ward record owns the sheet; the conversation opens
  * over it only when someone asks for it, from the Ask control beside the tabs.
  */
 export function AskKaunPanel({ wardContext, open, onClose }: Props) {
@@ -83,17 +83,17 @@ export function AskKaunPanel({ wardContext, open, onClose }: Props) {
   return (
     <section
       id="ask-kaun-panel"
-      aria-label={`Ask CivicLens about ${wardContext.ward_name}`}
+      aria-label={`Ask Hisab about ${wardContext.ward_name}`}
       className={`${open ? "flex" : "hidden"} flex-1 min-h-0 flex-col bg-paper`}
     >
       <div className="flex shrink-0 items-center justify-between gap-3 border-b border-ink/15 pl-5 pr-3 py-1.5">
         <div className="min-w-0">
-          <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink/60">Ask CivicLens</p>
+          <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink/60">Ask Hisab</p>
           <p className="truncate text-sm font-semibold text-ink">About {wardContext.ward_name}</p>
         </div>
         <button
           onClick={onClose}
-          aria-label="Close Ask CivicLens and return to the ward record"
+          aria-label="Close Ask Hisab and return to the ward record"
           aria-controls="ask-kaun-panel"
           className="shrink-0 w-11 h-11 flex items-center justify-center border border-ink/20 text-ink/60 hover:bg-ink/5 hover:text-ink transition-colors"
         >
@@ -107,7 +107,7 @@ export function AskKaunPanel({ wardContext, open, onClose }: Props) {
         {messages.length === 0 ? (
           <div>
             <p className="text-sm leading-relaxed text-ink/70">
-              Ask about this ward&apos;s representatives, spending or services. Answers are drawn from CivicLens&apos;s records by AI.
+              Ask about this ward&apos;s representatives, spending or services. Answers are drawn from Hisab&apos;s records by AI.
             </p>
             <div className="mt-3 divide-y divide-ink/10 border-y border-ink/15">
               {SUGGESTIONS.map(s => (
@@ -137,7 +137,7 @@ export function AskKaunPanel({ wardContext, open, onClose }: Props) {
             ))}
             {loading && (
               <div className="flex justify-start">
-                <div className="border border-ink/15 bg-paper-muted px-3 py-2.5 flex gap-1 items-center" aria-label="CivicLens is answering">
+                <div className="border border-ink/15 bg-paper-muted px-3 py-2.5 flex gap-1 items-center" aria-label="Hisab is answering">
                   <span className="w-1.5 h-1.5 bg-ink/50 animate-bounce motion-reduce:animate-none" style={{animationDelay:"0ms"}} />
                   <span className="w-1.5 h-1.5 bg-ink/50 animate-bounce motion-reduce:animate-none" style={{animationDelay:"150ms"}} />
                   <span className="w-1.5 h-1.5 bg-ink/50 animate-bounce motion-reduce:animate-none" style={{animationDelay:"300ms"}} />
@@ -160,7 +160,7 @@ export function AskKaunPanel({ wardContext, open, onClose }: Props) {
             onChange={e => setInput(e.target.value)}
             onKeyDown={e => e.key === "Enter" && ask(input)}
             placeholder={`Ask about ${wardContext.ward_name}...`}
-            aria-label={`Ask CivicLens about ${wardContext.ward_name}`}
+            aria-label={`Ask Hisab about ${wardContext.ward_name}`}
             className="flex-1 min-w-0 min-h-11 border border-ink/25 bg-paper-bright px-3 text-sm text-ink placeholder:text-ink/50 focus:outline-none focus:border-ink/60"
             disabled={loading}
           />

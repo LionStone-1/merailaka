@@ -92,14 +92,14 @@ const MPLADS_FIXTURE_CAVEAT =
  */
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { pc_code } = await params
-  const fallback: Metadata = { title: "Lok Sabha constituency | CivicLens" }
+  const fallback: Metadata = { title: "Lok Sabha constituency | Hisab" }
   if (!isPcCode(pc_code)) return fallback
   const profile = await fetchConstituencyProfile(pc_code)
   if (!profile) return fallback
 
   const { constituency: c, mp } = profile
   const who = mp ? `${mp.name}${mp.party_abbr ? ` (${mp.party_abbr})` : ""}` : null
-  const title = `${c.pc_name}, ${c.state_name} | CivicLens`
+  const title = `${c.pc_name}, ${c.state_name} | Hisab`
   const ogTitle = who
     ? `${c.pc_name}, ${c.state_name} — ${who}`
     : `${c.pc_name}, ${c.state_name}`
@@ -115,7 +115,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title: ogTitle, description, url, type: "profile", siteName: "CivicLens", locale: "en_IN" },
+    openGraph: { title: ogTitle, description, url, type: "profile", siteName: "Hisab", locale: "en_IN" },
     twitter: { card: "summary_large_image", title: ogTitle, description },
   }
 }
@@ -173,7 +173,7 @@ export default async function ConstituencyPage({ params }: Props) {
                 </>
               }
               chips={[
-                { label: "seat", value: c.pc_code, title: "CivicLens's constituency key: <state code>-<seat number>" },
+                { label: "seat", value: c.pc_code, title: "Hisab's constituency key: <state code>-<seat number>" },
                 ...(c.reserved_for
                   ? [{ label: "reserved", value: c.reserved_for, title: `Source: ${c.reserved_source}` }]
                   : []),
@@ -189,7 +189,7 @@ export default async function ConstituencyPage({ params }: Props) {
           {!c.reserved_for && (
             <p className="text-ink/60 text-xs mt-3 leading-snug">
               Reservation status (SC/ST) is shown only when it comes from the Delimitation Order. Every
-              boundary and roster file checked under-reports it, so CivicLens leaves it blank rather than
+              boundary and roster file checked under-reports it, so Hisab leaves it blank rather than
               repeating a figure it knows to be wrong.
             </p>
           )}
@@ -227,7 +227,7 @@ export default async function ConstituencyPage({ params }: Props) {
             ) : (
               <>
                 {/* The count is the one the tracker leads with for this state:
-                    ongoing projects on CivicLens's record. The rows are a slice of
+                    ongoing projects on Hisab's record. The rows are a slice of
                     them, so the slice says what it is. */}
                 <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink/60 mb-2">
                   {projects.length} of {projectsTotal.toLocaleString("en-IN")} ongoing · largest cost overrun first

@@ -414,7 +414,7 @@ export function SpendTab({
         <section className={SECTION}>
           <p className={EYEBROW}>Ward Spending</p>
           <p className="mt-1 text-xs leading-snug text-ink/70">
-            Not shown. BBMP recorded ward spending for 2018-23 on its older 198-ward map, which CivicLens cannot yet match to this ward.
+            Not shown. BBMP recorded ward spending for 2018-23 on its older 198-ward map, which Hisab cannot yet match to this ward.
           </p>
         </section>
       ) : !wardSpendSettled ? (

@@ -1,7 +1,7 @@
 /**
  * host-routing.ts — which surface does this request belong to?
  *
- * CivicLens is one Next app serving two kinds of surface:
+ * Hisab is one Next app serving two kinds of surface:
  *
  *   NATIONAL  the India layer — 543-seat map, constituency pages, the central
  *             project overrun tracker. Lives under /india/* in the app router.

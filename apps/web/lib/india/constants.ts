@@ -78,7 +78,7 @@ export const SOURCE_AFFIDAVITS: SourceEntry = {
   publisher: "ECI nomination affidavits via myneta.info (ADR)",
   period: "Lok Sabha 2024",
   url: "https://myneta.info",
-  caveat: "Self-declared by the candidate in their Election Commission nomination affidavit. CivicLens reproduces the declaration; it does not verify it.",
+  caveat: "Self-declared by the candidate in their Election Commission nomination affidavit. Hisab reproduces the declaration; it does not verify it.",
 }
 
 export const SOURCE_ACTIVITY: SourceEntry = {
@@ -106,4 +106,4 @@ export const SOURCE_MOSPI: SourceEntry = {
 
 /** Rendered under the project card on every constituency page. */
 export const MOSPI_STATE_LEVEL_NOTE =
-  "MoSPI reports central projects by state only. These are the state's projects, not this constituency's — no district or constituency breakdown is published in the source, and CivicLens does not guess one from a project's name."
+  "MoSPI reports central projects by state only. These are the state's projects, not this constituency's — no district or constituency breakdown is published in the source, and Hisab does not guess one from a project's name."

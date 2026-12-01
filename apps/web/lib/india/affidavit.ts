@@ -9,7 +9,7 @@
  * image and map layer. in_mp_affidavits.mp_id names the filer
  * (scripts/india/lib/affidavit-member.mjs); every surface goes through here.
  *
- * An affidavit with no mp_id is not shown: CivicLens shows nothing rather than
+ * An affidavit with no mp_id is not shown: Hisab shows nothing rather than
  * attributing a declaration it has not tied to a member.
  */
 export function affidavitOfSittingMember<A extends { mp_id: number | null }>(
