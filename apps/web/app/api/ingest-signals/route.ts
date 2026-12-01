@@ -1,3 +1,4 @@
+import { PENDING_REPORT_PHOTOS, pendingPhotoPath, publishReportPhoto, reportPhotoForReview } from "@/lib/report-photos"
 import { createClient } from "@supabase/supabase-js"
 import OpenAI from "openai"
 import { TwitterApi } from "twitter-api-v2"
@@ -436,6 +437,10 @@ export async function GET(req: Request) {
     return Response.json({ error: "Unauthorized" }, { status: 401 })
   }
 
+  if (!process.env.OPENAI_API_KEY?.trim()) {
+    return Response.json({ ok: true, skipped: "Automated moderation is disabled." })
+  }
+
   const supabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
@@ -594,12 +599,14 @@ async function moderatePendingReports(
         const prompt = `You are a civic issue moderator for Bengaluru, India. Analyse this photo and respond with raw JSON only:
 {"is_civic_issue":bool,"issue_type":"hoarding|pothole|flooding|construction|encroachment|garbage|signal|other","confidence":0-100,"description":"one sentence","politician_name":string|null,"politician_party":string|null,"rejection_reason":string|null}`
 
+        const reviewUrl = await reportPhotoForReview(supabase, report.photo_url)
+        if (!reviewUrl) continue
         const vision = await openai.chat.completions.create({
           model: "gpt-4o",
           max_tokens: 300,
           messages: [{ role: "user", content: [
             { type: "text", text: prompt },
-            { type: "image_url", image_url: { url: report.photo_url, detail: "low" } }
+            { type: "image_url", image_url: { url: reviewUrl, detail: "low" } }
           ]}]
         })
 
@@ -607,8 +614,8 @@ async function moderatePendingReports(
           const analysis = JSON.parse(vision.choices[0]?.message?.content ?? "{}")
           if (!analysis.is_civic_issue || analysis.confidence < 40) {
             newStatus = "rejected"
-            const path = report.photo_url.split("report-photos/")[1]
-            if (path) await supabase.storage.from("report-photos").move(path, path.replace("pending/", "rejected/"))
+            const path = pendingPhotoPath(report.photo_url)
+            if (path) await supabase.storage.from(PENDING_REPORT_PHOTOS).remove([path])
             await supabase.from("ward_reports").update({ status: "rejected", moderated_at: new Date().toISOString() }).eq("id", report.id)
             out.rejected++
             continue
@@ -620,9 +627,7 @@ async function moderatePendingReports(
           newStatus     = ai_confidence >= 70 ? "approved" : "pending"
 
           if (newStatus === "approved" && report.photo_url) {
-            const path = report.photo_url.split("report-photos/")[1]
-            if (path) await supabase.storage.from("report-photos").move(path, path.replace("pending/", "approved/"))
-            report.photo_url = report.photo_url.replace("pending/", "approved/")
+            report.photo_url = await publishReportPhoto(supabase, report.photo_url)
           }
         } catch { newStatus = "pending" }
       } else if (report.description) {
@@ -646,6 +651,7 @@ async function moderatePendingReports(
 
       await supabase.from("ward_reports").update({
         status:        newStatus,
+        photo_url: report.photo_url,
         ai_label, ai_person, ai_party, ai_confidence,
         moderated_at:  new Date().toISOString(),
       }).eq("id", report.id)

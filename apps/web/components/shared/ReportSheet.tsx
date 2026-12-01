@@ -208,7 +208,7 @@ export default function ReportSheet({ lat, lng, wardNo, wardName, boundarySystem
                   <span className="text-sm">Camera or gallery</span>
                 </button>
               )}
-              <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handlePhotoChange} />
+              <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={handlePhotoChange} />
             </div>
 
             {/* Description */}

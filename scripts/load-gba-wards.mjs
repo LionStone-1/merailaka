@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
  * Load the checked-in final GBA ward layer used by pin_lookup enrichment.
- * Dry-run is the default; --apply requires SUPABASE_MANAGEMENT_TOKEN.
+ * Dry-run is the default. Use --sql for the Supabase CLI, or --apply with a management token and project ref.
  */
 
 import { readFile } from "node:fs/promises"
 
 const APPLY = process.argv.includes("--apply")
+const EMIT_SQL = process.argv.includes("--sql")
 const PROJECT_ID = process.env.SUPABASE_PROJECT_REF
 const DATA_URL = new URL("../apps/web/public/bengaluru-gba-369.geojson", import.meta.url)
 const PIN_LOOKUP_SQL_URL = new URL("../supabase/migrations/20260910_gba_independent_pin_lookup.sql", import.meta.url)
@@ -84,7 +85,7 @@ function valuesRow(feature, collection) {
     sqlText(p.corporation), sqlText(p.assembly_constituency), sqlNumber(p.assembly_no), sqlText(p.zone),
     sqlText(p.zone_name), sqlNumber(p.population), sqlText(p.division), sqlText(p.subdivision),
     sqlText(collection.source), sqlText(collection.source_updated),
-    `ST_Multi(ST_SetSRID(ST_GeomFromGeoJSON(${sqlText(JSON.stringify(feature.geometry))}), 4326))`,
+    `ST_Multi(ST_CollectionExtract(ST_MakeValid(ST_SetSRID(ST_GeomFromGeoJSON(${sqlText(JSON.stringify(feature.geometry))}), 4326)), 3))`,
   ].join(",")})`
 }
 
@@ -114,12 +115,22 @@ async function main() {
   if (collection.features.length !== 369 || keys.size !== 369 || corporations.length !== 5) {
     throw new Error("Refusing to load: expected 369 unique wards across five corporations")
   }
+  if (EMIT_SQL) {
+    console.log("BEGIN;\nSET LOCAL search_path = public, extensions, pg_temp;")
+    console.log(RECONCILE_LEGACY_SQL)
+    console.log(SCHEMA_SQL)
+    for (let i = 0; i < collection.features.length; i += 20) {
+      console.log(upsertSql(collection.features.slice(i, i + 20), collection))
+    }
+    console.log("COMMIT;")
+    return
+  }
   console.log(`Validated ${collection.features.length} wards across ${corporations.join(", ")}`)
   if (!APPLY) {
     console.log("Dry run complete. No database calls made; pass --apply in CI to write.")
     return
   }
-  if (!TOKEN) throw new Error("SUPABASE_MANAGEMENT_TOKEN is required for --apply")
+  if (!TOKEN || !PROJECT_ID) throw new Error("SUPABASE_MANAGEMENT_TOKEN and SUPABASE_PROJECT_REF are required for --apply")
 
   await query(RECONCILE_LEGACY_SQL)
   await query(SCHEMA_SQL)

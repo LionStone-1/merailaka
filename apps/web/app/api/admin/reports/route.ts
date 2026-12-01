@@ -1,3 +1,4 @@
+import { PENDING_REPORT_PHOTOS, pendingPhotoPath, publishReportPhoto, reportPhotoForReview } from "@/lib/report-photos"
 import { createClient } from "@supabase/supabase-js"
 
 export const runtime = "nodejs"
@@ -33,7 +34,10 @@ export async function GET(req: Request) {
   const { data, error } = await query
   if (error) return Response.json({ error: error.message }, { status: 500 })
 
-  return Response.json({ reports: data })
+  const reports = await Promise.all(data.map(async report => ({
+    ...report, photo_url: await reportPhotoForReview(supabase, report.photo_url),
+  })))
+  return Response.json({ reports })
 }
 
 // POST /api/admin/reports { id, action: "approve" }
@@ -49,15 +53,22 @@ export async function POST(req: Request) {
       process.env.SUPABASE_SERVICE_ROLE_KEY!
     )
 
-    const { data } = await supabase
-      .from("ward_reports")
-      .update({ status: "approved", moderated_at: new Date().toISOString() })
-      .eq("id", id)
-      .select("id, status")
-      .single()
+    const { data: report, error: readError } = await supabase.from("ward_reports")
+      .select("id, status, photo_url").eq("id", id).maybeSingle()
+    if (readError) return Response.json({ error: "Could not load report" }, { status: 500 })
+    if (!report) return Response.json({ error: "Report not found" }, { status: 404 })
+    if (report.status === "approved") return Response.json({ ok: true, updated: { id, status: report.status } })
+
+    const photoUrl = await publishReportPhoto(supabase, report.photo_url)
+    const { data, error } = await supabase.from("ward_reports")
+      .update({ status: "approved", moderated_at: new Date().toISOString(), photo_url: photoUrl })
+      .eq("id", id).select("id, status").single()
+    if (error) return Response.json({ error: "Could not approve report" }, { status: 500 })
+    const pending = pendingPhotoPath(report.photo_url)
+    if (pending) await supabase.storage.from(PENDING_REPORT_PHOTOS).remove([pending])
 
     return Response.json({ ok: true, updated: data })
-  } catch (err) {
-    return Response.json({ error: String(err) }, { status: 500 })
+  } catch {
+    return Response.json({ error: "Could not approve report" }, { status: 500 })
   }
 }

@@ -1,12 +1,18 @@
 import { Ratelimit } from "@upstash/ratelimit"
 import { Redis } from "@upstash/redis"
 
+function redisConfig() {
+  return {
+    url: process.env.UPSTASH_REDIS_REST_URL?.trim() || process.env.KV_REST_API_URL?.trim(),
+    token: process.env.UPSTASH_REDIS_REST_TOKEN?.trim() || process.env.KV_REST_API_TOKEN?.trim(),
+  }
+}
+
 /** Create a fresh Redis client per invocation — avoids module-level init before env is ready */
 function makeRedis() {
-  return new Redis({
-    url: process.env.UPSTASH_REDIS_REST_URL!,
-    token: process.env.UPSTASH_REDIS_REST_TOKEN!,
-  })
+  const { url, token } = redisConfig()
+  if (!url || !token) throw new Error("Redis rate limiter is not configured")
+  return new Redis({ url, token })
 }
 
 /** AI routes: 10 requests per IP per minute */
@@ -100,7 +106,8 @@ function researchLimitResponse(scope: "visitor" | "desk", reset: number): Respon
  * refuses live research. Either way it logs once.
  */
 export async function reserveResearchSearch(ip: string): Promise<Response | null> {
-  if (!process.env.UPSTASH_REDIS_REST_URL?.trim() || !process.env.UPSTASH_REDIS_REST_TOKEN?.trim()) {
+  const { url, token } = redisConfig()
+  if (!url || !token) {
     const production = process.env.NODE_ENV === "production"
     if (!warnedResearchCapsUnavailable) {
       warnedResearchCapsUnavailable = true
@@ -137,7 +144,8 @@ export async function enforceRateLimit(
   req: Request,
   feature: string,
 ): Promise<Response | null> {
-  if (!process.env.UPSTASH_REDIS_REST_URL?.trim() || !process.env.UPSTASH_REDIS_REST_TOKEN?.trim()) {
+  const { url, token } = redisConfig()
+  if (!url || !token) {
     const deployed = process.env.NODE_ENV === "production"
     if (!warnedLimitersUnavailable.has(feature)) {
       warnedLimitersUnavailable.add(feature)
@@ -147,8 +155,13 @@ export async function enforceRateLimit(
       ? Response.json({ error: `${feature} isn't available on this deployment.` }, { status: 503 })
       : null
   }
-  const { success, reset } = await makeLimiter().limit(getIP(req))
-  return success ? null : rateLimitResponse(reset)
+  try {
+    const { success, reset, reason } = await makeLimiter().limit(getIP(req))
+    if (reason !== "timeout") return success ? null : rateLimitResponse(reset)
+  } catch {
+    console.warn(`${feature}: Redis rate limiter request failed.`)
+  }
+  return Response.json({ error: `${feature} is temporarily unavailable.` }, { status: 503 })
 }
 
 /** Extract best available IP from Vercel/Cloudflare headers */

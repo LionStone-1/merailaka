@@ -1,5 +1,5 @@
-import { openai } from "@ai-sdk/openai"
-import { generateText, tool, zodSchema, stepCountIs } from "ai"
+import { createGroq } from "@ai-sdk/groq"
+import { APICallError, generateText, tool, zodSchema, stepCountIs } from "ai"
 import { z } from "zod"
 import { createClient } from "@supabase/supabase-js"
 import { enforceRateLimit, makeAiLimiter } from "@/lib/ratelimit"
@@ -336,26 +336,37 @@ function makeTools(supabase: any) {
 }
 
 export async function POST(req: Request) {
+  const apiKey = process.env.GROQ_API_KEY?.trim()
+  if (!apiKey) {
+    return Response.json({ error: "Ask Kaun isn't available on this deployment." }, { status: 503 })
+  }
+
   const limited = await enforceRateLimit(makeAiLimiter, req, "Ask Kaun")
   if (limited) return limited
 
   try {
     const { url, anonKey } = publicSupabaseConfig()
-    const supabase = createClient(
-      url,
-      process.env.SUPABASE_SERVICE_ROLE_KEY ?? anonKey
-    )
+    if (!anonKey) return Response.json({ error: "Civic data is unavailable." }, { status: 503 })
+    const supabase = createClient(url, anonKey)
 
     const body = await req.json()
     const question = body.question as string | undefined
     const ward_context = body.ward_context as AskKaunRequest["ward_context"] | undefined
-    if (!question?.trim()) return Response.json({ error: "No question provided" }, { status: 400 })
+    if (typeof question !== "string" || !question.trim() || question.length > 1500) {
+      return Response.json({ error: "Enter a question of up to 1,500 characters." }, { status: 400 })
+    }
     if (!ward_context?.ward_name) return Response.json({ error: "Ward context required" }, { status: 400 })
 
     const context = buildContext(ward_context)
 
+    const model = process.env.GROQ_ASK_KAUN_MODEL?.trim() || "openai/gpt-oss-20b"
     const { text } = await generateText({
-      model: openai(process.env.OPENAI_ASK_KAUN_MODEL ?? "gpt-4.1-mini"),
+      model: createGroq({ apiKey })(model),
+      providerOptions: model.startsWith("openai/gpt-oss-")
+        ? { groq: { reasoningEffort: "low" } }
+        : undefined,
+      maxOutputTokens: 750,
+      maxRetries: 0,
       tools: makeTools(supabase),
       stopWhen: stepCountIs(4),
       system: `You are Kaun, a civic accountability assistant for Bengaluru, India.
@@ -388,17 +399,23 @@ Rules:
       prompt: `Current ward data:\n${context}\n\nQuestion: ${question}`,
     })
 
-    await supabase.from("ask_kaun_logs").insert({
-      ward_no: ward_context.ward_no,
-      ward_name: ward_context.ward_name,
-      question: question.trim(),
-      answer: text,
-    })
+    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+    if (serviceKey) {
+      await createClient(url, serviceKey).from("ask_kaun_logs").insert({
+        ward_no: ward_context.ward_no,
+        ward_name: ward_context.ward_name,
+        question: question.trim(),
+        answer: text,
+      })
+    }
 
     return Response.json({ answer: text })
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : String(err)
-    console.error("ask-kaun error:", msg)
-    return Response.json({ error: msg }, { status: 500 })
+    if (APICallError.isInstance(err)) {
+      console.error("Ask Kaun provider call failed:", err.statusCode ?? "unknown status")
+    } else {
+      console.error("Ask Kaun request failed:", err instanceof Error ? err.name : "Unknown error")
+    }
+    return Response.json({ error: "Ask Kaun could not answer right now." }, { status: 502 })
   }
 }

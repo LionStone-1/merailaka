@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto"
+import { PENDING_REPORT_PHOTOS } from "@/lib/report-photos"
 import { SITE_URL } from "@/lib/site-url"
 import { createClient } from "@supabase/supabase-js"
 import { enforceRateLimit, makeReportLimiter } from "@/lib/ratelimit"
@@ -102,7 +104,7 @@ export async function POST(req: Request) {
     const body: SubmitReportBody = await req.json()
     const { lat, lng, ward_no, ward_name, issue_type, description, location_text, photo_base64, photo_mime } = body
 
-    if (!lat || !lng || !issue_type || !ISSUE_TYPES.includes(issue_type)) {
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180 || !ISSUE_TYPES.includes(issue_type)) {
       return Response.json({ error: "Missing required fields" }, { status: 400 })
     }
 
@@ -116,26 +118,28 @@ export async function POST(req: Request) {
 
     let photo_url: string | null = null
 
-    // Upload photo to Supabase Storage
     if (photo_base64) {
-      const base64Data = photo_base64.replace(/^data:image\/\w+;base64,/, "")
-      const buffer = Buffer.from(base64Data, "base64")
-      const ext = (photo_mime ?? "image/jpeg").split("/")[1] ?? "jpg"
-      const filename = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`
-
-      const { data: uploadData, error: uploadError } = await supabase.storage
-        .from("report-photos")
-        .upload(`pending/${filename}`, buffer, {
-          contentType: photo_mime ?? "image/jpeg",
-          upsert: false,
-        })
-
-      if (uploadError) {
-        console.error("Upload error:", uploadError)
-      } else {
-        const { data: urlData } = supabase.storage.from("report-photos").getPublicUrl(uploadData.path)
-        photo_url = urlData.publicUrl
+      const extensions: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }
+      const mime = photo_mime ?? "image/jpeg"
+      const extension = extensions[mime]
+      if (!extension || typeof photo_base64 !== "string" || photo_base64.length > 3_333_390) {
+        return Response.json({ error: "Use a JPEG, PNG or WebP image under 2.5 MB." }, { status: 400 })
       }
+      const buffer = Buffer.from(photo_base64.replace(/^data:image\/\w+;base64,/, ""), "base64")
+      const matchesMime =
+        (mime === "image/jpeg" && buffer.subarray(0, 3).equals(Buffer.from([255, 216, 255]))) ||
+        (mime === "image/png" && buffer.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) ||
+        (mime === "image/webp" && buffer.toString("ascii", 0, 4) === "RIFF" && buffer.toString("ascii", 8, 12) === "WEBP")
+      if (!matchesMime || buffer.length > 2_500_000) {
+        return Response.json({ error: "The photo format or size is invalid." }, { status: 400 })
+      }
+      const path = `pending/${randomUUID()}.${extension}`
+      const { error } = await supabase.storage.from(PENDING_REPORT_PHOTOS).upload(path, buffer, { contentType: mime })
+      if (error) {
+        console.error("Report photo upload failed:", error.name)
+        return Response.json({ error: "The report photo could not be uploaded." }, { status: 503 })
+      }
+      photo_url = path
     }
 
     // Insert immediately as pending — AI moderation runs in daily cron
@@ -166,6 +170,7 @@ export async function POST(req: Request) {
     }
 
     if (dbError) {
+      if (photo_url) await supabase.storage.from(PENDING_REPORT_PHOTOS).remove([photo_url])
       console.error("DB error:", dbError)
       return Response.json({ error: "Failed to save report" }, { status: 500 })
     }
@@ -180,6 +185,6 @@ export async function POST(req: Request) {
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err)
     console.error("submit-report error:", msg)
-    return Response.json({ error: msg }, { status: 500 })
+    return Response.json({ error: "Failed to save report" }, { status: 500 })
   }
 }
