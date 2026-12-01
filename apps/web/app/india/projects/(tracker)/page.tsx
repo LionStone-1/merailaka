@@ -32,7 +32,7 @@ import { SOURCE_MOSPI } from "@/lib/india/constants"
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "Central project overruns | KAUN?",
+  title: "Central project overruns | CivicLens",
   description:
     "Every central project MoSPI tracks, by how far over budget and how far behind schedule it is — and what changed in the latest monthly report.",
 }
@@ -61,7 +61,7 @@ export default async function ProjectsPage({ searchParams }: Props) {
    * Two different counts, each named for what it counts, because they differ
    * and a reader who meets both unexplained reasonably assumes one is wrong.
    *
-   *   total        projects Kaun's record marks ongoing in this scope — the
+   *   total        projects CivicLens's record marks ongoing in this scope — the
    *                number the constituency page links through with.
    *   rows.length  those that appear in the latest monthly report, capped at
    *                TRACKER_LIMIT. A project can be marked ongoing yet be absent
@@ -97,7 +97,7 @@ export default async function ProjectsPage({ searchParams }: Props) {
           </h1>
           <p className="text-ink/75 text-sm mt-2 max-w-2xl leading-relaxed">
             Every centrally-monitored project of ₹150 crore or more, with what it was sanctioned at, what
-            it now costs, and how far its completion date has moved. Kaun keeps each monthly report, so
+            it now costs, and how far its completion date has moved. CivicLens keeps each monthly report, so
             these are changes over time rather than a snapshot.
           </p>
           {total > 0 && <p className="text-ink/70 text-xs mt-2">{countLine}</p>}

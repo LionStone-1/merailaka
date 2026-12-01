@@ -57,3 +57,7 @@ OpenCity’s work-order download returned HTTP 403. IFMS established a session a
 ## Estimated costs
 
 The current deployment uses Vercel Hobby, Supabase Free, Upstash Free and a Groq free-tier key. Estimated baseline is US$0/month within applicable quotas. Vercel Pro and Supabase Pro together would start at about US$45/month before overages. No paid plan was enabled during setup. [Vercel pricing](https://vercel.com/pricing) [Supabase pricing](https://supabase.com/pricing) [Upstash pricing](https://upstash.com/pricing/redis) [Groq limits](https://console.groq.com/docs/rate-limits)
+
+## CivicLens branding update
+
+The independently operated application is named CivicLens. Visible app labels and metadata use this name, with the upstream source attribution and MIT license retained. RTI drafting uses the configured Groq provider. Existing Vercel and GitHub resource addresses remain the maintenance destinations listed above.

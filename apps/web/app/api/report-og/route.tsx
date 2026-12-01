@@ -87,7 +87,7 @@ export async function GET(req: Request) {
         }}>
           {/* Top: Wordmark */}
           <div style={{ display: "flex", alignItems: "center", alignSelf: "flex-start", borderBottom: `2px solid ${INK}`, paddingBottom: "4px" }}>
-            <span style={{ color: INK, fontSize: "22px", fontWeight: 900 }}>KAUN</span>
+            <span style={{ color: INK, fontSize: "22px", fontWeight: 900 }}>CivicLens</span>
             <span style={{ color: ACCENT, fontSize: "26px", fontWeight: 900 }}>?</span>
           </div>
 
@@ -128,7 +128,7 @@ export async function GET(req: Request) {
               {wardLine}
             </div>
             <div style={{ color: ink(0.75), fontSize: "18px", fontWeight: 700 }}>
-              kaun.city
+              CivicLens
             </div>
           </div>
         </div>

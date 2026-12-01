@@ -11,7 +11,7 @@
  * inputs, so the mirror cannot silently drift from the canonical helper.
  */
 
-/** Census 2011 predates the 2019 bifurcation; 38 is Kaun's Ladakh code. */
+/** Census 2011 predates the 2019 bifurcation; 38 is CivicLens's Ladakh code. */
 export const LADAKH_ST_CODE = 38
 
 /** Canonical PC key: unpadded "<st_code>-<pc_no>", e.g. Bangalore Central = "29-25". */

@@ -3,7 +3,7 @@ import Link from "next/link"
 import { BackLink, PageHeader } from "@/components/shared/PageHeader"
 
 export const metadata: Metadata = {
-  title: "How Kaun works | kaun.city",
+  title: "How CivicLens works | kaun.city",
   description: "How kaun.city sources, verifies, and presents civic data about Bengaluru's wards, elected representatives, and public spending.",
 }
 
@@ -21,18 +21,18 @@ export default function HowItWorksPage() {
 
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-10">
         <div className="mb-10">
-          <h1 className="mb-2 text-2xl font-bold text-ink">How Kaun works</h1>
+          <h1 className="mb-2 text-2xl font-bold text-ink">How CivicLens works</h1>
           <p className="text-sm text-ink/70">How we source data, what we show, and what we don&apos;t.</p>
         </div>
 
-        <Section title="What Kaun is">
+        <Section title="What CivicLens is">
           <p>
-            Kaun is a civic transparency tool for Bengaluru. Drop a pin anywhere in the city and see
+            CivicLens is a civic transparency tool for Bengaluru. Drop a pin anywhere in the city and see
             publicly available information about your ward &mdash; your elected MLA and MP, tenders
             awarded in your area, government spending, infrastructure, and active civic issues.
           </p>
           <p>
-            Kaun also covers India&apos;s 543 Lok Sabha constituencies: each MP&apos;s record, MPLADS
+            CivicLens also covers India&apos;s 543 Lok Sabha constituencies: each MP&apos;s record, MPLADS
             spending, and delays and cost overruns on central government projects.
           </p>
           <p>
@@ -106,7 +106,7 @@ export default function HowItWorksPage() {
               <p className="mb-1 font-semibold text-ink">Bus stops</p>
               <p>Ward bus stop counts come from BMTC&apos;s published stop lists via{" "}
               <a href="https://opencity.in" target="_blank" rel="noopener noreferrer" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">OpenCity.in</a>.
-              The lists repeat a stop once for every nearby polling booth, so Kaun counts each physical stop once.</p>
+              The lists repeat a stop once for every nearby polling booth, so CivicLens counts each physical stop once.</p>
             </div>
             <div className="py-4">
               <p className="mb-1 font-semibold text-ink">Project records</p>
@@ -133,22 +133,22 @@ export default function HowItWorksPage() {
           </div>
         </Section>
 
-        <Section title="Ward delimitations & the Kaun crosswalk">
+        <Section title="Ward delimitations & the CivicLens crosswalk">
           <p>
             Bengaluru has been redrawn repeatedly: the 2015 <strong>198</strong>-ward map,
             BBMP&apos;s 2023 <strong>225</strong>-ward delimitation, the KGIS/DataMeet <strong>243</strong>-ward
             set used by many historical datasets, and the final Greater Bengaluru Authority
-            <strong> 369</strong>-ward delimitation across five city corporations. Kaun renders the final
+            <strong> 369</strong>-ward delimitation across five city corporations. CivicLens renders the final
             December 2025 GBA boundary and ward-name update.
           </p>
           <p>
             This matters because BBMP and IFMS tag every work order, payment and tender with the
             <strong> 225</strong>-ward or <strong>243</strong>-ward systems, while current GBA ward numbers restart
-            inside each corporation. Kaun resolves a selected place spatially and keeps the source ward key
+            inside each corporation. CivicLens resolves a selected place spatially and keeps the source ward key
             with each historical fact; it does not join old and new records just because their numbers match.
           </p>
           <div className="border border-ink/15 bg-paper p-4">
-            <p className="mb-1 font-semibold text-ink">The Kaun Ward Crosswalk</p>
+            <p className="mb-1 font-semibold text-ink">The CivicLens Ward Crosswalk</p>
             <p>
               No government or civic source publishes a mapping between the historical 225 and 243 schemes. So we built one —
               deterministically, by <strong>spatial polygon overlap</strong> of BBMP&apos;s official 225-ward
@@ -174,7 +174,7 @@ export default function HowItWorksPage() {
 
         <Section title="Evidence, not a score">
           <p>
-            Kaun shows the underlying public measures directly: attendance, fund use, declared cases,
+            CivicLens shows the underlying public measures directly: attendance, fund use, declared cases,
             ward meetings, infrastructure, complaints and contractor flags. It does not collapse unlike
             facts into one apparently precise ranking.
           </p>
@@ -191,7 +191,7 @@ export default function HowItWorksPage() {
 
         <Section title="AI and project research">
           <p>
-            Kaun&apos;s data records are not generated or gap-filled by AI.
+            CivicLens&apos;s data records are not generated or gap-filled by AI.
           </p>
           <p>
             The project research desk runs an AI web search when you ask it a question. Its answers are
@@ -202,7 +202,7 @@ export default function HowItWorksPage() {
 
         <Section title="What we don't do">
           <ul className="divide-y divide-ink/10 border-y border-ink/15">
-            <li className="py-2">We do not use AI to generate or fill gaps in Kaun&apos;s data records</li>
+            <li className="py-2">We do not use AI to generate or fill gaps in CivicLens&apos;s data records</li>
             <li className="py-2">We do not rank wards using a composite score</li>
             <li className="py-2">We do not make editorial judgments about individuals or parties</li>
             <li className="py-2">We do not accept payments from government bodies, contractors, or political parties</li>
@@ -286,7 +286,7 @@ export default function HowItWorksPage() {
         </Section>
 
         <div className="border-t border-ink/15 pt-6 text-xs text-ink/60">
-          <p>Kaun is open source (MIT licence). Data sources are public government records and open civic datasets.</p>
+          <p>CivicLens is open source (MIT licence). Data sources are public government records and open civic datasets.</p>
           <p className="mt-1">
             <Link href="/" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">kaun.city</Link>
             {" "}&middot;{" "}

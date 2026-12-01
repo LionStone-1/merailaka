@@ -1,5 +1,5 @@
 /**
- * og.ts — what a Kaun share card is allowed to say.
+ * og.ts — what a CivicLens share card is allowed to say.
  *
  * A share card is the most-read thing this site produces. It is forwarded on
  * WhatsApp by people who will never open the page, it is screenshotted, and it
@@ -143,7 +143,7 @@ export function mpSizeFor(text: string): number {
  *
  * "None declared" and "Not recorded" are deliberately different strings for
  * `0` and `null`: the first is a statement the candidate made, the second is
- * an admission that Kaun could not read the page. Collapsing them would be the
+ * an admission that CivicLens could not read the page. Collapsing them would be the
  * single most damaging thing this card could do to a member.
  */
 export function affidavitFacts(a: MpAffidavit): CardFact[] {
@@ -215,7 +215,7 @@ export interface ConstituencyCardInput {
 }
 
 const NO_AFFIDAVIT =
-  "No affidavit matched to this seat yet. Kaun shows nothing rather than a guess."
+  "No affidavit matched to this seat yet. CivicLens shows nothing rather than a guess."
 
 export function buildConstituencyCard(input: ConstituencyCardInput): ConstituencyCard {
   const { constituency: c, mp, affidavit, activity = [] } = input
@@ -292,6 +292,6 @@ export function fallbackConstituencyCard(pcCode: string): ConstituencyCard {
     party: null,
     mpMeta: null,
     facts: [],
-    note: "This card could not reach Kaun’s data just now. The page itself has the current record.",
+    note: "This card could not reach CivicLens’s data just now. The page itself has the current record.",
   }
 }

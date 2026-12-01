@@ -1,4 +1,4 @@
-import { openai } from "@ai-sdk/openai"
+import { createGroq } from "@ai-sdk/groq"
 import { generateText } from "ai"
 import { enforceRateLimit, makeAiLimiter } from "@/lib/ratelimit"
 import { describeFormerWardCommittees, type FormerWardCommittee } from "@/lib/bbmp198-crosswalk"
@@ -79,7 +79,7 @@ function buildContext(d: RTIDraftRequest): string {
       break
     case "pothole_complaints":
       if (d.pothole_complaints != null && Number.isFinite(Number(d.pothole_complaints)))
-        lines.push(`Pothole complaints, Fix My Street 2022 (Kaun's estimate for this ward from BBMP 198-ward records; request the exact figure): ${Math.round(Number(d.pothole_complaints))}`)
+        lines.push(`Pothole complaints, Fix My Street 2022 (CivicLens's estimate for this ward from BBMP 198-ward records; request the exact figure): ${Math.round(Number(d.pothole_complaints))}`)
       break
     case "ward_spend":
       if (d.ward_spend_total_lakh != null)
@@ -101,7 +101,8 @@ export async function POST(req: Request) {
   const context = buildContext(data)
 
   const { text } = await generateText({
-    model: openai("gpt-4o-mini"),
+    model: createGroq({ apiKey: process.env.GROQ_API_KEY?.trim() })(process.env.GROQ_ASK_KAUN_MODEL?.trim() || "openai/gpt-oss-20b"),
+    maxRetries: 0,
     system: `You are an RTI (Right to Information Act 2005) expert for Karnataka, India.
 Generate a formal RTI application that:
 - Follows the standard Karnataka RTI format exactly

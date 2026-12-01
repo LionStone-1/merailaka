@@ -7,7 +7,7 @@
  * Next flushes the shell — status line and headers included — before the
  * suspended body runs, so a notFound() thrown by the page arrives after the
  * 200 has already gone out and the response is a soft 404: the not-found body
- * under an HTTP 200. Crawlers index that, and anything reading Kaun
+ * under an HTTP 200. Crawlers index that, and anything reading CivicLens
  * programmatically is told a seat exists when it does not.
  *
  * The fix is to answer above the boundary, in layout.tsx. That only works if

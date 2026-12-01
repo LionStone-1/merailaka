@@ -9,7 +9,7 @@ import { isKnownSeat } from "@/lib/india/seats"
  * body runs. A notFound() thrown by the page therefore arrives after 200 OK
  * has gone out: /c/99-999 served the not-found body under an HTTP 200 on
  * production. Search engines index that as a real page and anything reading
- * Kaun programmatically is told a seat exists when it does not.
+ * CivicLens programmatically is told a seat exists when it does not.
  *
  * A layout is OUTSIDE that boundary. Nothing has been flushed when it runs, so
  * notFound() here is a real 404 — which is what makes this file worth the extra
