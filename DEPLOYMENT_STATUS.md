@@ -27,6 +27,7 @@ All 21 migrations applied, including the schema baseline, PostGIS 3.3.7, functio
 | National parliamentary constituency boundaries | 543 from the DataMeet and shijithpk sources in the upstream crosswalk |
 | Parliament roster | 789 current and historical member rows from Sansad, with 536 seats linked to a sitting MP at import |
 | Karnataka public procurement | 2,492 unique published tenders from 11 agencies at initial load |
+| Historical tender awards, Vonter ODbL 1.0 | 131,551 tenders (2009–2026), 49,923 supplier award rows |
 | Bengaluru MLA records | 26 source-linked Election Commission affidavit records via MyNeta |
 | Municipal budget | 1,379 coded BBMP budget estimate lines for 2019–20 and 2020–21 |
 | Source-cited Bengaluru civic project records | 6 seeded by the upstream migrations |
@@ -42,7 +43,7 @@ OpenCity’s work-order download returned HTTP 403. IFMS established a session a
 | Application | Public homepage and ward API return 200. The map rendered at 1280 px and 390 px without horizontal overflow. The local browser searched for Jayanagar East and selected corporation 4, ward 11. |
 | Civic APIs | Ward, spending and contractor APIs returned 200 on the database-backed deployment. Contractor coverage still depends on historical source ingestion. |
 | Spatial lookup | A deployed pin resolved to Tilak Nagara and its overlapping legacy ward, Byrasandra. |
-| Reporting and permissions | Redis is connected. Invalid submissions return 400 and unauthenticated admin requests return 401. Pending photos have a private bucket and approved photos have a public bucket. A production synthetic write was declined by automatic approval review, leaving actual submission and photo moderation unverified. |
+| Reporting and permissions | Redis is connected. Invalid submissions return 400 and unauthenticated admin requests return 401. Pending photos have a private bucket and approved photos have a public bucket. Three isolated route tests passed for successful submission, malformed identity rejection and migration compatibility. Invalid deployed submissions return 400. A production synthetic write was declined by automatic approval review, leaving actual production photo moderation unverified. |
 | AI | Ask Kaun uses the owned free Groq account and read-only civic tools. The deployed assistant returned Jayanagar East, ward 11, South. This matched the spatial database record. Other OpenAI-dependent automation and live research have no paid key. |
 | Local checks | 884 Node tests passed and four were skipped. Type checking and the Vercel production build passed. Web lint reported no errors. The production dependency audit reported zero advisories. The release GitHub Actions CI passed. |
 
@@ -61,3 +62,5 @@ The current deployment uses Vercel Hobby, Supabase Free, Upstash Free and a Groq
 ## CivicLens branding update
 
 The independently operated application is named CivicLens. Visible app labels and metadata use this name, with the upstream source attribution and MIT license retained. RTI drafting uses the configured Groq provider. Existing Vercel and GitHub resource addresses remain the maintenance destinations listed above.
+
+The historical awards snapshot imported atomically and its committed counts were independently verified. Its weekly refresh uses the original adapter, a verified TLS connection, a PostgreSQL advisory lock, snapshot freshness and size checks, and encrypted repository credentials. Award records retain the upstream ODbL attribution. Historical BBMP work-order and derived contractor-profile data still require an available authorized source.
