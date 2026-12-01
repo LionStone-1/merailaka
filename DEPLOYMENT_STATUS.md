@@ -64,3 +64,7 @@ The current deployment uses Vercel Hobby, Supabase Free, Upstash Free and a Groq
 The independently operated application is named CivicLens. Visible app labels and metadata use this name, with the upstream source attribution and MIT license retained. RTI drafting uses the configured Groq provider. Existing Vercel and GitHub resource addresses remain the maintenance destinations listed above.
 
 The historical awards snapshot imported atomically and its committed counts were independently verified. Its weekly refresh uses the original adapter, a verified TLS connection, a PostgreSQL advisory lock, snapshot freshness and size checks, and encrypted repository credentials. Award records retain the upstream ODbL attribution. Historical BBMP work-order and derived contractor-profile data still require an available authorized source.
+
+## National profile data import
+
+Imported the upstream platform's publicly readable national civic records through its anonymous public API on 1 December 2026. The import includes 804 parliamentary roster rows, 543 reviewed affidavits, 4,878 activity rows, 553 MPLADS rows, 5,599 central projects and 49,067 monthly project snapshots. Original source URLs and source dates are retained. Database MP IDs are remapped by the upstream natural identity of Sansad member number, house and term, with the import committed atomically. Generated project cost differences are recomputed by PostgreSQL. These datasets have their original reporting dates and should not be read as real-time government updates.
