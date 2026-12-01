@@ -1,0 +1,36 @@
+name: Refresh historical tender awards
+on:
+  schedule:
+    - cron: '30 5 * * 0'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: historical-tender-import
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Download and validate source snapshot
+        env:
+          KAUN_DATABASE_URL: ${{ secrets.KAUN_DATABASE_URL }}
+          PGPASSWORD: ${{ secrets.KAUN_DATABASE_PASSWORD }}
+        run: |
+          curl --fail --location --retry 3 --max-time 120 https://raw.githubusercontent.com/Vonter/blr-tenders-bids/main/data/tenders.parquet -o /tmp/tenders.parquet
+          node scripts/refresh-historical-tenders.mjs /tmp/tenders.parquet /tmp/tenders.sql
+      - name: Apply validated snapshot atomically
+        env:
+          KAUN_DATABASE_URL: ${{ secrets.KAUN_DATABASE_URL }}
+          PGPASSWORD: ${{ secrets.KAUN_DATABASE_PASSWORD }}
+        run: supabase db query --remote="$KAUN_DATABASE_URL" --file /tmp/tenders.sql --yes
