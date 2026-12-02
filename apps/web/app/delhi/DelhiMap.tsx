@@ -2,7 +2,8 @@
 
 import dynamic from "next/dynamic"
 import { useRef, useState } from "react"
-import type { PcFeatureProps } from "@/components/india/IndiaMapView"
+import { locationProblemCopy, requestDeviceLocation } from "@/lib/ward-location"
+import type { ConstituencyMapActions, PcFeatureProps } from "@/components/india/IndiaMapView"
 import { DELHI_STATE_CODE, delhiRepresentative } from "@/lib/delhi-representatives"
 
 const REGION = { stateCode: DELHI_STATE_CODE, center: [28.64, 77.18] as [number, number], zoom: 10 }
@@ -14,7 +15,31 @@ const MapView = dynamic(() => import("@/components/india/IndiaMapView"), {
 export function DelhiMap() {
   const [features, setFeatures] = useState<PcFeatureProps[] | null>(null)
   const [selected, setSelected] = useState<PcFeatureProps | null>(null)
-  const focusRef = useRef<{ focus: (pcCode: string) => void } | null>(null)
+  const focusRef = useRef<ConstituencyMapActions | null>(null)
+  const [locating, setLocating] = useState(false)
+  const [locationMessage, setLocationMessage] = useState("")
+
+  async function locate() {
+    setLocating(true)
+    setLocationMessage("")
+    try {
+      const fix = await requestDeviceLocation(navigator)
+      if ("problem" in fix) {
+        setLocationMessage(locationProblemCopy(fix.problem))
+        return
+      }
+      const seat = focusRef.current?.constituencyAt(fix.lat, fix.lng)
+      if (!seat) {
+        setLocationMessage("No single Delhi constituency matched. Choose one from the list.")
+        return
+      }
+      setSelected(seat)
+      focusRef.current?.focus(seat.pc_code)
+      setLocationMessage(`Lok Sabha constituency: ${seat.pc_name}`)
+    } finally {
+      setLocating(false)
+    }
+  }
   const choices = features?.slice().sort((a, b) => a.pc_no - b.pc_no) ?? []
   const representative = selected ? delhiRepresentative(selected.pc_code) : undefined
 
@@ -43,7 +68,7 @@ export function DelhiMap() {
         <MapView values={null} breaks={[]} layer={null} stateFilter={null} region={REGION}
           focusRef={focusRef} onSelect={setSelected} onFeaturesLoaded={setFeatures} selectedSeatCode={selected?.pc_code} />
       </div>
-      <div className="pointer-events-none absolute inset-x-3.5 bottom-8 z-10 flex flex-wrap items-end justify-between gap-2">
+      <div className="pointer-events-none absolute inset-x-3.5 bottom-8 z-10 flex flex-wrap items-end gap-2">
         {selected ? (
           <section aria-label="Selected constituency" className="pointer-events-auto min-w-0 flex-1 basis-60 border border-ink/30 bg-paper p-3 sm:max-w-sm">
             <div className="flex flex-wrap items-baseline gap-x-2">
@@ -58,7 +83,15 @@ export function DelhiMap() {
             )}
           </section>
         ) : <p className="max-w-72 border border-ink/30 bg-paper px-3 py-2 text-sm">Select a constituency to see its MP. These are not municipal wards.</p>}
-        <a href="#delhi-civic-services" className="pointer-events-auto inline-flex min-h-11 items-center border border-ink/40 bg-paper px-3 text-sm font-semibold hover:bg-paper-muted">Delhi civic services ↓</a>
+        <div className="ml-auto flex flex-wrap gap-2">
+          <button type="button" disabled={locating || choices.length === 0} onClick={locate}
+            className="pointer-events-auto min-h-11 border border-ink/40 bg-paper px-3 text-sm font-semibold hover:bg-paper-muted disabled:opacity-60">
+            {locating ? "Finding location…" : "My location"}
+          </button>
+          <a href="#delhi-today" className="pointer-events-auto inline-flex min-h-11 items-center border border-ink/40 bg-paper px-3 text-sm font-semibold hover:bg-paper-muted">Delhi Today ↓</a>
+          <a href="#delhi-civic-services" className="pointer-events-auto inline-flex min-h-11 items-center border border-ink/40 bg-paper px-3 text-sm font-semibold hover:bg-paper-muted">Civic services ↓</a>
+        </div>
+        <div role="status" className={locationMessage ? "basis-full border border-ink/30 bg-paper px-3 py-2 text-sm" : "sr-only"}>{locationMessage}</div>
       </div>
     </>
   )

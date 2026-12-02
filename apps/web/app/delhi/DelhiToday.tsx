@@ -1,0 +1,89 @@
+import { Suspense } from "react"
+import { DELHI_NEWS_FEED, DELHI_NEWS_URL, parseDelhiNews } from "@/lib/delhi-news-feed"
+
+const UPDATES = [
+  ["Air quality · वायु गुणवत्ता", "Station readings from CPCB", "https://airquality.cpcb.gov.in/AQI_India/"],
+  ["GRAP restrictions", "Read current orders from CAQM", "https://caqm.nic.in/"],
+  ["Metro updates · मेट्रो", "Check Delhi Metro service notices", "https://www.delhimetrorail.com/"],
+  ["Traffic · यातायात", "Check Delhi Traffic Police advisories", "https://traffic.delhipolice.gov.in/"],
+  ["Water supply · जल आपूर्ति", "Check Delhi Jal Board notices", "https://delhijalboard.delhi.gov.in/jalboard/press-release"],
+] as const
+
+const GUIDE = [
+  ["Metro network map", "Find stations and interchanges", "https://www.delhimetrorail.com/network_map"],
+  ["Delhi buses", "Check routes and services from DTC", "https://dtc.delhi.gov.in/"],
+  ["Government hospitals", "Find a hospital in the Delhi Health Department directory", "https://health.delhi.gov.in/health/delhi-government-hospitals"],
+  ["Municipal services", "Browse the MCD service portal", "https://mcdonline.nic.in/"],
+  ["Parks and places to visit", "Explore Delhi Tourism’s directory", "https://delhitourism.gov.in/"],
+] as const
+
+function SourceList({ links }: { links: readonly (readonly [string, string, string])[] }) {
+  return (
+    <ul className="grid gap-2 sm:grid-cols-2">
+      {links.map(([title, detail, url]) => (
+        <li key={url}>
+          <a className="block h-full border border-ink/20 p-3 hover:bg-paper-muted" href={url}>
+            <span className="font-semibold text-accent underline">{title}</span>
+            <span className="block text-sm text-ink/75">{detail}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+const date = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" })
+
+async function DelhiHeadlines() {
+  let headlines: ReturnType<typeof parseDelhiNews> | null = null
+  try {
+    const response = await fetch(DELHI_NEWS_FEED, {
+      next: { revalidate: 900 },
+      signal: AbortSignal.timeout(4500),
+    })
+    if (response.ok) headlines = parseDelhiNews(await response.text())
+  } catch {
+    // The map and official notices remain usable when the news source is down.
+  }
+  return (
+    <div className="space-y-2">
+      {headlines?.length ? (
+        <ul className="divide-y divide-ink/20 border-y border-ink/20">
+          {headlines.map(item => (
+            <li key={item.url} className="py-3">
+              <a href={item.url} className="font-semibold text-accent underline" referrerPolicy="no-referrer">{item.title}</a>
+              <p className="mt-1 text-xs text-ink/75">{item.publisher} via Google News · <time dateTime={item.published}>{date.format(new Date(item.published))} IST</time></p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-sm">{headlines ? "No recent headlines are available." : "Couldn’t load headlines right now."}</p>
+      )}
+      <a className="inline-flex min-h-11 items-center text-sm text-accent underline" href={DELHI_NEWS_URL} referrerPolicy="no-referrer">Browse more Delhi civic news</a>
+    </div>
+  )
+}
+
+export function DelhiToday() {
+  return (
+    <>
+      <section id="delhi-today" aria-labelledby="delhi-today-heading" className="space-y-4">
+        <h2 id="delhi-today-heading" className="text-2xl font-semibold">Delhi Today <span lang="hi" className="text-lg font-normal">दिल्ली आज</span></h2>
+        <a href="#delhi-local-guide" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline">Jump to the Local Guide ↓</a>
+        <h3 className="text-lg font-semibold">Official updates</h3>
+        <p className="text-sm text-ink/75">These links open the issuing agencies’ websites. Merailaka doesn’t monitor live restrictions or service outages yet.</p>
+        <SourceList links={UPDATES} />
+        <h3 className="text-lg font-semibold">Delhi civic news</h3>
+        <p className="text-sm text-ink/75">Headlines from the last seven days, not official advisories.</p>
+        <Suspense fallback={<p role="status" className="text-sm">Loading Delhi headlines…</p>}>
+          <DelhiHeadlines />
+        </Suspense>
+      </section>
+      <section id="delhi-local-guide" aria-labelledby="delhi-local-guide-heading" className="space-y-3 border-t border-ink/20 pt-4">
+        <h2 id="delhi-local-guide-heading" className="text-2xl font-semibold">Delhi Local Guide</h2>
+        <p className="text-sm text-ink/75">Official directories for getting around and finding services. These links don’t use your device location.</p>
+        <SourceList links={GUIDE} />
+      </section>
+    </>
+  )
+}

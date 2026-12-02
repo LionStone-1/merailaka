@@ -21,7 +21,7 @@ import { indiaHref } from "@/lib/host-routing"
 import { LOK_SABHA_SEATS } from "@/lib/india/constants"
 import { PageHeader, indiaSectionNav } from "@/components/shared/PageHeader"
 import { MapLayerPicker, type PickerLegend } from "@/components/shared/MapLayerPicker"
-import type { PcFeatureProps } from "./IndiaMapView"
+import type { ConstituencyMapActions, PcFeatureProps } from "./IndiaMapView"
 
 const IndiaMapView = dynamic(() => import("./IndiaMapView"), { ssr: false })
 
@@ -62,7 +62,7 @@ export default function IndiaHome({ mps }: { mps: MpLite[] }) {
   const [values, setValues] = useState<Record<string, number> | null>(null)
   const [layerLoading, setLayerLoading] = useState(false)
   const [q, setQ] = useState("")
-  const focusRef = useRef<{ focus: (pcCode: string) => void } | null>(null)
+  const focusRef = useRef<ConstituencyMapActions | null>(null)
 
   /**
    * A seat named by the URL that has not been matched to a polygon yet.

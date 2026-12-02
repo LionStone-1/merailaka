@@ -26,7 +26,13 @@ import { INDIA_CENTER, INDIA_MAX_ZOOM, INDIA_MIN_ZOOM, INDIA_ZOOM, PC_GEOJSON_UR
 import { NO_DATA_FILL, NO_DATA_STROKE } from "@/lib/india/viz"
 import { rampFor, type IndiaLayerMeta } from "@/lib/india/layers"
 import type { MapView } from "@/lib/india/map-view-store"
+import { uniqueConstituencyAt } from "@/lib/current-ward"
 import { regionalMapPadding, scopeConstituencyGeometry } from "@/lib/india/pc-map-scope"
+
+export type ConstituencyMapActions = {
+  focus: (pcCode: string) => void
+  constituencyAt: (lat: number, lng: number) => PcFeatureProps | null
+}
 
 export interface PcFeatureProps {
   pc_code: string
@@ -88,7 +94,7 @@ interface Props {
   selectedSeatCode?: string | null
   onSelect: (pc: PcFeatureProps) => void
   /** Set by the parent so the search box can fly to a seat. */
-  focusRef?: MutableRefObject<{ focus: (pcCode: string) => void } | null>
+  focusRef?: MutableRefObject<ConstituencyMapActions | null>
   onFeaturesLoaded?: (features: PcFeatureProps[]) => void
   /**
    * Where to open the map, when the visitor has been here before in this tab.
@@ -229,6 +235,15 @@ export default function IndiaMapView({
   useEffect(() => {
     if (!focusRef) return
     focusRef.current = {
+      constituencyAt: (lat, lng) => {
+        const features: Feature[] = []
+        geojsonRef.current?.eachLayer(layer => {
+          const feature = (layer as { feature?: Feature }).feature
+          if (feature) features.push(feature)
+        })
+        const properties = uniqueConstituencyAt(features, lat, lng)
+        return properties as PcFeatureProps | null
+      },
       focus: (pcCode: string) => {
         const gj = geojsonRef.current
         const map = mapRef.current
