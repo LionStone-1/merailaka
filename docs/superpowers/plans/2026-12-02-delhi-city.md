@@ -29,9 +29,11 @@
 
 **Files:** `apps/web/app/delhi/page.tsx`, `apps/web/lib/host-routing.ts`, `apps/web/components/shared/PageHeader.tsx`, `apps/web/components/shared/SurfaceSwitcher.tsx`, `tests/host-routing.test.mjs`.
 
-- [ ] Add failing routing cases for `/delhi` pass-through on the root and Bengaluru hosts before and after the India-root cutover, and an expected **Delhi** entry in the shared switcher.
-- [ ] Implement the Delhi city landing and shared navigation using `/delhi` as the destination. Mark Delhi active only on its own city surface and link to the existing Civic Help entry. Keep the existing switcher links working.
-- [ ] Run the routing tests. At 390px, use Tab and Enter to reach Delhi from the Bengaluru and India surfaces, check active labeling, and confirm the links do not overflow or loop.
+- [x] Add failing routing cases for `/delhi` pass-through on the root and Bengaluru hosts before and after the India-root cutover, and an expected **Delhi** entry in the shared switcher.
+- [x] Implement the Delhi city landing and shared navigation using `/delhi` as the destination. Mark Delhi active only on its own city surface and link to the existing Civic Help entry. Keep the existing switcher links working.
+- [x] Run the routing tests. At 390px, verify keyboard navigation to Delhi from the Bengaluru and India surfaces, check active labeling, and confirm the links do not overflow or loop.
+
+**Task 1 checkpoint:** The first routing run failed in three places for the missing Delhi option; all 41 routing and Civic Help checks passed afterwards. Web lint completed with 20 existing warnings and no errors, and typecheck and production build passed. Browser checks at 390px found no horizontal overflow on the two map surfaces and confirmed that Civic Help keeps its own city selector without highlighting Bengaluru in the global nav. The full suite had 857 passes, 4 skips, and the same 11 baseline failures. NDMC and Cantonment are official links only until Task 2.
 
 ### Task 2: Delhi authority routing and complaint follow-up
 

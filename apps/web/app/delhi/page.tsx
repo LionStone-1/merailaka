@@ -1,0 +1,46 @@
+import type { Metadata } from "next"
+import { headers } from "next/headers"
+import Link from "next/link"
+import { PageHeader } from "@/components/shared/PageHeader"
+import { civicCityOptions } from "@/lib/civic-help"
+
+export const metadata: Metadata = {
+  title: "Delhi civic services | Merailaka",
+  description: "Find official Delhi ward and complaint services, starting with Municipal Corporation of Delhi areas.",
+}
+
+export default async function DelhiPage() {
+  const host = (await headers()).get("host") ?? ""
+  const { wardLookupUrl } = civicCityOptions("delhi")
+
+  return (
+    <div className="fixed inset-0 overflow-y-auto bg-paper-canvas text-ink">
+      <PageHeader surface="delhi" host={host} />
+      <main className="mx-auto max-w-4xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
+        <div className="space-y-3">
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Delhi</h1>
+          <p className="max-w-prose text-lg">Find the right ward office or complaint channel for where you live.</p>
+        </div>
+        <section aria-labelledby="mcd-services" className="space-y-4 border border-ink/20 bg-paper p-4 sm:p-6">
+          <h2 id="mcd-services" className="text-2xl font-semibold">Municipal Corporation of Delhi (MCD)</h2>
+          <p>Look up your ward or zone on the official MCD site. For streetlights, damaged roads, or missed garbage collection, Civic Help can point you to the official complaint channel and keep a reference on this device.</p>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/civic-help?city=delhi" className="inline-flex min-h-11 items-center bg-ink px-4 py-2 text-sm font-semibold text-paper hover:bg-ink/85">
+              Get help with an MCD issue
+            </Link>
+            {wardLookupUrl && <a href={wardLookupUrl} className="inline-flex min-h-11 items-center border border-ink/40 px-4 py-2 text-sm font-semibold hover:bg-paper-muted">Find your MCD ward or zone</a>}
+          </div>
+        </section>
+        <section aria-labelledby="other-areas" className="space-y-3">
+          <h2 id="other-areas" className="text-xl font-semibold">Outside MCD?</h2>
+          <p>New Delhi Municipal Council and Delhi Cantonment have separate complaint channels. Use the official service for your area:</p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-1">
+            <li><a className="inline-flex min-h-11 items-center text-accent underline" href="https://www.ndmc.gov.in/complaints.aspx">NDMC complaints</a></li>
+            <li><a className="inline-flex min-h-11 items-center text-accent underline" href="https://delhi.cantt.gov.in/public-grievance-redressal/">Delhi Cantonment grievances</a></li>
+          </ul>
+        </section>
+        <p className="text-sm text-ink/70">Delhi’s ward map and representative directory aren’t available in Merailaka yet.</p>
+      </main>
+    </div>
+  )
+}

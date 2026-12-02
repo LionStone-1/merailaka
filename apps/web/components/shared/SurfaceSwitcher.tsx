@@ -44,7 +44,7 @@ export function SurfaceSwitcher({
   className = "",
 }: {
   /** Which surface is rendering this. Renders as text, not a link. */
-  current: SurfaceId
+  current: SurfaceId | null
   /** Request Host header. Absent, links resolve for the production domain. */
   host?: string
   /** Defaults to NEXT_PUBLIC_INDIA_ROOT — pass only in tests/stories. */
@@ -64,7 +64,7 @@ export function SurfaceSwitcher({
     >
       {links.map(link => {
         // One label set on every surface; the full name stays in aria-label.
-        const displayLabel = link.id === "india" ? "IN" : link.id === "city" ? "BLR" : "DATA"
+        const displayLabel = link.id === "india" ? "IN" : link.id === "city" ? "BLR" : link.label.toUpperCase()
         // One size at every width and in both variants: the switcher is the
         // same control wherever it appears, and 44px is a touch target.
         const cls = "min-h-11 min-w-11 px-3 font-mono text-[11px] font-semibold tracking-[0.08em] leading-none whitespace-nowrap transition-colors flex items-center justify-center"
