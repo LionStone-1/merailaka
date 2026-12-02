@@ -1,6 +1,8 @@
 "use client"
 
 import { SITE_URL } from "@/lib/site-url"
+import { civicContacts, civicWardHref } from "@/lib/civic-help"
+import Link from "next/link"
 
 import { useEffect, useRef, useState } from "react"
 import type { HistoricalWardRef } from "@/lib/gba-crosswalk"
@@ -18,11 +20,9 @@ const ISSUE_TYPES = [
 
 const COMPLAINT_AUTHORITY: Record<string, { name: string; number: string; url?: string }> = {
   hoarding:      { name: "BBMP",  number: "1533", url: "https://bbmpcitizen.com/" },
-  pothole:       { name: "BBMP",  number: "1533", url: "https://bbmpcitizen.com/" },
   flooding:      { name: "BBMP",  number: "1533", url: "https://bbmpcitizen.com/" },
   construction:  { name: "BBMP",  number: "1533", url: "https://bbmpcitizen.com/" },
   encroachment:  { name: "BBMP",  number: "1533", url: "https://bbmpcitizen.com/" },
-  garbage:       { name: "BBMP",  number: "1533", url: "https://bbmpcitizen.com/" },
   signal:        { name: "BTP",   number: "103",  url: "https://bangaloretrafficpolice.gov.in/" },
   other:         { name: "BBMP",  number: "1533", url: "https://bbmpcitizen.com/" },
 }
@@ -133,7 +133,10 @@ export default function ReportSheet({ lat, lng, wardNo, wardName, boundarySystem
     }
   }
 
-  const authority = issueType ? COMPLAINT_AUTHORITY[issueType] : null
+  const sharedContact = issueType === "pothole" || issueType === "garbage" ? civicContacts.municipal : null
+  const authority = sharedContact
+    ? { name: sharedContact.name, number: sharedContact.phone, url: undefined }
+    : issueType ? COMPLAINT_AUTHORITY[issueType] : null
 
   return (
     <div className="fixed inset-0 z-[1100] flex items-end md:items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="report-sheet-title">
@@ -152,6 +155,12 @@ export default function ReportSheet({ lat, lng, wardNo, wardName, boundarySystem
 
         {stage === "form" && (
           <>
+            {corporationId != null && gbaWardNo != null && (
+              <Link href={civicWardHref(corporationId, gbaWardNo)}
+                className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline">
+                Find the official complaint channel
+              </Link>
+            )}
             {/* Issue type grid */}
             <div>
               <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink/60 mb-3">What are you reporting?</p>
@@ -284,7 +293,7 @@ export default function ReportSheet({ lat, lng, wardNo, wardName, boundarySystem
               <div className="bg-paper-muted border border-ink/15 p-4 space-y-2">
                 <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink/60">Also file a formal complaint</p>
                 <p className="text-ink/85 text-sm">
-                  Call <span className="text-ink font-semibold font-mono tabular-nums">{authority.name} {authority.number}</span> — it creates a ticket and triggers a response deadline under the Sakala Act.
+                  Call <a href={`tel:${authority.number}`} className="text-accent font-semibold underline">{authority.name} {authority.number}</a> to ask about filing and request a complaint reference.
                 </p>
                 {authority.url && (
                   <a

@@ -12,7 +12,7 @@ import { readFileSync } from "node:fs"
 import { DB_PROXY_PATH, DEFAULT_SUPABASE_URL, proxiedStorageUrl, publicSupabaseConfig } from "../apps/web/lib/supabase-config.ts"
 import { CORPORATION_TENDERS_SHOWN, corporationDepartment, tenderTotal } from "../apps/web/lib/corporation-tenders.ts"
 
-const read = path => readFileSync(new URL(`../apps/web/${path}`, import.meta.url), "utf8")
+const read = path => readFileSync(new URL(`../apps/web/${path}`, import.meta.url), "utf8").replaceAll("\r\n", "\n")
 
 // ── Same-origin route ───────────────────────────────────────
 

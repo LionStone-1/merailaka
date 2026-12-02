@@ -40,7 +40,7 @@ export function ObjectPageSkeleton({
         nav={indiaSectionNav(backToMap ? "seat" : "project")}
         back={backToMap
           ? <BackToMap href={indiaHref("/")} />
-          : <BackLink href={indiaHref("/projects")} label="Projects" ariaLabel="Back to project overruns" />}
+          : <BackLink href={indiaHref("/projects")} label="Projects" ariaLabel="Back to central projects" />}
         width="3xl"
       />
 

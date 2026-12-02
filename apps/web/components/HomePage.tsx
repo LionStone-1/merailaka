@@ -15,37 +15,13 @@ import { PageHeader } from "@/components/shared/PageHeader"
 import { getCity } from "@/lib/cities"
 import { MAP_LAYERS, getLayer } from "@/lib/map-layers"
 import type { ChoroplethData } from "@/components/MapView"
-import { currentWardMeta, currentWardPinResult, featureContains, type CurrentWardMeta } from "@/lib/current-ward"
+import { currentWardFeatureAt, currentWardMeta, currentWardPinResult, featureContains, type CurrentWardMeta } from "@/lib/current-ward"
+import { locationProblemCopy, requestDeviceLocation, type LocationProblem } from "@/lib/ward-location"
+import { withDeadline } from "@/lib/deadline-fetch"
 import { GBA_CROSSWALK_URL, MATERIAL_OVERLAP, gbaWardKey, indexGbaCrosswalk, type GbaCrosswalkArtifact, type GbaCrosswalkRow } from "@/lib/gba-crosswalk"
 import { queryOrThrow } from "@/lib/supabase"
 import Link from "next/link"
 import { CIVIC_PROJECTS, searchCivicProjects } from "@/lib/civic-projects"
-
-/** Why "My location" found no ward. */
-export type LocationProblem = "blocked" | "dismissed" | "unavailable" | "timeout" | "unsupported"
-
-/**
- * A browser that has location blocked (for the site, for the browser app, or
- * by its own auto-block after repeated dismissals) fails the request without
- * showing a prompt, and on Chrome that block carries into incognito. Only the
- * site-level block is visible to the Permissions API, so a refusal that comes
- * back faster than anyone could answer a prompt counts as blocked too.
- */
-export function locationProblem(code: number, permission: string | null, elapsedMs: number): LocationProblem {
-  if (code === 1) return permission === "denied" || elapsedMs < 600 ? "blocked" : "dismissed"
-  if (code === 3) return "timeout"
-  return "unavailable"
-}
-
-export function locationProblemCopy(problem: LocationProblem): string {
-  switch (problem) {
-    case "blocked": return "Location is blocked in your browser or phone settings. Allow it for this site."
-    case "dismissed": return "Location wasn't shared."
-    case "unavailable": return "Your device couldn't find a location. Check that location is on."
-    case "timeout": return "Finding your location took too long."
-    case "unsupported": return "This browser can't share location."
-  }
-}
 
 const MapView = dynamic(() => import("@/components/MapView"), { ssr: false })
 
@@ -264,6 +240,13 @@ export default function HomePage({ host = "" }: { host?: string }) {
   const [showCard, setShowCard]       = useState(false)
   const [outOfBounds, setOutOfBounds] = useState(false)
   const [geoProblem, setGeoProblem]   = useState<LocationProblem | null>(null)
+  const [locationWard, setLocationWard] = useState(false)
+  const locationRequest = useRef(0)
+  const cancelLocationRequest = useCallback(() => {
+    locationRequest.current += 1
+    setGeoLoading(false)
+    setGeoProblem(null)
+  }, [])
   const [geoLoading, setGeoLoading]   = useState(false)
   const [showReport, setShowReport]     = useState(false)
   const [reportPickMode, setReportPickMode] = useState(false)
@@ -292,6 +275,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
   const [gbaRows, setGbaRows]           = useState<GbaCrosswalkRow[]>([])
   const [gbaRowsState, setGbaRowsState] = useState<"idle" | "loading" | "done">("idle")
   const searchInputRef = useRef<HTMLInputElement>(null)
+  const actionsToggleRef = useRef<HTMLButtonElement>(null)
   const actionsRef = useRef<HTMLDivElement>(null)
 
   // One boundary download per visit for everything on this page that needs it
@@ -463,6 +447,8 @@ export default function HomePage({ host = "" }: { host?: string }) {
   }
 
   const handleSearchSelect = async (ward: WardOption) => {
+    cancelLocationRequest()
+    setLocationWard(false)
     setSearchOpen(false)
     setSearchQuery("")
     mapViewRef.current?.panTo(ward.lat, ward.lng)
@@ -620,6 +606,8 @@ export default function HomePage({ host = "" }: { host?: string }) {
   }, [activeCity.center, activeCity.id, searchParams, loadWardCollection, loadGbaCrosswalk])
 
   const handlePin = useCallback((result: PinResult | null, lat: number, lng: number) => {
+    cancelLocationRequest()
+    setLocationWard(false)
     if (result === null && !pinLoading) {
       setPinLoading(true)
       setShowCard(true)
@@ -651,7 +639,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
         }).catch(() => {})
       }
     }
-  }, [pinLoading])
+  }, [pinLoading, cancelLocationRequest])
 
   const replaceSearch = useCallback((search: string) => {
     if (search === window.location.search) return
@@ -671,6 +659,8 @@ export default function HomePage({ host = "" }: { host?: string }) {
   }, [showCard, pinResult, pinLoading, replaceSearch])
 
   const handleClose = useCallback(() => {
+    cancelLocationRequest()
+    setLocationWard(false)
     setShowCard(false)
     setPinResult(null)
     setPinLoading(false)
@@ -680,7 +670,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
     reportResultRef.current = null
     wardInUrlRef.current = false
     replaceSearch(wardUrlSearch(window.location.search, null))
-  }, [replaceSearch])
+  }, [replaceSearch, cancelLocationRequest])
 
   // Phones: publish the ward sheet's height so map controls (the layer legend)
   // can sit above the folded sheet instead of behind it.
@@ -709,61 +699,52 @@ export default function HomePage({ host = "" }: { host?: string }) {
     }
   }, [showCard])
 
-  const handleFindMyWard = useCallback(() => {
-    if (!navigator.geolocation) {
-      setGeoProblem("unsupported")
-      return
-    }
+  const handleFindMyWard = useCallback(async () => {
+    const request = ++locationRequest.current
     setGeoLoading(true)
     setGeoProblem(null)
-    const requestedAt = Date.now()
-
-    const bail = setTimeout(() => {
-      setGeoLoading(false)
-      setGeoProblem("timeout")
-    }, 12000)
-
-    navigator.geolocation.getCurrentPosition(
-      async ({ coords }) => {
-        clearTimeout(bail)
-        setGeoProblem(null)
-        const { latitude: lat, longitude: lng } = coords
-        mapViewRef.current?.panTo(lat, lng)
-        setPinLoading(true)
-        setShowCard(true)
-        setOutOfBounds(false)
-        setGeoLoading(false)
-        if (mapViewRef.current) {
-          await mapViewRef.current.selectAt(lat, lng)
-          return
-        }
-        const result = await pinLookup(lat, lng)
-        if (!result?.found) {
-          setPinLoading(false)
-          setShowCard(false)
-          setOutOfBounds(true)
-        } else {
-          setPinResult({ ...result, lat, lng })
-          setPinLoading(false)
-        }
-      },
-      async error => {
-        clearTimeout(bail)
-        const elapsed = Date.now() - requestedAt
-        const permission = await navigator.permissions
-          ?.query({ name: "geolocation" })
-          .then(status => status.state)
-          .catch(() => null)
-        setGeoLoading(false)
-        setGeoProblem(locationProblem(error.code, permission ?? null, elapsed))
-      },
-      { timeout: 10000, maximumAge: 0 }
-    )
-  }, [])
+    try {
+      const location = await requestDeviceLocation(navigator)
+      if (request !== locationRequest.current) return
+      if ("problem" in location) {
+        setGeoProblem(location.problem)
+        return
+      }
+      const { lat, lng } = location
+      const collection = await withDeadline(loadWardCollection(), 10_000)
+      if (request !== locationRequest.current) return
+      if (!collection.features?.length) throw new Error("Ward boundaries unavailable")
+      const feature = currentWardFeatureAt(collection.features, lat, lng)
+      if (!feature) {
+        setGeoProblem("outside")
+        return
+      }
+      const ward = currentWardMeta(feature)
+      if (!ward || ward.gba_corporation_id == null || ward.gba_ward_no == null) throw new Error("Invalid ward identity")
+      const crosswalk = await withDeadline(loadGbaCrosswalk(), 5_000).catch(() => null)
+      if (request !== locationRequest.current) return
+      const row = crosswalk && indexGbaCrosswalk(crosswalk).get(gbaWardKey(ward.gba_corporation_id, ward.gba_ward_no))
+      const meta = currentWardMeta(feature, row || undefined, crosswalk?.version) ?? ward
+      const centre = wardOptionsFrom({ features: [feature] })[0]
+      mapViewRef.current?.panTo(lat, lng)
+      setPinResult({ ...currentWardPinResult(meta, null, activeCity.id), lat: centre?.lat, lng: centre?.lng })
+      setLocationWard(true)
+      setSearchOpen(false)
+      setSearchQuery("")
+      setOutOfBounds(false)
+      setPinLoading(false)
+      setShowCard(true)
+    } catch {
+      if (request === locationRequest.current) setGeoProblem("lookup")
+    } finally {
+      if (request === locationRequest.current) setGeoLoading(false)
+    }
+  }, [activeCity.id, loadWardCollection, loadGbaCrosswalk])
 
   return (
     <main ref={mapRootRef} className="signal-map city-map flex h-screen bg-paper-canvas text-ink overflow-hidden">
 
+      <h1 className="sr-only">{activeCity.name} wards</h1>
       <div className="relative flex-1 min-w-0 h-full transition-all duration-300">
 
         {/* The shared page header, floating over the map. Leaflet's controls sit
@@ -774,17 +755,20 @@ export default function HomePage({ host = "" }: { host?: string }) {
             on a phone the input needs the whole width. */}
         <div className={`city-map-header absolute top-3.5 left-3.5 right-3.5 pointer-events-none ${searchOpen ? "z-[1060]" : "z-[1010]"}`}>
           {searchOpen ? (
-            <div className="relative z-[1000] w-full pointer-events-auto">
+            <div className="relative z-[1000] w-full pointer-events-auto"
+              onBlur={event => {
+                if (!event.currentTarget.contains(event.relatedTarget)) closeSearch()
+              }}
+              onKeyDown={event => {
+                if (event.key === "Escape") closeSearch()
+              }}
+            >
               <div className="flex items-center w-full md:w-auto">
                 <input
                   ref={searchInputRef}
                   type="text"
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
-                  onKeyDown={e => {
-                    if (e.key === "Escape") closeSearch()
-                  }}
-                  onBlur={() => setTimeout(closeSearch, 200)}
                   placeholder={hasProjects ? "Search a ward or project..." : "Search ward..."}
                   aria-label={hasProjects ? "Search wards and projects" : "Search wards"}
                   autoFocus
@@ -897,6 +881,12 @@ export default function HomePage({ host = "" }: { host?: string }) {
                   <div className="hidden sm:block">
                     <CitySwitcher activeCityId={activeCity.id} />
                   </div>
+                  {activeCity.id === "bengaluru" && (
+                    <Link href="/civic-help" aria-label="Get help with a civic issue"
+                      className="flex min-h-11 shrink-0 items-center border border-ink/55 bg-paper px-2 text-xs font-semibold text-ink hover:bg-paper-muted sm:px-3">
+                      Civic help
+                    </Link>
+                  )}
                   <a
                     href="/how-it-works"
                     className="flex items-center justify-center w-11 h-11 bg-paper border border-ink/55 text-ink hover:bg-paper-muted font-mono text-xs font-bold shrink-0"
@@ -907,7 +897,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
                   </a>
                   <button
                     onClick={() => setSearchOpen(true)}
-                    className="flex items-center justify-center w-11 h-11 bg-paper border border-ink/55 text-ink hover:bg-paper-muted transition-colors"
+                    className={`items-center justify-center w-11 h-11 bg-paper border border-ink/55 text-ink hover:bg-paper-muted transition-colors ${activeLayer || showCard ? "flex" : "hidden sm:flex"}`}
                     aria-label={hasProjects ? "Search wards and projects" : "Search wards"}
                     title={hasProjects ? "Search wards and projects" : "Search wards"}
                   >
@@ -937,9 +927,14 @@ export default function HomePage({ host = "" }: { host?: string }) {
               />
             )}
             <p role="status" className={geoProblem ? "pointer-events-auto max-w-[calc(100vw-7.5rem)] bg-paper border border-ink/55 px-3 py-2 text-xs leading-snug text-ink/85" : "sr-only"}>
-              {geoProblem ? locationProblemCopy(geoProblem) : ""}
+              {geoProblem ? locationProblemCopy(geoProblem) : geoLoading ? "Finding your Bengaluru ward…" : ""}
             </p>
-            <div className="pointer-events-auto flex max-w-[calc(100vw-7.5rem)] items-stretch border border-ink bg-paper">
+            <div className="pointer-events-auto max-w-[calc(100vw-7.5rem)] border border-ink bg-paper">
+              <button type="button" onClick={() => setSearchOpen(true)}
+                className="flex min-h-11 w-full flex-wrap items-center justify-center gap-x-2 border-b border-ink/20 px-3 py-2 text-sm font-semibold text-ink hover:bg-paper-muted">
+                Find your ward <span className="text-xs font-normal text-ink/70">Search by name</span>
+              </button>
+              <div className="flex items-stretch justify-center">
               <button
                 onClick={handleFindMyWard}
                 disabled={geoLoading}
@@ -970,6 +965,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
                 )}
               </button>
               <span className="flex items-center px-3 text-xs text-ink/70 whitespace-nowrap">or tap the map</span>
+              </div>
             </div>
           </div>
         )}
@@ -1009,7 +1005,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
                   {activeCity.id === "bengaluru" && (
                     <button
                       role="menuitem"
-                      onClick={() => { setActionsOpen(false); setWardFinderOpen(true) }}
+                      onClick={() => { actionsToggleRef.current?.focus(); setActionsOpen(false); setWardFinderOpen(true) }}
                       className="w-full min-h-11 px-3 text-left text-sm text-ink hover:bg-ink/5"
                     >
                       {OLD_WARD_NUMBERS_LABEL}
@@ -1036,6 +1032,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
               )}
               <button
                 onClick={() => setActionsOpen(open => !open)}
+                ref={actionsToggleRef}
                 aria-label="More map actions"
                 aria-haspopup="menu"
                 aria-expanded={actionsOpen}
@@ -1107,7 +1104,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
       </div>
 
       {showCard && (
-        <WardCard result={pinResult} loading={pinLoading} onClose={handleClose} />
+        <WardCard result={pinResult} loading={pinLoading} initialTab={locationWard ? "citizen" : "who"} onClose={handleClose} onChangeWard={() => { handleClose(); setSearchOpen(true) }} />
       )}
 
       {outOfBounds && (

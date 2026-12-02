@@ -13,6 +13,7 @@ export const varthurGunjurRoad: CivicProject = {
   ownerAgency: "Karnataka Road Development Corporation Limited (KRDCL)",
   ownerAgencyShort: "KRDCL",
   nextTarget: "Dec 2026",
+  targetThrough: "2026-12-31",
   wardSignalNote: "KRDCL · ₹482–488 Cr reported · 14 properties pending",
   affectedWards: [
     { corporationId: 3, corporation: "East", wardNo: 40, name: "Varthur" },

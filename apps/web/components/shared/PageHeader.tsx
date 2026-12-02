@@ -13,7 +13,7 @@ import { SurfaceSwitcher } from "./SurfaceSwitcher"
  * re-learn where the way back and the surface switcher were. Now every page has
  * the same pieces in the same order:
  *
- *   [back] Mera Elaka <surface> [IN | BLR]  ·······  [section nav] [actions]
+ *   [back] Mera Elaka <surface> [India | Bengaluru]  ·······  [section nav] [actions]
  *
  * - The wordmark links to the surface's home and names the surface beside it
  *   ("India", "Bengaluru") from sm up. On a phone the switcher's filled
@@ -78,7 +78,7 @@ export function indiaSectionNav(current: IndiaSection): SectionNav {
     label: "India pages",
     items: [
       { id: "map", label: "Map", href: indiaHref("/") },
-      { id: "projects", label: "Project overruns", href: indiaHref("/projects") },
+      { id: "projects", label: "Central projects", href: indiaHref("/projects") },
     ],
     current: current === "seat" ? "map" : current === "project" ? "projects" : current,
     currentIsPage: current === "map" || current === "projects",

@@ -13,6 +13,7 @@ export const ejipuraKendriyaSadanFlyover: CivicProject = {
   ownerAgency: "Greater Bengaluru Authority (GBA), formerly BBMP",
   ownerAgencyShort: "GBA",
   nextTarget: "Nov 2026",
+  targetThrough: "2026-11-30",
   wardSignalNote: "GBA · ₹307.96 Cr revised cost reported · Nov 2026 target",
   affectedWards: [
     { corporationId: 1, corporation: "Central", wardNo: 24, name: "Agaram" },

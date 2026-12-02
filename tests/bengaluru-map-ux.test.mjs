@@ -17,7 +17,7 @@ import { stripTypeScriptTypes } from "node:module"
 import { MAP_LAYERS, formatLegendValue, wardsWithoutData } from "../apps/web/lib/map-layers.ts"
 import { MATERIAL_OVERLAP } from "../apps/web/lib/gba-crosswalk.ts"
 
-const read = path => readFileSync(new URL(`../apps/web/${path}`, import.meta.url), "utf8")
+const read = path => readFileSync(new URL(`../apps/web/${path}`, import.meta.url), "utf8").replaceAll("\r\n", "\n")
 const home = read("components/HomePage.tsx")
 const pulse = read("components/CityPulse.tsx")
 const finder = read("components/WardFinder.tsx")
@@ -48,9 +48,11 @@ async function load(parts) {
 }
 
 const { pulseHeadline, pulseSource } = await load([[pulse, ["decodeEntities", "pulseHeadline", "pulseSource"]]])
-const { formerWardMatches, wardUrlSearch, normalizeWardName, coveringCurrentWards, overlappedOldWards, locationProblem, locationProblemCopy } = await load([
+import { locationProblem, locationProblemCopy } from "../apps/web/lib/ward-location.ts"
+
+const { formerWardMatches, wardUrlSearch, normalizeWardName, coveringCurrentWards, overlappedOldWards } = await load([
   [finder, ["coveringCurrentWards", "overlappedOldWards"]],
-  [home, ["normalizeWardName", "formerWardMatches", "WARD_URL_PARAMS", "wardUrlSearch", "locationProblem", "locationProblemCopy"]],
+  [home, ["normalizeWardName", "formerWardMatches", "WARD_URL_PARAMS", "wardUrlSearch"]],
 ])
 
 // 1 ─ zoom control and search results never sit under/over header controls

@@ -149,7 +149,7 @@ export const NOT_COMPARED = new Set(["project_code", "ingested_at"])
  *  Identical to load-aliases.mjs — the committed decision files are read by
  *  hand, so the parser stays small enough to read in one sitting. */
 export function readCsv(path) {
-  const [header, ...lines] = readFileSync(path, "utf8").trim().split("\n")
+  const [header, ...lines] = readFileSync(path, "utf8").trim().split(/\r?\n/)
   const cols = header.split(",")
   return lines.map((line, i) => {
     const cells = []

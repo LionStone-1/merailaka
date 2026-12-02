@@ -12,7 +12,7 @@ import type { ReactNode } from "react"
 import { indiaHref } from "@/lib/host-routing"
 import { formatCrore, formatCroreDelta, formatMonth, formatPct, formatSlip } from "@/lib/india/format"
 import { divergingColor } from "@/lib/india/viz"
-import type { TrackedProject } from "@/lib/india/types"
+import type { CentralProject, TrackedProject } from "@/lib/india/types"
 
 /** Anchors the diverging ramp: ₹500 Cr over is "extreme", and so is 5 years. */
 export const OVERRUN_SCALE_CR = 500
@@ -37,6 +37,21 @@ export function SignedValue({ color, children }: { color: string; children: Reac
       <span aria-hidden="true" className="inline-block w-2 h-2 shrink-0" style={{ backgroundColor: color }} />
       {children}
     </span>
+  )
+}
+
+export function HistoricalProjectRow({ p }: { p: CentralProject }) {
+  return (
+    <Link href={indiaHref(`/projects/${encodeURIComponent(p.project_code)}`)}
+      className="block bg-paper border border-ink/15 hover:border-ink/35 p-4 focus-visible:outline-accent">
+      <div className="flex items-start justify-between gap-3">
+        <span className="text-sm font-medium">{p.project_name}</span>
+        <span className="text-ink/60 text-[11px] font-mono">{p.project_code}</span>
+      </div>
+      <p className="text-ink/60 text-xs mt-1">{[p.ministry, p.sector, p.state_raw].filter(Boolean).join(" · ")}</p>
+      <p className="text-sm mt-3">Last reported {formatMonth(p.last_seen_month)}.</p>
+      <p className="text-ink/70 text-xs mt-1">No cost, schedule or progress figures in the latest report.</p>
+    </Link>
   )
 }
 

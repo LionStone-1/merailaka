@@ -13,6 +13,7 @@ export const bsrpCorridor2MalligeLine: CivicProject = {
   ownerAgency: "Rail Infrastructure Development Company (Karnataka) Limited (K-RIDE)",
   ownerAgencyShort: "K-RIDE",
   nextTarget: "Dec 2028",
+  targetThrough: "2028-12-31",
   wardSignalNote: "K-RIDE · civil contract terminated 2025 · first services targeted Dec 2028",
   affectedWards: [
     { corporationId: 1, corporation: "Central", wardNo: 12, name: "Kasturi Nagar" },
