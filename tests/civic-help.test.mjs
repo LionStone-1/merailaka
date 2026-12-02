@@ -38,6 +38,8 @@ test("Delhi routes only supported issues to official MCD services", () => {
   assert.equal(civicCityOptions("delhi").wardLookupUrl, "https://mcdonline.nic.in/portal/zones")
   assert.equal(civicCityOptions("delhi").wardMapUrl, "https://sec.delhi.gov.in/sec/delimitation-order-2022")
   assert.equal(civicCityOptions("bengaluru").wardMapUrl, undefined)
+  assert.equal(civicCityOptions("delhi").wardViewerUrl, "https://webmap.mcd.gov.in/")
+  assert.equal(civicCityOptions("bengaluru").wardViewerUrl, undefined)
   assert.equal(civicCityOptions("delhi").complaintPortalUrl, "https://mcdonline.nic.in/")
 })
 

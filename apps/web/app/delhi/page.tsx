@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default async function DelhiPage() {
   const host = (await headers()).get("host") ?? ""
-  const { wardLookupUrl, wardMapUrl } = civicCityOptions("delhi")
+  const { wardLookupUrl, wardMapUrl, wardViewerUrl } = civicCityOptions("delhi")
 
   return (
     <div className="fixed inset-0 overflow-y-auto bg-paper-canvas text-ink">
@@ -41,8 +41,12 @@ export default async function DelhiPage() {
         </section>
         <section aria-labelledby="delhi-ward-map" className="space-y-2 border-t border-ink/20 pt-4">
           <h2 id="delhi-ward-map" className="text-xl font-semibold">MCD ward maps</h2>
-          <p>The Delhi State Election Commission publishes the final maps for all 250 MCD wards. Merailaka doesn’t yet offer interactive ward lookup or a Delhi representative directory.</p>
-          {wardMapUrl && <a className="inline-flex min-h-11 items-center text-accent underline" href={wardMapUrl}>View official MCD ward maps</a>}
+          <p>MCD’s interactive map shows its 250 wards and 12 zones. It is separate from Delhi’s revenue districts and election constituency maps, and does not provide ward lookup for NDMC or Delhi Cantonment.</p>
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
+            {wardViewerUrl && <a className="inline-flex min-h-11 items-center text-accent underline" href={wardViewerUrl}>Open the interactive MCD ward map</a>}
+            {wardMapUrl && <a className="inline-flex min-h-11 items-center text-accent underline" href={wardMapUrl}>View official MCD ward maps</a>}
+          </div>
+          <p className="text-sm text-ink/70">Merailaka doesn’t yet offer its own interactive Delhi ward lookup or representative directory.</p>
         </section>
       </main>
     </div>

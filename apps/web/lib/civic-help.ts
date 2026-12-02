@@ -63,6 +63,7 @@ type CivicCityOptions = {
   storageKey: string
   wardLookupUrl?: string
   wardMapUrl?: string
+  wardViewerUrl?: string
   complaintPortalUrl?: string
 }
 
@@ -80,6 +81,7 @@ const cities: Record<CivicCity, CivicCityOptions> = {
     storageKey: "merailaka.civic-complaints.delhi.v1",
     wardLookupUrl: "https://mcdonline.nic.in/portal/zones",
     wardMapUrl: "https://sec.delhi.gov.in/sec/delimitation-order-2022",
+    wardViewerUrl: "https://webmap.mcd.gov.in/",
     complaintPortalUrl: "https://mcdonline.nic.in/",
   },
 }
