@@ -26,7 +26,7 @@ import { INDIA_CENTER, INDIA_MAX_ZOOM, INDIA_MIN_ZOOM, INDIA_ZOOM, PC_GEOJSON_UR
 import { NO_DATA_FILL, NO_DATA_STROKE } from "@/lib/india/viz"
 import { rampFor, type IndiaLayerMeta } from "@/lib/india/layers"
 import type { MapView } from "@/lib/india/map-view-store"
-import { scopeConstituencyGeometry } from "@/lib/india/pc-map-scope"
+import { regionalMapPadding, scopeConstituencyGeometry } from "@/lib/india/pc-map-scope"
 
 export interface PcFeatureProps {
   pc_code: string
@@ -115,6 +115,7 @@ export default function IndiaMapView({
   const onSelectRef = useRef(onSelect)
   const onViewChangeRef = useRef(onViewChange)
   const resizeCleanupRef = useRef<(() => void) | null>(null)
+  const refitRegionRef = useRef<(() => void) | null>(null)
   /**
    * True while the view is the automatic whole-country fit and the visitor
    * has not touched the map since. While it holds, a container resize re-fits
@@ -202,7 +203,7 @@ export default function IndiaMapView({
   useEffect(() => {
     const map = mapRef.current
     const gj = geojsonRef.current
-    if (!map || !gj) return
+    if (!map || !gj || region) return
     const previous = prevFilterRef.current
     prevFilterRef.current = stateFilter
     if (restoredViewRef.current) { restoredViewRef.current = false; return }
@@ -222,7 +223,7 @@ export default function IndiaMapView({
       bounds = bounds ? bounds.extend(b) : b
     })
     if (bounds) map.fitBounds(bounds, { padding: [40, 40], animate: true })
-  }, [stateFilter, loading])
+  }, [stateFilter, loading, region])
 
   // Let the search box fly to a seat and select it.
   useEffect(() => {
@@ -237,11 +238,14 @@ export default function IndiaMapView({
           if (p?.pc_code !== pcCode) return
           const b = (l as unknown as { getBounds: () => ReturnType<LeafletGeoJSON["getBounds"]> }).getBounds()
           autoFitRef.current = false
-          map.fitBounds(b, { padding: [60, 60], animate: true })
+          map.fitBounds(b, {
+            ...(region ? regionalMapPadding(map.getSize().y) : { padding: [60, 60] }),
+            animate: !region,
+          })
         })
       },
     }
-  }, [focusRef])
+  }, [focusRef, region])
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return
@@ -270,8 +274,9 @@ export default function IndiaMapView({
         center: restored?.center ?? region?.center ?? INDIA_CENTER,
         zoom: restored?.zoom ?? region?.zoom ?? INDIA_ZOOM,
         scrollWheelZoom: !region,
-        minZoom: INDIA_MIN_ZOOM,
+        minZoom: region ? 8 : INDIA_MIN_ZOOM,
         maxZoom: region ? 16 : INDIA_MAX_ZOOM,
+        maxBoundsViscosity: region ? 1 : 0,
         // Fitting India needs a fractional zoom to get Kashmir and Kanyakumari
         // onto one screen at a readable size. Leaflet only honours fractional
         // zoom when zoomSnap is loosened; left at its default of 1 it rounds,
@@ -305,7 +310,8 @@ export default function IndiaMapView({
         cancelAnimationFrame(frame)
         frame = requestAnimationFrame(() => {
           map.invalidateSize()
-          if (autoFitRef.current) fitIndia(map, false)
+          if (refitRegionRef.current) refitRegionRef.current()
+          else if (autoFitRef.current) fitIndia(map, false)
         })
       }
       const t = setTimeout(remeasure, 60)
@@ -363,6 +369,21 @@ export default function IndiaMapView({
             },
           }).addTo(map)
 
+          const bounds = geojsonRef.current.getBounds()
+          if (region && bounds.isValid()) {
+            map.setMaxBounds(bounds.pad(0.5))
+            function fitRegion(force = false) {
+              if (map.getSize().x === 0 || map.getSize().y === 0) return
+              const atOverview = force || map.getZoom() <= map.getMinZoom()
+              const padding = regionalMapPadding(map.getSize().y)
+              const totalPadding = L.point(padding.paddingTopLeft).add(L.point(padding.paddingBottomRight))
+              map.setMinZoom(8) // Recompute from the floor, not from the previous viewport's minimum.
+              map.setMinZoom(map.getBoundsZoom(bounds, false, totalPadding))
+              if (atOverview) map.fitBounds(bounds, { ...padding, animate: false })
+            }
+            refitRegionRef.current = fitRegion
+            fitRegion(true)
+          }
           onFeaturesLoaded?.(data.features.map(f => f.properties))
           setLoading(false)
         })
@@ -382,6 +403,7 @@ export default function IndiaMapView({
       cancelled = true
       resizeCleanupRef.current?.()
       resizeCleanupRef.current = null
+      refitRegionRef.current = null
       mapRef.current?.remove()
       mapRef.current = null
       geojsonRef.current = null

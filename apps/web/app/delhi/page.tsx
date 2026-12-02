@@ -16,40 +16,42 @@ export default async function DelhiPage() {
 
   return (
     <div className="fixed inset-0 overflow-y-auto bg-paper-canvas text-ink">
-      <PageHeader surface="delhi" host={host} />
-      <main className="mx-auto max-w-4xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
-        <div className="space-y-3">
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Delhi</h1>
-          <p className="max-w-prose text-lg">Explore Delhi’s constituencies and find the right civic service for your area.</p>
+      <main>
+        <section aria-labelledby="delhi-map-title" className="relative isolate h-dvh min-h-[34rem] bg-paper-muted">
+          <div className="pointer-events-none absolute inset-x-3.5 top-3.5 z-[1010]">
+            <PageHeader surface="delhi" host={host} variant="overlay" />
+          </div>
+          <DelhiMap />
+        </section>
+        <div id="delhi-civic-services" className="mx-auto max-w-4xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
+          <section aria-labelledby="mcd-services" className="space-y-4 border border-ink/20 bg-paper p-4 sm:p-6">
+            <h2 id="mcd-services" className="text-2xl font-semibold">Municipal Corporation of Delhi (MCD)</h2>
+            <p>Look up your ward or zone on the official MCD site. For streetlights, damaged roads, or missed garbage collection, Civic Help can point you to the official complaint channel and keep a reference on this device.</p>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/civic-help?city=delhi" className="inline-flex min-h-11 items-center bg-ink px-4 py-2 text-sm font-semibold text-paper hover:bg-ink/85">
+                Get help with an MCD issue
+              </Link>
+              {wardLookupUrl && <a href={wardLookupUrl} className="inline-flex min-h-11 items-center border border-ink/40 px-4 py-2 text-sm font-semibold hover:bg-paper-muted">Find your MCD ward or zone</a>}
+            </div>
+          </section>
+          <section aria-labelledby="other-areas" className="space-y-3">
+            <h2 id="other-areas" className="text-xl font-semibold">Outside MCD?</h2>
+            <p>New Delhi Municipal Council and Delhi Cantonment have separate complaint channels. Use the official service for your area:</p>
+            <ul className="flex flex-wrap gap-x-5 gap-y-1">
+              <li><a className="inline-flex min-h-11 items-center text-accent underline" href="https://www.ndmc.gov.in/complaints.aspx">NDMC complaints</a></li>
+              <li><a className="inline-flex min-h-11 items-center text-accent underline" href="https://delhi.cantt.gov.in/public-grievance-redressal/">Delhi Cantonment grievances</a></li>
+            </ul>
+          </section>
+          <section aria-labelledby="delhi-ward-map" className="space-y-2 border-t border-ink/20 pt-4">
+            <h2 id="delhi-ward-map" className="text-xl font-semibold">MCD ward maps</h2>
+            <p>MCD’s interactive map shows its 250 wards and 12 zones. It is separate from Delhi’s revenue districts and election constituency maps, and does not provide ward lookup for NDMC or Delhi Cantonment.</p>
+            <div className="flex flex-wrap gap-x-5 gap-y-1">
+              {wardViewerUrl && <a className="inline-flex min-h-11 items-center text-accent underline" href={wardViewerUrl}>Open the interactive MCD ward map</a>}
+              {wardMapUrl && <a className="inline-flex min-h-11 items-center text-accent underline" href={wardMapUrl}>View official MCD ward maps</a>}
+            </div>
+            <p className="text-sm text-ink/70">Merailaka doesn’t yet offer its own interactive Delhi ward lookup or representative directory.</p>
+          </section>
         </div>
-        <DelhiMap />
-        <section aria-labelledby="mcd-services" className="space-y-4 border border-ink/20 bg-paper p-4 sm:p-6">
-          <h2 id="mcd-services" className="text-2xl font-semibold">Municipal Corporation of Delhi (MCD)</h2>
-          <p>Look up your ward or zone on the official MCD site. For streetlights, damaged roads, or missed garbage collection, Civic Help can point you to the official complaint channel and keep a reference on this device.</p>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/civic-help?city=delhi" className="inline-flex min-h-11 items-center bg-ink px-4 py-2 text-sm font-semibold text-paper hover:bg-ink/85">
-              Get help with an MCD issue
-            </Link>
-            {wardLookupUrl && <a href={wardLookupUrl} className="inline-flex min-h-11 items-center border border-ink/40 px-4 py-2 text-sm font-semibold hover:bg-paper-muted">Find your MCD ward or zone</a>}
-          </div>
-        </section>
-        <section aria-labelledby="other-areas" className="space-y-3">
-          <h2 id="other-areas" className="text-xl font-semibold">Outside MCD?</h2>
-          <p>New Delhi Municipal Council and Delhi Cantonment have separate complaint channels. Use the official service for your area:</p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-1">
-            <li><a className="inline-flex min-h-11 items-center text-accent underline" href="https://www.ndmc.gov.in/complaints.aspx">NDMC complaints</a></li>
-            <li><a className="inline-flex min-h-11 items-center text-accent underline" href="https://delhi.cantt.gov.in/public-grievance-redressal/">Delhi Cantonment grievances</a></li>
-          </ul>
-        </section>
-        <section aria-labelledby="delhi-ward-map" className="space-y-2 border-t border-ink/20 pt-4">
-          <h2 id="delhi-ward-map" className="text-xl font-semibold">MCD ward maps</h2>
-          <p>MCD’s interactive map shows its 250 wards and 12 zones. It is separate from Delhi’s revenue districts and election constituency maps, and does not provide ward lookup for NDMC or Delhi Cantonment.</p>
-          <div className="flex flex-wrap gap-x-5 gap-y-1">
-            {wardViewerUrl && <a className="inline-flex min-h-11 items-center text-accent underline" href={wardViewerUrl}>Open the interactive MCD ward map</a>}
-            {wardMapUrl && <a className="inline-flex min-h-11 items-center text-accent underline" href={wardMapUrl}>View official MCD ward maps</a>}
-          </div>
-          <p className="text-sm text-ink/70">Merailaka doesn’t yet offer its own interactive Delhi ward lookup or representative directory.</p>
-        </section>
       </main>
     </div>
   )

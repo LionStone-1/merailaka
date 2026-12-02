@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import test from "node:test"
-import { scopeConstituencyGeometry } from "../apps/web/lib/india/pc-map-scope.ts"
+import { regionalMapPadding, scopeConstituencyGeometry } from "../apps/web/lib/india/pc-map-scope.ts"
 import { DELHI_STATE_CODE, delhiRepresentative } from "../apps/web/lib/delhi-representatives.ts"
 
 const data = JSON.parse(readFileSync(new URL("../apps/web/public/india-pc.geojson", import.meta.url), "utf8"))
@@ -26,6 +26,11 @@ test("each Delhi seat links to its checked-in Sansad representative record", () 
     assert.ok(text.includes(`| Official profile | [sansad.in](${record.profileUrl}) |`))
   }
   assert.equal(delhiRepresentative("29-25"), undefined)
+})
+
+test("the regional fit leaves room for the map controls and selection card", () => {
+  assert.deepEqual(regionalMapPadding(550), { paddingTopLeft: [16, 134], paddingBottomRight: [16, 116] })
+  assert.deepEqual(regionalMapPadding(900), { paddingTopLeft: [24, 152], paddingBottomRight: [24, 136] })
 })
 
 test("the shared map keeps all India features when no scope is specified", () => {

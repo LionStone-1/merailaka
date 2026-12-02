@@ -142,9 +142,9 @@ body {
   }
 }
 
-/* Delhi is an inline map without a header overlay inside its viewport. */
+/* Match the city-map zoom clearance below the shared header. */
 .delhi-map .leaflet-top.leaflet-right {
-  top: 0 !important;
+  top: 52px !important;
 }
 .delhi-map .leaflet-control-zoom {
   display: block;
