@@ -16,7 +16,7 @@ The [Delhi State Election Commission’s 2022 final delimitation order](https://
 
 - Municipal service routing starts with the responsible body: MCD, NDMC, or Delhi Cantonment. Within MCD, wards and zones serve different purposes; a road or utility can still have a separate owner.
 - For land and revenue matters, Delhi’s [25 December 2025 notification](https://revenue.delhi.gov.in/revenue/notification-no-f223sdm-iihqland2025285-dated-25122025-creation-39-sub-divisions-13-areas) defines 13 revenue districts and 39 subdivisions. Do not assume old zone labels or reuse a district as a ward.
-- For elected representatives, the [Election Commission describes 70 Assembly and seven Lok Sabha constituencies](https://sec.delhi.gov.in/sec/delimitation-wards-municipal-corporation-delhi). The repo already contains all seven Delhi Lok Sabha features in `apps/web/public/india-pc.geojson`; the India map can filter to them via `/india?st=7`. They are not municipal wards.
+- For elected representatives, the [Election Commission describes 70 Assembly and seven Lok Sabha constituencies](https://sec.delhi.gov.in/sec/delimitation-wards-municipal-corporation-delhi). The repo contains all seven Delhi Lok Sabha features in `apps/web/public/india-pc.geojson`. The native `/delhi` map draws just those features, with the same attribution as the India map. The selected-seat card uses the [checked-in constituency records](../../wiki/docs/india/constituencies/index.md) to link to official 18th Lok Sabha biographies, not a live roster. The shapes are not municipal wards.
 
 No candidate geometry was imported or committed. This is a source review, not an assertion that no usable dataset exists.
 

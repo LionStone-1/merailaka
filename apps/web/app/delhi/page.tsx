@@ -3,10 +3,11 @@ import { headers } from "next/headers"
 import Link from "next/link"
 import { PageHeader } from "@/components/shared/PageHeader"
 import { civicCityOptions } from "@/lib/civic-help"
+import { DelhiMap } from "./DelhiMap"
 
 export const metadata: Metadata = {
-  title: "Delhi civic services | Merailaka",
-  description: "Find official Delhi ward and complaint services, starting with Municipal Corporation of Delhi areas.",
+  title: "Delhi map and civic services | Merailaka",
+  description: "Explore Delhi’s Lok Sabha constituencies and find official ward lookup and complaint services.",
 }
 
 export default async function DelhiPage() {
@@ -19,8 +20,9 @@ export default async function DelhiPage() {
       <main className="mx-auto max-w-4xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
         <div className="space-y-3">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Delhi</h1>
-          <p className="max-w-prose text-lg">Find the right ward office or complaint channel for where you live.</p>
+          <p className="max-w-prose text-lg">Explore Delhi’s constituencies and find the right civic service for your area.</p>
         </div>
+        <DelhiMap />
         <section aria-labelledby="mcd-services" className="space-y-4 border border-ink/20 bg-paper p-4 sm:p-6">
           <h2 id="mcd-services" className="text-2xl font-semibold">Municipal Corporation of Delhi (MCD)</h2>
           <p>Look up your ward or zone on the official MCD site. For streetlights, damaged roads, or missed garbage collection, Civic Help can point you to the official complaint channel and keep a reference on this device.</p>

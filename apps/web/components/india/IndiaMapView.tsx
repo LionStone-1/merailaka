@@ -18,7 +18,7 @@
 
 import { useEffect, useRef, useState, type MutableRefObject } from "react"
 import type { FitBoundsOptions, LatLngBoundsExpression, Map as LeafletMap, GeoJSON as LeafletGeoJSON, PathOptions } from "leaflet"
-import type { Feature } from "geojson"
+import type { Feature, FeatureCollection, Geometry } from "geojson"
 import { BASE_TILE_OPTIONS, BASE_TILE_URL } from "@/lib/base-map"
 import { INK, PAPER } from "@/lib/design-tokens"
 import { colorFor } from "@/lib/map-layers"
@@ -26,6 +26,7 @@ import { INDIA_CENTER, INDIA_MAX_ZOOM, INDIA_MIN_ZOOM, INDIA_ZOOM, PC_GEOJSON_UR
 import { NO_DATA_FILL, NO_DATA_STROKE } from "@/lib/india/viz"
 import { rampFor, type IndiaLayerMeta } from "@/lib/india/layers"
 import type { MapView } from "@/lib/india/map-view-store"
+import { scopeConstituencyGeometry } from "@/lib/india/pc-map-scope"
 
 export interface PcFeatureProps {
   pc_code: string
@@ -33,6 +34,7 @@ export interface PcFeatureProps {
   pc_no: number
   state_name: string
   pc_name: string
+  pc_name_hi?: string
   pc_name_norm: string
   geom_source: string
   /** Representative point [lng, lat], precomputed by the builder. */
@@ -81,6 +83,9 @@ interface Props {
   layer: IndiaLayerMeta | null
   /** st_code to zoom to and isolate, or null for all of India. */
   stateFilter: number | null
+  /** A fixed scope for a standalone regional map, read once when mounted. */
+  region?: { stateCode: number; center: [number, number]; zoom: number }
+  selectedSeatCode?: string | null
   onSelect: (pc: PcFeatureProps) => void
   /** Set by the parent so the search box can fly to a seat. */
   focusRef?: MutableRefObject<{ focus: (pcCode: string) => void } | null>
@@ -95,9 +100,11 @@ interface Props {
 }
 
 export default function IndiaMapView({
-  values, breaks, layer, stateFilter, onSelect, focusRef, onFeaturesLoaded,
+  values, breaks, layer, stateFilter: filter, region, selectedSeatCode, onSelect, focusRef, onFeaturesLoaded,
   initialView = null, onViewChange,
 }: Props) {
+  const stateFilter = region?.stateCode ?? filter
+  const selectedRef = useRef(selectedSeatCode)
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<LeafletMap | null>(null)
   const geojsonRef = useRef<LeafletGeoJSON | null>(null)
@@ -143,7 +150,10 @@ export default function IndiaMapView({
     if (filterRef.current !== null && p.st_code !== filterRef.current) return DIMMED_STYLE
 
     const activeLayer = layerRef.current
-    if (!activeLayer || !valuesRef.current) return SEAT_STYLE
+    if (!activeLayer || !valuesRef.current) {
+      if (p.pc_code === selectedRef.current) return { ...SEAT_STYLE, weight: 2.5, opacity: 1, fillOpacity: 0.34 }
+      return region ? { ...SEAT_STYLE, weight: 1.2, opacity: 0.85, fillOpacity: 0.12 } : SEAT_STYLE
+    }
 
     const value = valuesRef.current[p.pc_code]
     if (value === undefined) {
@@ -168,9 +178,10 @@ export default function IndiaMapView({
     breaksRef.current = breaks
     layerRef.current = layer
     filterRef.current = stateFilter
+    selectedRef.current = selectedSeatCode
     geojsonRef.current?.setStyle(styleFeature)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [values, breaks, layer, stateFilter, loading])
+  }, [values, breaks, layer, stateFilter, selectedSeatCode, loading])
 
   /**
    * Fit the whole country. Needs a measured container: fitting a 0×0 map
@@ -256,10 +267,11 @@ export default function IndiaMapView({
         // Coming back from a seat page: open where the visitor left off rather
         // than snapping to the whole country and making them find it again.
         // Otherwise these are only a starting point for the fit just below.
-        center: restored ? restored.center : INDIA_CENTER,
-        zoom: restored ? restored.zoom : INDIA_ZOOM,
+        center: restored?.center ?? region?.center ?? INDIA_CENTER,
+        zoom: restored?.zoom ?? region?.zoom ?? INDIA_ZOOM,
+        scrollWheelZoom: !region,
         minZoom: INDIA_MIN_ZOOM,
-        maxZoom: INDIA_MAX_ZOOM,
+        maxZoom: region ? 16 : INDIA_MAX_ZOOM,
         // Fitting India needs a fractional zoom to get Kashmir and Kanyakumari
         // onto one screen at a readable size. Leaflet only honours fractional
         // zoom when zoomSnap is loosened; left at its default of 1 it rounds,
@@ -273,7 +285,7 @@ export default function IndiaMapView({
 
       // Coming back with a remembered viewport keeps it; anything else opens on
       // the whole country, fitted to this container rather than a fixed zoom.
-      if (!restored) fitIndia(map, false)
+      if (!restored && !region) fitIndia(map, false)
 
       // Any direct handling of the map ends the automatic fit, so a resize
       // never yanks away a view the visitor chose. Programmatic moves (state
@@ -327,9 +339,13 @@ export default function IndiaMapView({
       }).addTo(map)
 
       fetch(PC_GEOJSON_URL)
-        .then(r => r.json())
-        .then((data) => {
+        .then(r => {
+          if (!r.ok) throw new Error("Constituency boundaries unavailable")
+          return r.json() as Promise<FeatureCollection<Geometry, PcFeatureProps>>
+        })
+        .then((collection) => {
           if (cancelled) return
+          const data = scopeConstituencyGeometry(collection, region?.stateCode)
           geojsonRef.current = L.geoJSON(data, {
             style: styleFeature,
             onEachFeature(feature, lyr) {
@@ -347,12 +363,19 @@ export default function IndiaMapView({
             },
           }).addTo(map)
 
-          onFeaturesLoaded?.(
-            (data.features as Array<{ properties: PcFeatureProps }>).map(f => f.properties))
+          onFeaturesLoaded?.(data.features.map(f => f.properties))
           setLoading(false)
         })
-        .catch(() => setLoading(false)) // show the basemap even if boundaries fail
+        .catch(() => {
+          if (cancelled) return
+          onFeaturesLoaded?.([])
+          setLoading(false) // show the basemap even if boundaries fail
+        })
 
+    }).catch(() => {
+      if (cancelled) return
+      onFeaturesLoaded?.([])
+      setLoading(false)
     })
 
     return () => {
@@ -367,11 +390,11 @@ export default function IndiaMapView({
   }, [])
 
   return (
-    <div className="india-map relative w-full h-full">
+    <div className={`relative h-full w-full ${region ? "delhi-map" : "india-map"}`}>
       {loading && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center bg-paper-canvas/80
+        <div role="status" className="absolute inset-0 z-10 flex items-center justify-center bg-paper-canvas/80
           font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink/70">
-          Loading 543 constituencies...
+          {region ? "Loading constituency boundaries…" : "Loading 543 constituencies…"}
         </div>
       )}
       <div ref={containerRef} className="w-full h-full" style={{ background: PAPER.canvas }} />

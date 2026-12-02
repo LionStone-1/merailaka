@@ -142,6 +142,14 @@ body {
   }
 }
 
+/* Delhi is an inline map without a header overlay inside its viewport. */
+.delhi-map .leaflet-top.leaflet-right {
+  top: 0 !important;
+}
+.delhi-map .leaflet-control-zoom {
+  display: block;
+}
+
 /* City map: the zoom buttons sit below the header strip at every width, never
  * on it. The strip is top-3.5 (14px) plus a 46px row at every width (44px
  * targets inside the switcher's 1px border), so it ends at 60px; 52px +
