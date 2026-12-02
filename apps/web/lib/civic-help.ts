@@ -62,6 +62,7 @@ type CivicCityOptions = {
   issues: readonly { id: CivicIssueId; label: string; agency: keyof typeof civicContacts }[]
   storageKey: string
   wardLookupUrl?: string
+  wardMapUrl?: string
   complaintPortalUrl?: string
 }
 
@@ -78,6 +79,7 @@ const cities: Record<CivicCity, CivicCityOptions> = {
       .map(issue => ({ ...issue, agency: "mcd" })),
     storageKey: "merailaka.civic-complaints.delhi.v1",
     wardLookupUrl: "https://mcdonline.nic.in/portal/zones",
+    wardMapUrl: "https://sec.delhi.gov.in/sec/delimitation-order-2022",
     complaintPortalUrl: "https://mcdonline.nic.in/",
   },
 }

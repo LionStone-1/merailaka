@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default async function DelhiPage() {
   const host = (await headers()).get("host") ?? ""
-  const { wardLookupUrl } = civicCityOptions("delhi")
+  const { wardLookupUrl, wardMapUrl } = civicCityOptions("delhi")
 
   return (
     <div className="fixed inset-0 overflow-y-auto bg-paper-canvas text-ink">
@@ -39,7 +39,11 @@ export default async function DelhiPage() {
             <li><a className="inline-flex min-h-11 items-center text-accent underline" href="https://delhi.cantt.gov.in/public-grievance-redressal/">Delhi Cantonment grievances</a></li>
           </ul>
         </section>
-        <p className="text-sm text-ink/70">Delhi’s ward map and representative directory aren’t available in Merailaka yet.</p>
+        <section aria-labelledby="delhi-ward-map" className="space-y-2 border-t border-ink/20 pt-4">
+          <h2 id="delhi-ward-map" className="text-xl font-semibold">MCD ward maps</h2>
+          <p>The Delhi State Election Commission publishes the final maps for all 250 MCD wards. Merailaka doesn’t yet offer interactive ward lookup or a Delhi representative directory.</p>
+          {wardMapUrl && <a className="inline-flex min-h-11 items-center text-accent underline" href={wardMapUrl}>View official MCD ward maps</a>}
+        </section>
       </main>
     </div>
   )
