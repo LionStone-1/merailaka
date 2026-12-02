@@ -27,6 +27,10 @@ The ward record has four sections:
 
 Ask Merailaka answers questions about available civic records. The Right to Information (RTI) tool drafts requests for residents to review and submit. Both tools require AI service configuration.
 
+## Get help with a civic issue
+
+[Civic Help](https://merailaka.vercel.app/civic-help) points residents to official complaint channels and lets them save complaint references privately in their browser. The [Delhi pilot](https://merailaka.vercel.app/civic-help?city=delhi) covers MCD areas only, excluding NDMC and Delhi Cantonment. It links to MCD's official ward finder and does not provide Delhi pin-to-ward lookup. Saved status is manual, not an official update.
+
 ## Explore parliamentary constituencies
 
 Search by constituency or MP, filter by state, and select a constituency to see its available representative records.

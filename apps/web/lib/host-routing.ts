@@ -99,7 +99,7 @@ export const PRODUCTION_ROOT_DOMAIN = "merailaka.vercel.app"
  * their query string. `/` is handled separately because it is only a city URL
  * when it carries city UI parameters.
  */
-export const CITY_UI_PATHS = ["/how-it-works", "/data", "/admin"] as const
+export const CITY_UI_PATHS = ["/how-it-works", "/data", "/admin", "/civic-help"] as const
 
 /**
  * Query parameters that make a bare "/" a city deep link. `?ward=` and

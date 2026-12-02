@@ -36,6 +36,7 @@ function pointInPolygon(lng: number, lat: number, polygon: PolygonCoordinates): 
 }
 
 export function featureContains(feature: Feature, lat: number, lng: number): boolean {
+  if (!feature.geometry) return false
   if (feature.geometry.type === "Polygon") {
     return pointInPolygon(lng, lat, feature.geometry.coordinates as PolygonCoordinates)
   }
@@ -43,6 +44,10 @@ export function featureContains(feature: Feature, lat: number, lng: number): boo
     return (feature.geometry.coordinates as PolygonCoordinates[]).some(polygon => pointInPolygon(lng, lat, polygon))
   }
   return false
+}
+
+export function currentWardFeatureAt(features: readonly Feature[], lat: number, lng: number): Feature | null {
+  return features.find(feature => feature.properties?.boundary_system === "gba-369-2025" && featureContains(feature, lat, lng)) ?? null
 }
 
 export function currentWardMeta(
