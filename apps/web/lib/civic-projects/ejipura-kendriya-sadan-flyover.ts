@@ -21,7 +21,7 @@ export const ejipuraKendriyaSadanFlyover: CivicProject = {
     { corporationId: 4, corporation: "South", wardNo: 28, name: "Kormangala East" },
     { corporationId: 4, corporation: "South", wardNo: 29, name: "Kormangala West" },
   ],
-  wardBasis: "Wards within 40 m of the flyover as mapped in OpenStreetMap (checked 17 September 2026). Merailaka derived this list; the agency does not publish one.",
+  wardBasis: "Wards within 40 m of the flyover as mapped in OpenStreetMap (checked 17 September 2026). Mera Ilaaka derived this list; the agency does not publish one.",
   aliases: [
     "Ejipura flyover",
     "Koramangala flyover",

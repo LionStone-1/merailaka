@@ -1,6 +1,6 @@
 ﻿---
 name: Add a city
-about: Propose adding a new city to Merailaka
+about: Propose adding a new city to Mera Ilaaka
 title: 'feat: add [City Name]'
 labels: 'new-city'
 ---

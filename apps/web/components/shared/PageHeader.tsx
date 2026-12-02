@@ -4,7 +4,7 @@ import { indiaHref, type SurfaceId } from "@/lib/host-routing"
 import { SurfaceSwitcher } from "./SurfaceSwitcher"
 
 /**
- * PageHeader — the one header every Merailaka page wears.
+ * PageHeader — the one header every Mera Ilaaka page wears.
  *
  * The map screens and the reading pages used to carry five different headers:
  * a wordmark chip with an "i" button on the city map, an India-only header with
@@ -13,7 +13,7 @@ import { SurfaceSwitcher } from "./SurfaceSwitcher"
  * re-learn where the way back and the surface switcher were. Now every page has
  * the same pieces in the same order:
  *
- *   [back] Merailaka <surface> [IN | BLR]  ·······  [section nav] [actions]
+ *   [back] Mera Ilaaka <surface> [IN | BLR]  ·······  [section nav] [actions]
  *
  * - The wordmark links to the surface's home and names the surface beside it
  *   ("India", "Bengaluru") from sm up. On a phone the switcher's filled
@@ -131,7 +131,7 @@ export function PageHeader({
           ${overlay ? "pointer-events-auto" : ""} ${FOCUS_INSET}`}
       >
         <span className="text-[17px] font-bold leading-none tracking-[-0.02em] text-ink">
-          Merailaka<span className="text-accent">?</span>
+          Mera Ilaaka
         </span>
         <span className="hidden text-sm font-normal text-ink/70 sm:inline">{context ?? home.label}</span>
       </Link>

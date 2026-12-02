@@ -1,10 +1,10 @@
-# Merailaka
+# Mera Ilaaka
 
 **Pin a place. Know who's responsible.**
 
-Merailaka is a civic data and accountability platform. Search or select a Bengaluru ward to find its boundaries, representative records, available spending data and civic contacts. Across India, explore Lok Sabha constituencies and track reported costs and timelines for central government projects.
+Mera Ilaaka is a civic data and accountability platform. Search or select a Bengaluru ward to find its boundaries, representative records, available spending data and civic contacts. Across India, explore Lok Sabha constituencies and track reported costs and timelines for central government projects.
 
-[Try Merailaka](https://merailaka.vercel.app) · [Report a problem](https://github.com/LionStone-1/merailaka/issues) · [Contribute](CONTRIBUTING.md)
+[Try Mera Ilaaka](https://merailaka.vercel.app) · [Report a problem](https://github.com/LionStone-1/merailaka/issues) · [Contribute](CONTRIBUTING.md)
 
 ## Explore Bengaluru wards
 
@@ -14,7 +14,7 @@ Open the Bengaluru map and search for a ward or select a place. A ward record op
 
 *Jayanagar East ward view. This screenshot illustrates the interface. Check the official roster for current officeholders.*
 
-Some historical records use former ward boundaries. Merailaka uses map overlap to associate those records with current wards and labels estimates in the ward view.
+Some historical records use former ward boundaries. Mera Ilaaka uses map overlap to associate those records with current wards and labels estimates in the ward view.
 
 The ward record has four sections:
 
@@ -25,7 +25,7 @@ The ward record has four sections:
 | **Citizen** | Neighbourhood infrastructure, amenities, environmental indicators and civic reports |
 | **Reach** | Civic agency contacts, local offices and help drafting an RTI application |
 
-Ask Merailaka answers questions about available civic records. The Right to Information (RTI) tool drafts requests for residents to review and submit. Both tools require AI service configuration.
+Ask Mera Ilaaka answers questions about available civic records. The Right to Information (RTI) tool drafts requests for residents to review and submit. Both tools require AI service configuration.
 
 ## Explore parliamentary constituencies
 
@@ -47,7 +47,7 @@ Screenshots were captured from the live site on 2 December 2026.
 
 ## Data sources and coverage
 
-Merailaka aggregates public records and open datasets from sources including OpenCity, DataMeet, the Karnataka Public Procurement Portal, Election Commission affidavits via MyNeta, CIVIC Bengaluru and OpenStreetMap.
+Mera Ilaaka aggregates public records and open datasets from sources including OpenCity, DataMeet, the Karnataka Public Procurement Portal, Election Commission affidavits via MyNeta, CIVIC Bengaluru and OpenStreetMap.
 
 Coverage varies by ward, dataset and time period. Check the reporting period and record type before interpreting budget figures, and consult the original affidavits for the status of declared cases.
 
@@ -86,7 +86,7 @@ The full configuration reference is [apps/web/.env.example](apps/web/.env.exampl
 | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public database access |
 | `SUPABASE_SERVICE_ROLE_KEY` | Privileged database operations on the server |
-| `GROQ_API_KEY` | Ask Merailaka and RTI drafting |
+| `GROQ_API_KEY` | Ask Mera Ilaaka and RTI drafting |
 | `GROQ_ASK_KAUN_MODEL` | Optional Groq model override |
 | `OPENAI_API_KEY` | Optional research and automation features |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Rate limiting |
@@ -135,7 +135,7 @@ These checks don't verify live credentials, database permissions or scheduled in
 
 ## Contributing
 
-I work on Merailaka as a collaborator. If you're looking for a place to start, a source-backed correction to a ward record, a note on missing data or a keyboard accessibility fix all make useful contributions.
+I work on Mera Ilaaka as a collaborator. If you're looking for a place to start, a source-backed correction to a ward record, a note on missing data or a keyboard accessibility fix all make useful contributions.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) and open a focused pull request against `main`. To propose another city, use the [city request template](https://github.com/LionStone-1/merailaka/issues/new?template=city-request.yml&labels=city-request). Include the boundary files or public data sources you know about so there's a concrete starting point.
 
@@ -143,6 +143,6 @@ Please keep source citations and redistribution terms with any data you contribu
 
 ## License and credits
 
-Merailaka builds on open-source work and public data contributed by others. The code is MIT licensed; the original copyright and permission notice is preserved in [LICENSE](LICENSE), with attribution in [NOTICE.md](NOTICE.md).
+Mera Ilaaka builds on open-source work and public data contributed by others. The code is MIT licensed; the original copyright and permission notice is preserved in [LICENSE](LICENSE), with attribution in [NOTICE.md](NOTICE.md).
 
 Datasets keep their own licenses and source requirements. The code license doesn't replace those terms.

@@ -156,7 +156,7 @@ export default function StatusPage() {
 
   const activityTabs = [
     { id: "reports" as const, label: "Reports", count: data?.recent_reports.length ?? 0 },
-    { id: "questions" as const, label: "Ask Merailaka", count: data?.recent_questions.length ?? 0 },
+    { id: "questions" as const, label: "Ask Mera Ilaaka", count: data?.recent_questions.length ?? 0 },
     { id: "signals" as const, label: "Signals", count: data?.recent_signals.length ?? 0 },
     { id: "facts" as const, label: "Community", count: data?.recent_community_facts.length ?? 0 },
   ]
@@ -269,7 +269,7 @@ export default function StatusPage() {
               </section>
             )}
 
-            {/* Ward Crosswalk — Merailaka-derived public dataset */}
+            {/* Ward Crosswalk — Mera Ilaaka-derived public dataset */}
             <section className="bg-paper border border-ink/15 mb-8">
               <div className="px-4 py-3 border-b border-ink/15 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <h2 className={EYEBROW}>Ward Crosswalk · BBMP-Final-225 ↔ DataMeet-243</h2>
@@ -401,7 +401,7 @@ export default function StatusPage() {
                   )
                 )}
 
-                {/* Ask Merailaka Questions */}
+                {/* Ask Mera Ilaaka Questions */}
                 {activeTab === "questions" && (
                   data.recent_questions.length > 0 ? data.recent_questions.map((q, i) => (
                     <div key={i} className="px-4 py-3">

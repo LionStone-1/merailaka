@@ -61,14 +61,14 @@ export function buildActivityDigest(input: {
   const weekTrend = age >= 14 * DAY ? `${changeLabel(c.pages7d, c.pagesPrevious7d)} vs previous week` : "weekly baseline building"
   const lowEngagement = c.reports7d === 0 && c.questions7d === 0
   return [
-    `📊 Merailaka update (${new Date(input.now).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })})`,
+    `📊 Mera Ilaaka update (${new Date(input.now).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })})`,
     ...traffic,
     "",
     "Activity — 24 hours / 7 days:",
     `Page views: ${value(c.pages24h)} / ${value(c.pages7d)} (${pageTrend}; ${weekTrend})`,
     `Map pin drops: ${value(c.pins24h)} / ${value(c.pins7d)} (${changeLabel(c.pins7d, c.pinsPrevious7d)} vs previous week)`,
     `Civic reports: ${value(c.reports24h)} / ${value(c.reports7d)}`,
-    `Ask Merailaka questions: ${value(c.questions24h)} / ${value(c.questions7d)}`,
+    `Ask Mera Ilaaka questions: ${value(c.questions24h)} / ${value(c.questions7d)}`,
     input.topWards.length ? `Top map wards: ${input.topWards.slice(0, 3).map(w => `${w.ward_name} ${w.count}`).join(", ")}` : "",
     lowEngagement ? "Engagement: no reports or questions in the last 7 days." : "",
     "",

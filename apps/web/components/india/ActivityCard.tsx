@@ -70,7 +70,7 @@ export function ActivityCard({
         </p>
         <p className="text-ink/60 text-xs leading-snug">
           Parliament is sitting now ({view.sitting.session_label ?? "current session"}) and the
-          attendance register for it is still open. Merailaka shows a session&apos;s figures once it has
+          attendance register for it is still open. Mera Ilaaka shows a session&apos;s figures once it has
           ended — a part-signed register is not an attendance record.
         </p>
       </div>
@@ -124,7 +124,7 @@ export function ActivityCard({
       {!isTerm && (
         <p className="text-ink/70 text-xs leading-snug border-t border-ink/10 pt-2.5">
           These are one session&rsquo;s figures, not the term&rsquo;s. PRS publishes no
-          term-cumulative record for this member, so Merailaka shows the most recent session that has
+          term-cumulative record for this member, so Mera Ilaaka shows the most recent session that has
           ended rather than adding sessions together into a total PRS did not publish.
           {view.sitting && (
             <> Session {view.sitting.session_no} ({view.sitting.session_label ?? "dates not recorded"})

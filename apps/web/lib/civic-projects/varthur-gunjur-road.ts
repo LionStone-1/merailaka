@@ -22,7 +22,7 @@ export const varthurGunjurRoad: CivicProject = {
   aliases: [],
   summary: "A widening and elevated-corridor project whose scope, cost and completion date have changed repeatedly. The public record still does not identify the project contractor or disclose a project-level milestone and payment trail.",
   latestAsOf: "2026-08-11",
-  alert: "The contractor’s identity and enforceable milestone schedule are not in the public record Merailaka reviewed.",
+  alert: "The contractor’s identity and enforceable milestone schedule are not in the public record Mera Ilaaka reviewed.",
   metrics: [
     {
       label: "Reported cost",

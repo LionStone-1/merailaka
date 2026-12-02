@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!detail) return {}
   const { project, latest } = detail
   const over = latest?.cost_overrun_cr
-  const title = `${project.project_name} | Merailaka`
+  const title = `${project.project_name} | Mera Ilaaka`
   const description = over && over > 0
     ? `${formatCroreDelta(over)} above its sanctioned cost. Monthly cost and schedule history from MoSPI's flash reports.`
     : "Cost and schedule history from MoSPI's monthly flash reports."
@@ -146,7 +146,7 @@ export default async function ProjectPage({ params }: Props) {
                     : `${monthsSinceLastChange} month${monthsSinceLastChange === 1 ? "" : "s"} ago`}
                 muted={monthsSinceLastChange === null}
                 note={monthsSinceLastChange === null
-                  ? "No cost or schedule change in the months Merailaka holds — not a claim that nothing has ever changed."
+                  ? "No cost or schedule change in the months Mera Ilaaka holds — not a claim that nothing has ever changed."
                   : undefined}
               />
             </div>
@@ -163,7 +163,7 @@ export default async function ProjectPage({ params }: Props) {
         <SourcesFooter
           sources={[SOURCE_MOSPI]}
           crosswalkNote={
-            "Merailaka stores one immutable row per project per monthly report and computes the month-over-month diff in the database, so a revision is attributable to the report that made it. Revision counts cover only the months listed above."
+            "Mera Ilaaka stores one immutable row per project per monthly report and computes the month-over-month diff in the database, so a revision is attributable to the report that made it. Revision counts cover only the months listed above."
           }
         />
       </div>

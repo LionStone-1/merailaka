@@ -1,5 +1,5 @@
 /**
- * Supabase client for Merailaka.
+ * Supabase client for Mera Ilaaka.
  *
  * All data lives in Supabase (PostgREST + PostgreSQL functions).
  * No separate API server needed. In the browser every request goes to the

@@ -15,20 +15,20 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Merailaka — Know Who's Responsible",
+  title: "Mera Ilaaka — Know Who's Responsible",
   description: "Pin a place on the map. Find your elected rep, ward spending, RTI generator and more — civic accountability for India.",
   openGraph: {
-    title: "Merailaka — Bengaluru Civic Accountability",
+    title: "Mera Ilaaka — Bengaluru Civic Accountability",
     description: "Pin a place on the map. Find out who your MLA is, how they voted, what was spent in your ward — and what you can do about it.",
     url: SITE_URL,
-    siteName: "Merailaka",
+    siteName: "Mera Ilaaka",
     images: [{ url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630 }],
     type: "website",
     locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Merailaka — Know who is accountable for your ward",
+    title: "Mera Ilaaka — Know who is accountable for your ward",
     description: "Pin a place. Find your MLA, ward spending, RTI generator — civic accountability for Bengaluru.",
     images: [`${SITE_URL}/opengraph-image`],
   },
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Merailaka",
+    title: "Mera Ilaaka",
   },
 }
 
@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${inter.className} ${plexMono.variable}`}>
         {children}
         <footer className="border-t px-4 py-2 text-center text-xs">
-          Merailaka · Civic accountability through public data. <a className="underline" href="https://github.com/LionStone-1/merailaka">Source code</a> · MIT licensed.
+          Mera Ilaaka · Civic accountability through public data. <a className="underline" href="https://github.com/LionStone-1/merailaka">Source code</a> · MIT licensed.
         </footer>
         <Analytics />
         <Suspense fallback={null}><PageActivity /></Suspense>

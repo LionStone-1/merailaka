@@ -284,7 +284,7 @@ export async function fetchTrackedProjects(opts: {
  * that. Inferring a district from a project's name is the kind of name matching
  * this codebase refuses to do anywhere else, and it is not done here either.
  *
- * When the PC↔district crosswalk (sibling PR #64) lands it will let Merailaka narrow
+ * When the PC↔district crosswalk (sibling PR #64) lands it will let Mera Ilaaka narrow
  * this the day MoSPI publishes anything below state level — not before.
  */
 export async function fetchProjectsForConstituency(
@@ -460,7 +460,7 @@ export async function fetchProjectStates(): Promise<Array<{ st_code: number; nam
 
 /**
  * One central project, as its own canonical page: identity, every snapshot
- * month Merailaka holds, and how many times each thing has actually been revised.
+ * month Mera Ilaaka holds, and how many times each thing has actually been revised.
  *
  * The revision counts are the point of keeping snapshots at all. "Revised for
  * the third time, +₹4,290 Cr, 66 months later than first promised" is a fact

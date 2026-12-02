@@ -1,6 +1,6 @@
-# Contributing to Merailaka
+# Contributing to Mera Ilaaka
 
-Thanks for being here. Merailaka is a public good — every contribution makes a city more accountable.
+Thanks for being here. Mera Ilaaka is a public good — every contribution makes a city more accountable.
 
 ## Ways to Contribute
 

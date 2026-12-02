@@ -1,5 +1,5 @@
 /**
- * A ward record: what the ward card shows, read from Merailaka's database for one
+ * A ward record: what the ward card shows, read from Mera Ilaaka's database for one
  * ward. The same functions run in two places:
  *
  *   - app/api/ward/[corporation]/[ward] (+ /live), next to the database, with

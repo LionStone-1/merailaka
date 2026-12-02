@@ -1,4 +1,4 @@
-# Independent Merailaka deployment status
+# Independent Mera Ilaaka deployment status
 
 Updated 1 December 2026.
 
@@ -34,7 +34,7 @@ All 21 migrations applied, including the schema baseline, PostGIS 3.3.7, functio
 
 The national loader left four roster rows without a verified constituency match. It reported that the PRS supplemental CSV lacked an expected column. Budget estimates are historical and do not represent actual disbursements. The KPPP import is a bounded snapshot of published notices with portal attribution. Historical award, contractor and work-order coverage is incomplete.
 
-OpenCity’s work-order download returned HTTP 403. IFMS established a session and then returned HTTP 500 for its public ward list. For production-only historical records, obtain a privacy-filtered export or source manifest from the [Merailaka maintainers](https://github.com/LionStone-1/merailaka/issues). Request public work orders, derived contractor profiles, ward statistics, representative performance and office records with dataset redistribution terms and source URLs. Exclude citizen submissions, precise private report coordinates, votes, analytics and internal credentials. The [upstream data commons](https://github.com/LionStone-1/merailaka/blob/main/wiki/docs/index.md) and `docs/data-sources.md` describe the original sources.
+OpenCity’s work-order download returned HTTP 403. IFMS established a session and then returned HTTP 500 for its public ward list. For production-only historical records, obtain a privacy-filtered export or source manifest from the [Mera Ilaaka maintainers](https://github.com/LionStone-1/merailaka/issues). Request public work orders, derived contractor profiles, ward statistics, representative performance and office records with dataset redistribution terms and source URLs. Exclude citizen submissions, precise private report coordinates, votes, analytics and internal credentials. The [upstream data commons](https://github.com/LionStone-1/merailaka/blob/main/wiki/docs/index.md) and `docs/data-sources.md` describe the original sources.
 
 ## Verification
 
@@ -44,7 +44,7 @@ OpenCity’s work-order download returned HTTP 403. IFMS established a session a
 | Civic APIs | Ward, spending and contractor APIs returned 200 on the database-backed deployment. Contractor coverage still depends on historical source ingestion. |
 | Spatial lookup | A deployed pin resolved to Tilak Nagara and its overlapping legacy ward, Byrasandra. |
 | Reporting and permissions | Redis is connected. Invalid submissions return 400 and unauthenticated admin requests return 401. Pending photos have a private bucket and approved photos have a public bucket. Three isolated route tests passed for successful submission, malformed identity rejection and migration compatibility. Invalid deployed submissions return 400. A production synthetic write was declined by automatic approval review, leaving actual production photo moderation unverified. |
-| AI | Ask Merailaka uses the owned free Groq account and read-only civic tools. The deployed assistant returned Jayanagar East, ward 11, South. This matched the spatial database record. Other OpenAI-dependent automation and live research have no paid key. |
+| AI | Ask Mera Ilaaka uses the owned free Groq account and read-only civic tools. The deployed assistant returned Jayanagar East, ward 11, South. This matched the spatial database record. Other OpenAI-dependent automation and live research have no paid key. |
 | Local checks | 884 Node tests passed and four were skipped. Type checking and the Vercel production build passed. Web lint reported no errors. The production dependency audit reported zero advisories. The release GitHub Actions CI passed. |
 
 ## Maintenance
@@ -76,3 +76,7 @@ The independently operated application is now named Hisab. Visible labels, socia
 ## Merailaka branding
 
 The application is now named Merailaka. Visible labels, page metadata and social previews use the new name.
+
+## Mera Ilaaka branding
+
+The application display name is now Mera Ilaaka (dropping the trailing `?` and separating the words). Visible labels, wordmarks, page metadata and social previews use the updated name, while existing hosting addresses (`merailaka.vercel.app`) and repository links remain unchanged.

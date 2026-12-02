@@ -32,7 +32,7 @@ export function ProjectResearchWorkbench({
 }) {
   // Only reviewer-approved research may be called reviewed. AI answers are labelled as such.
   const originLabel: Record<ResearchResult["origin"], string> = {
-    kaun_record: "From Merailaka’s record",
+    kaun_record: "From Mera Ilaaka’s record",
     published_research: "Reviewer-approved research",
     recent_research: "AI-generated · cached · not reviewed",
     live_research: "AI-generated · not reviewed",
@@ -109,7 +109,7 @@ export function ProjectResearchWorkbench({
           <span className="font-mono text-xs text-ink/60">AI WEB SEARCH</span>
         </div>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/70 sm:text-base">
-          Ask one narrow question about this project. Merailaka checks its record first, then runs an AI web search. AI answers are labelled, are not reviewed, and may be shown to other visitors who ask the same question for up to seven days.
+          Ask one narrow question about this project. Mera Ilaaka checks its record first, then runs an AI web search. AI answers are labelled, are not reviewed, and may be shown to other visitors who ask the same question for up to seven days.
         </p>
       </div>
 
@@ -171,8 +171,8 @@ export function ProjectResearchWorkbench({
             <p className="mt-4 border-l-4 border-warning bg-warning/[0.07] px-3 py-2 text-sm leading-relaxed text-ink">
               <strong>AI-generated. Verify important claims before acting.</strong>{" "}
               {result.origin === "recent_research"
-                ? "Cached from an earlier search for the same question. Merailaka has not reviewed it."
-                : "Merailaka has not reviewed this answer."}
+                ? "Cached from an earlier search for the same question. Mera Ilaaka has not reviewed it."
+                : "Mera Ilaaka has not reviewed this answer."}
             </p>
           )}
           <p className="mt-4 whitespace-pre-wrap text-base leading-7 text-ink/85">{result.answer}</p>
@@ -198,11 +198,11 @@ export function ProjectResearchWorkbench({
           <div className="mt-5 border-t border-ink/20 pt-4">
             {result.origin === "kaun_record" ? (
               <p className="text-sm leading-relaxed text-ink/60">
-                This answer comes from Merailaka’s existing project record, so no new search was run.
+                This answer comes from Mera Ilaaka’s existing project record, so no new search was run.
               </p>
             ) : result.origin === "published_research" ? (
               <p className="text-sm leading-relaxed text-ink/60">
-                A Merailaka reviewer approved this finding for the project record, so no new search was run.
+                A Mera Ilaaka reviewer approved this finding for the project record, so no new search was run.
               </p>
             ) : !canPropose ? (
               <p className="text-sm leading-relaxed text-ink/60">
@@ -212,7 +212,7 @@ export function ProjectResearchWorkbench({
               </p>
             ) : submission === "queued" ? (
               <p className="border border-success/35 bg-success/[0.07] px-3 py-3 text-sm font-semibold text-success">
-                Added to Merailaka’s review queue. If a reviewer confirms the claims and sources, it becomes a dated entry in the project record.
+                Added to Mera Ilaaka’s review queue. If a reviewer confirms the claims and sources, it becomes a dated entry in the project record.
               </p>
             ) : (
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
