@@ -79,7 +79,7 @@ function buildContext(d: RTIDraftRequest): string {
       break
     case "pothole_complaints":
       if (d.pothole_complaints != null && Number.isFinite(Number(d.pothole_complaints)))
-        lines.push(`Pothole complaints, Fix My Street 2022 (Mera Ilaaka's estimate for this ward from BBMP 198-ward records; request the exact figure): ${Math.round(Number(d.pothole_complaints))}`)
+        lines.push(`Pothole complaints, Fix My Street 2022 (Mera Elaka's estimate for this ward from BBMP 198-ward records; request the exact figure): ${Math.round(Number(d.pothole_complaints))}`)
       break
     case "ward_spend":
       if (d.ward_spend_total_lakh != null)

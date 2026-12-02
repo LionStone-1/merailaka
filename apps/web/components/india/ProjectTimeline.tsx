@@ -65,7 +65,7 @@ export function ProjectTimeline({ history }: { history: CentralProjectChange[] }
                 {!moved && (
                   <p className="text-ink/60 text-xs mt-1">
                     {first
-                      ? "First month in Mera Ilaaka's record — nothing to compare against."
+                      ? "First month in Mera Elaka's record — nothing to compare against."
                       : "No change to cost or completion date."}
                   </p>
                 )}

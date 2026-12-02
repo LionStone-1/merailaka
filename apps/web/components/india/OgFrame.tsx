@@ -43,7 +43,7 @@ export function OgWordmark({ scale = 1 }: { scale?: number }) {
         fontSize: `${34 * scale}px`,
         fontWeight: 700,
         letterSpacing: "-1px",
-      }}>Mera Ilaaka</span>
+      }}>Mera Elaka</span>
     </div>
   )
 }

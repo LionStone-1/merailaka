@@ -32,10 +32,10 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
         if (ward) {
           const title = `${ward.gba_ward_name} — Bengaluru ${ward.gba_corporation}`
           const population = ward.gba_population != null ? ` Population: ${Number(ward.gba_population).toLocaleString("en-IN")}.` : ""
-          const description = `Ward ${gbaWardNo}${ward.gba_ac ? ` · ${ward.gba_ac}` : ""}.${population} Explore this ward on Mera Ilaaka.`
+          const description = `Ward ${gbaWardNo}${ward.gba_ac ? ` · ${ward.gba_ac}` : ""}.${population} Explore this ward on Mera Elaka.`
           const image = `${SITE_URL}/api/og?gba_corporation=${corporationId}&gba_ward=${gbaWardNo}`
           return {
-            title: `${title} | Mera Ilaaka`,
+            title: `${title} | Mera Elaka`,
             description,
             openGraph: { title, description, images: [{ url: image, width: 1200, height: 630 }], type: "website" },
             twitter: { card: "summary_large_image", title, description, images: [image] },
@@ -63,7 +63,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
           ? `${report.ai_person} (${report.ai_party ?? ""}) - ${shortDesc}`
           : `${shortDesc} - ${report.ward_name ?? "Bengaluru"}`
         return {
-          title: `${title} | Mera Ilaaka`,
+          title: `${title} | Mera Elaka`,
           description: desc.length > 160 ? desc.substring(0, 157) + "..." : desc,
           openGraph: {
             title,
@@ -97,10 +97,10 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
         const ward = Array.isArray(rows) ? rows[0] : null
         if (ward) {
           const title = `${ward.ward_name} — Historic BBMP Ward ${wardNo}`
-          const description = `${ward.assembly_constituency ? `${ward.assembly_constituency} · ` : ""}Historic BBMP ward data for Bengaluru on Mera Ilaaka.`
+          const description = `${ward.assembly_constituency ? `${ward.assembly_constituency} · ` : ""}Historic BBMP ward data for Bengaluru on Mera Elaka.`
           const image = `${SITE_URL}/api/og?ward_no=${encodeURIComponent(wardNo)}`
           return {
-            title: `${title} | Mera Ilaaka`,
+            title: `${title} | Mera Elaka`,
             description,
             openGraph: { title, description, images: [{ url: image, width: 1200, height: 630 }], type: "website" },
             twitter: { card: "summary_large_image", title, description, images: [image] },
@@ -109,17 +109,17 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
       } catch { /* fall through to a clear historical fallback */ }
     }
     return {
-      title: `Historic BBMP Ward ${wardNo} | Mera Ilaaka`,
+      title: `Historic BBMP Ward ${wardNo} | Mera Elaka`,
       openGraph: {
         title: `Historic BBMP Ward ${wardNo}`,
-        description: "Historic Bengaluru ward data on Mera Ilaaka.",
+        description: "Historic Bengaluru ward data on Mera Elaka.",
         images: [{ url: `${SITE_URL}/api/og?ward_no=${wardNo}`, width: 1200, height: 630 }],
         type: "website",
       },
       twitter: {
         card: "summary_large_image",
         title: `Historic BBMP Ward ${wardNo}`,
-        description: "Historic Bengaluru ward data on Mera Ilaaka.",
+        description: "Historic Bengaluru ward data on Mera Elaka.",
         images: [`${SITE_URL}/api/og?ward_no=${wardNo}`],
       },
     }

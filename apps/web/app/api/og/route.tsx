@@ -55,7 +55,7 @@ export async function GET(req: Request) {
 
         {/* Wordmark */}
         <div style={{ display: "flex", alignItems: "center", alignSelf: "flex-start", borderBottom: `2px solid ${INK}`, paddingBottom: "4px" }}>
-          <span style={{ color: INK, fontSize: "26px", fontWeight: 900 }}>Mera Ilaaka</span>
+          <span style={{ color: INK, fontSize: "26px", fontWeight: 900 }}>Mera Elaka</span>
         </div>
 
         {/* Ward name */}
@@ -101,7 +101,7 @@ export async function GET(req: Request) {
             Explore your ward&apos;s civic data
           </span>
           <span style={{ color: ink(0.75), fontSize: "22px", fontWeight: 700 }}>
-            Mera Ilaaka
+            Mera Elaka
           </span>
         </div>
       </div>

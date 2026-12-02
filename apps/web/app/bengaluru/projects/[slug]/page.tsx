@@ -75,7 +75,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getCivicProject(slug)
   if (!project) return {}
   return {
-    title: `${project.shortTitle} — public record | Mera Ilaaka`,
+    title: `${project.shortTitle} — public record | Mera Elaka`,
     description: `${project.statusNote} Follow the evidence, deadline history and open accountability questions.`,
   }
 }
@@ -272,7 +272,7 @@ export default async function CivicProjectPage({ params }: Props) {
 
         <footer className="py-8 text-sm leading-relaxed text-ink/65">
           <p>
-            Mera Ilaaka separates official records, attributed reporting, conflicts and unknowns. Absence from this record means “not found in the sources reviewed,” not proof that a document does not exist.
+            Mera Elaka separates official records, attributed reporting, conflicts and unknowns. Absence from this record means “not found in the sources reviewed,” not proof that a document does not exist.
           </p>
         </footer>
       </main>

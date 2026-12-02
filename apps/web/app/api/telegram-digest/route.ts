@@ -17,7 +17,7 @@ export async function GET(req: Request) {
   // remain independent of Supabase, including the normal deduplication store.
   if (new URL(req.url).searchParams.get("mode") === "outage") {
     const sent = await sendTelegramMessage([
-      "⚠️ Mera Ilaaka health/database check is unavailable.",
+      "⚠️ Mera Elaka health/database check is unavailable.",
       "Activity statistics and the daily digest may be delayed. Existing civic data is being preserved.",
       `Maintenance is investigating. ${SITE_URL}/status`,
     ].join("\n"))
@@ -56,7 +56,7 @@ export async function GET(req: Request) {
     if (state === lastState) return Response.json({ ok: true, unchanged: true })
     const healthy = health === "healthy" && ifms !== "failed"
     const sent = !lastState && healthy ? true : await sendTelegramMessage([
-      healthy ? "✅ Mera Ilaaka recovered" : `⚠️ Mera Ilaaka health: ${health}`,
+      healthy ? "✅ Mera Elaka recovered" : `⚠️ Mera Elaka health: ${health}`,
       stale.length ? `Stale jobs: ${stale.join(", ")}` : "",
       ifms === "failed" ? "IFMS work-order refresh failed; saved data is retained." : "",
       `${SITE_URL}/status`,

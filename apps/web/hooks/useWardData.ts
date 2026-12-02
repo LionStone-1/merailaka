@@ -24,7 +24,7 @@ export type ShowAddFor = { category: string; subject: string; field: string; pro
 const BROWSER_SOURCES: WardRecordSources = { bbmp198Index: loadBbmp198Crosswalk }
 
 /**
- * The ward card's data. A current GBA ward's record comes from Mera Ilaaka's ward
+ * The ward card's data. A current GBA ward's record comes from Mera Elaka's ward
  * route in two requests: the rarely-changing record (cached at the edge for a
  * day) and the live parts (reports, signals, unanswered questions, facts;
  * cached for a minute). A ward reached by an old ward number has no route, so

@@ -354,10 +354,10 @@ function makeTools(supabase: any) {
 export async function POST(req: Request) {
   const apiKey = process.env.GROQ_API_KEY?.trim()
   if (!apiKey) {
-    return Response.json({ error: "Ask Mera Ilaaka isn't available on this deployment." }, { status: 503 })
+    return Response.json({ error: "Ask Mera Elaka isn't available on this deployment." }, { status: 503 })
   }
 
-  const limited = await enforceRateLimit(makeAiLimiter, req, "Ask Mera Ilaaka")
+  const limited = await enforceRateLimit(makeAiLimiter, req, "Ask Mera Elaka")
   if (limited) return limited
 
   try {
@@ -390,7 +390,7 @@ export async function POST(req: Request) {
       prepareStep: ({ stepNumber }) => directWardLookup && stepNumber === 0
         ? { toolChoice: { type: "tool", toolName: "find_ward" } }
         : undefined,
-      system: `You are Mera Ilaaka, a civic accountability assistant for Bengaluru, India.
+      system: `You are Mera Elaka, a civic accountability assistant for Bengaluru, India.
 You have current GBA ward identity plus explicitly-labelled estimates derived from historical 243-ward records. Never describe an historical estimate as a current-ward measurement.
 
 Bengaluru civic structure:
@@ -433,7 +433,7 @@ Rules:
         (!currentOnly || row.boundary !== "historical BBMP")) : []
       answer = rows.length
         ? `Ward records: ${rows.map(row => `${row.ward_name} (ward ${row.ward_no}, ${row.boundary})`).join(", ")}.`
-        : "I found no matching ward in Mera Ilaaka’s records for those boundaries."
+        : "I found no matching ward in Mera Elaka’s records for those boundaries."
 
     }
 
@@ -450,10 +450,10 @@ Rules:
     return Response.json({ answer })
   } catch (err: unknown) {
     if (APICallError.isInstance(err)) {
-      console.error("Ask Mera Ilaaka provider call failed:", err.statusCode ?? "unknown status")
+      console.error("Ask Mera Elaka provider call failed:", err.statusCode ?? "unknown status")
     } else {
-      console.error("Ask Mera Ilaaka request failed:", err instanceof Error ? err.name : "Unknown error")
+      console.error("Ask Mera Elaka request failed:", err instanceof Error ? err.name : "Unknown error")
     }
-    return Response.json({ error: "Ask Mera Ilaaka could not answer right now." }, { status: 502 })
+    return Response.json({ error: "Ask Mera Elaka could not answer right now." }, { status: 502 })
   }
 }

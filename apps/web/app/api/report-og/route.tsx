@@ -87,7 +87,7 @@ export async function GET(req: Request) {
         }}>
           {/* Top: Wordmark */}
           <div style={{ display: "flex", alignItems: "center", alignSelf: "flex-start", borderBottom: `2px solid ${INK}`, paddingBottom: "4px" }}>
-            <span style={{ color: INK, fontSize: "22px", fontWeight: 900 }}>Mera Ilaaka</span>
+            <span style={{ color: INK, fontSize: "22px", fontWeight: 900 }}>Mera Elaka</span>
           </div>
 
           {/* Middle: Issue */}
@@ -127,7 +127,7 @@ export async function GET(req: Request) {
               {wardLine}
             </div>
             <div style={{ color: ink(0.75), fontSize: "18px", fontWeight: 700 }}>
-              Mera Ilaaka
+              Mera Elaka
             </div>
           </div>
         </div>

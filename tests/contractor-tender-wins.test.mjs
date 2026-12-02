@@ -1,5 +1,5 @@
 /**
- * Tenders won by Mera Ilaaka's contractors: contractor_profiles matched by company
+ * Tenders won by Mera Elaka's contractors: contractor_profiles matched by company
  * name to the awarded suppliers in blr-tenders-bids (Vonter, ODbL), and shown
  * on the ward card's contractor list.
  *

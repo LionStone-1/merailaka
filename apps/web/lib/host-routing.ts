@@ -1,7 +1,7 @@
 /**
  * host-routing.ts — which surface does this request belong to?
  *
- * Mera Ilaaka is one Next app serving two kinds of surface:
+ * Mera Elaka is one Next app serving two kinds of surface:
  *
  *   NATIONAL  the India layer — 543-seat map, constituency pages, the central
  *             project overrun tracker. Lives under /india/* in the app router.
@@ -346,7 +346,7 @@ export function surfaceLinks(
   return [
     { id: "india", label: "India", ...india },
     { id: "city", label: LEGACY_CITY_LABEL, ...city },
-    // The Data (Mera Ilaaka data documentation) chip is hidden for now — Bharat's call at the
+    // The Data (Mera Elaka data documentation) chip is hidden for now — Bharat's call at the
     // 2026-07-26 cutover: two chips until the wiki surface has its moment.
     // The wiki keeps linking INTO the app; restore by re-adding the entry.
     // { id: "data", label: "Data", href: DATA_SURFACE_URL, external: true },

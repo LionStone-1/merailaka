@@ -273,7 +273,7 @@ export default function ReportSheet({ lat, lng, wardNo, wardName, boundarySystem
               </div>
               <div>
                 <p className="text-success font-semibold">Report queued for review</p>
-                <p className="text-ink/75 text-sm mt-0.5">We will review it before it becomes part of Mera Ilaaka’s public record.</p>
+                <p className="text-ink/75 text-sm mt-0.5">We will review it before it becomes part of Mera Elaka’s public record.</p>
               </div>
             </div>
 

@@ -54,7 +54,7 @@ const header = code(join(web, HEADER))
 const picker = code(join(web, PICKER))
 const uiFiles = [...walk(join(web, "app")), ...walk(join(web, "components"))]
 
-/** The moderation desk is a private tool behind a password, not a Mera Ilaaka surface. */
+/** The moderation desk is a private tool behind a password, not a Mera Elaka surface. */
 const PRIVATE = new Set(["app/admin/page.tsx"])
 
 /** A rendered route: a page or a loading skeleton, excluding API routes. */

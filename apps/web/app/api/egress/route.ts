@@ -18,7 +18,7 @@ const UPSTREAM_TIMEOUT_MS = 50_000
 const CA = [...rootCertificates, GODADDY_G2_INTERMEDIATE]
 
 /**
- * /api/egress?url=<target> — a relay for Mera Ilaaka's scheduled data jobs
+ * /api/egress?url=<target> — a relay for Mera Elaka's scheduled data jobs
  * (scripts/lib/egress.mjs), for the government hosts in lib/egress.mjs only.
  *
  * - Requires the job's CRON_SECRET in x-kaun-egress-secret; 503 if the

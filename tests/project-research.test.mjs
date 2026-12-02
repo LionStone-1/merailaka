@@ -144,7 +144,7 @@ test("accepts the workbench's suggested questions and other project questions", 
   }
 })
 
-test("answers known questions from Mera Ilaaka without live research", () => {
+test("answers known questions from Mera Elaka without live research", () => {
   const answer = findAnswerInProjectRecord(project, "What is the completion deadline?")
   assert.equal(answer?.origin, "kaun_record")
   assert.equal(answer?.can_submit, false)

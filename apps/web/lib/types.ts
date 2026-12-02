@@ -272,7 +272,7 @@ export interface WorkOrder {
   payment_status?: string | null
   data_source?: string | null
   ifms_wbid?: number | null
-  // Ward crosswalk (Mera Ilaaka-derived). ward_no = raw BBMP-Final-225 number;
+  // Ward crosswalk (Mera Elaka-derived). ward_no = raw BBMP-Final-225 number;
   // bbmp_ward_no = DataMeet-243 (the historical join layer); source_ward_name =
   // original BBMP ward label e.g. "005 Kogilu"; ward_class =
   // 'ward' | 'citywide' | 'unmapped'. See data/ward-crosswalk/.
