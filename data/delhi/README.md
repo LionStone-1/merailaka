@@ -20,6 +20,20 @@ The [Delhi State Election Commission’s 2022 final delimitation order](https://
 
 No candidate geometry was imported or committed. This is a source review, not an assertion that no usable dataset exists.
 
+## Official complaint channels
+
+Reviewed public pages on **2 December 2026**. No complaints were filed and no logged-in tracking was tested. These are handoffs to the original authority, not a shared Delhi tracker.
+
+| Authority | Use only for | Verified public handoff |
+| --- | --- | --- |
+| MCD | Municipal garbage collection in a confirmed MCD area; roads or lights only if MCD maintains them. | [MCD contact page](https://mcdonline.nic.in/portal/contactUs) lists **155305**; the [MCD portal](https://mcdonline.nic.in/portal) exposes MCD 311 lodge and track options. Use the [MCD zone finder](https://mcdonline.nic.in/portal/zones) for area checks, not asset ownership. |
+| NDMC | Municipal garbage collection in a confirmed NDMC area; roads or lights only if NDMC maintains them. | [NDMC complaints](https://www.ndmc.gov.in/complaints.aspx) lists **1533**, the NDMC 311 app and a complaint dashboard. The dashboard is not presented as a verified individual status lookup. |
+| Delhi Cantonment Board | Municipal garbage collection in a confirmed Cantonment area; roads or lights only if the board maintains them. | The [board site](https://delhi.cantt.gov.in/) links sanitation, roads, streetlights and the [eChhawani citizen portal](https://echhawani.gov.in/citizen/). [DGDE](https://dgde.gov.in/en/service/echhawani/) describes public grievances and tracking via eChhawani. The older board grievance URL now redirects to the home page. No phone is shown for this route. |
+| Delhi PWD | Damaged roads and streetlights that PWD maintains. | [Grievance redress](https://www.pwddelhi.gov.in/grievance-redress) lists **1908** and links to [PWD SEWA](https://www.pwddelhi.gov.in/sewa). The [road inventory](https://www.pwddelhi.gov.in/maintenance-inventory/roads-with-pwd) helps residents check a road; absence from the list does not identify another owner. |
+| Delhi Jal Board | Water leaks and sewer issues on DJB-managed systems. | [Grievance mechanism](https://delhijalboard.delhi.gov.in/jalboard/grievance-redressal-mechanism) covers water leaks and sewer blockages; [DJB contact](https://delhijalboard.delhi.gov.in/jalboard/contact-us) lists **1916** and official complaint options. |
+
+“Not sure” does not default to a municipal body. A confirmed PWD or DJB asset can route even if its municipal area is unknown. Delhi and Bengaluru retain separate browser storage keys. Older MCD entries keep their MCD actions; all new follow-up links depend only on the agency stored with the reference. The draft, landmark and reference are not added to outgoing links or submitted by Merailaka.
+
 ## What unlocks interactive ward lookup
 
 Ask MCD for permission to reuse the published 250-ward layer or for the latest authoritative export under a clear reuse license. If MCD refers the request elsewhere, follow up with the State Election Commission or Geospatial Delhi Limited. Ask for the boundary version/effective date, stable ward IDs, names and zone identifiers, and a coordinate reference system. Accept a candidate only after verifying 250 distinct IDs and official names, checking geometry and overlaps, and testing known localities and out-of-MCD locations. Keep jurisdiction coverage and source version visible in the UI. No request has been sent.

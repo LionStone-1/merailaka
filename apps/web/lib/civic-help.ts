@@ -1,3 +1,5 @@
+import { delhiContacts, isDelhiComplaint } from "./delhi-civic.ts"
+
 export const civicIssues = [
   { id: "streetlight", label: "Broken streetlight", agency: "municipal" },
   { id: "pothole", label: "Pothole or damaged road", agency: "municipal" },
@@ -11,12 +13,7 @@ export type CivicIssueId = (typeof civicIssues)[number]["id"]
 export type CivicCity = "bengaluru" | "delhi"
 
 export const civicContacts = {
-  mcd: {
-    name: "Municipal Corporation of Delhi (MCD)",
-    phone: "155305",
-    source: "https://mcdonline.nic.in/portal/contactUs",
-    checkedOn: "2026-12-02",
-  },
+  ...delhiContacts,
   municipal: {
     name: "Bengaluru municipal helpline",
     phone: "1533",
@@ -59,30 +56,23 @@ export const COMPLAINT_STORAGE_KEY = "merailaka.civic-complaints.v1"
 
 type CivicCityOptions = {
   label: string
-  issues: readonly { id: CivicIssueId; label: string; agency: keyof typeof civicContacts }[]
   storageKey: string
   wardLookupUrl?: string
   wardMapUrl?: string
   wardViewerUrl?: string
-  complaintPortalUrl?: string
 }
 
 const cities: Record<CivicCity, CivicCityOptions> = {
   bengaluru: {
     label: "Bengaluru",
-    issues: civicIssues,
     storageKey: COMPLAINT_STORAGE_KEY,
   },
   delhi: {
-    label: "Delhi (MCD)",
-    issues: civicIssues
-      .filter(({ id }) => id === "streetlight" || id === "pothole" || id === "garbage")
-      .map(issue => ({ ...issue, agency: "mcd" })),
+    label: "Delhi",
     storageKey: "merailaka.civic-complaints.delhi.v1",
     wardLookupUrl: "https://mcdonline.nic.in/portal/zones",
     wardMapUrl: "https://sec.delhi.gov.in/sec/delimitation-order-2022",
     wardViewerUrl: "https://webmap.mcd.gov.in/",
-    complaintPortalUrl: "https://mcdonline.nic.in/",
   },
 }
 
@@ -101,8 +91,9 @@ export function readComplaints(value: string | null, city: CivicCity = "bengalur
   return items.map(item => {
     if (
       !item || typeof item.id !== "string" ||
-      !cities[city].issues.some(issue => issue.id === item.issue && (city === "bengaluru" || issue.agency === item.agency)) ||
-      (city === "bengaluru" && item.agency !== "municipal" && item.agency !== "bwssb") ||
+      (city === "delhi"
+        ? !isDelhiComplaint(item.agency, item.issue)
+        : !civicIssues.some(issue => issue.id === item.issue) || (item.agency !== "municipal" && item.agency !== "bwssb")) ||
       typeof item.reference !== "string" || !item.reference.trim() ||
       typeof item.savedAt !== "string" || !Number.isFinite(Date.parse(item.savedAt)) ||
       typeof item.resolved !== "boolean"

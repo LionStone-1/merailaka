@@ -9,7 +9,8 @@ import { complaintFollowUpDraft, karnatakaGrievances } from "@/lib/complaint-fol
 import { currentWardFeatureAt, currentWardMeta } from "@/lib/current-ward"
 import { deadlineFetch } from "@/lib/deadline-fetch"
 import { locationProblemCopy, requestDeviceLocation } from "@/lib/ward-location"
-import { civicCityOptions, civicContacts, findCivicWard, readComplaints, resolveCivicCity, type CivicCity, type CivicIssueId, type CivicWard, type SavedComplaint } from "@/lib/civic-help"
+import { civicCityOptions, civicContacts, civicIssues, findCivicWard, readComplaints, resolveCivicCity, type CivicCity, type CivicIssueId, type CivicWard, type SavedComplaint } from "@/lib/civic-help"
+import { delhiAreas, delhiComplaintChannel, delhiContacts, pwdRoadInventoryUrl, resolveDelhiComplaintAgency, type DelhiAssetOwner, type DelhiJurisdiction } from "@/lib/delhi-civic"
 
 const input = "min-h-11 w-full rounded-none border border-ink/30 bg-paper px-3 py-2 text-ink"
 const action = "inline-flex min-h-11 items-center border border-ink/40 bg-paper px-3 py-2 text-sm font-semibold hover:bg-paper-muted"
@@ -44,9 +45,11 @@ function CivicHelpForm({ city, initialWard, unmatchedWard }: {
   initialWard?: CivicWard
   unmatchedWard: boolean
 }) {
-  const { issues, storageKey, wardLookupUrl, complaintPortalUrl } = civicCityOptions(city)
+  const { storageKey, wardLookupUrl } = civicCityOptions(city)
   const isBengaluru = city === "bengaluru"
   const [issueId, setIssueId] = useState<CivicIssueId | "">("")
+  const [area, setArea] = useState<DelhiJurisdiction>("unknown")
+  const [owner, setOwner] = useState<DelhiAssetOwner>("unknown")
   const [wardId, setWardId] = useState<string | null>(null)
   const [wardQuery, setWardQuery] = useState("")
   const [locatingWard, setLocatingWard] = useState(false)
@@ -87,19 +90,37 @@ function CivicHelpForm({ city, initialWard, unmatchedWard }: {
     }
   }, [city, storageKey])
 
-  const issue = issues.find(item => item.id === issueId)
+  const issue = civicIssues.find(item => item.id === issueId)
   const ward = wardId === null ? initialWard : wardIdentity.wards.find(item => wardKey(item) === wardId)
   const query = wardQuery.trim().toLowerCase()
   const wardMatches = query ? wardIdentity.wards.filter(item =>
     `${item.ward_name} ${item.corporation} ${item.ward_no}`.toLowerCase().includes(query),
   ).slice(0, 8) : []
-  const contact = issue && civicContacts[issue.agency]
+  const isWater = issueId === "water-leak" || issueId === "sewage"
+  const isRoadOrLight = issueId === "pothole" || issueId === "streetlight"
+  const agency = issue && (isBengaluru ? issue.agency : resolveDelhiComplaintAgency(issue.id, area, owner))
+  const channel = agency ? delhiComplaintChannel(agency) : undefined
+  const contact = agency ? civicContacts[agency] : undefined
+  const ownerOptions: { id: DelhiAssetOwner; label: string }[] = isWater ? [
+    { id: "unknown", label: "Not sure / another provider" },
+    { id: "djb", label: "Delhi Jal Board (DJB)" },
+  ] : [
+    { id: "unknown", label: "Not sure / another authority" },
+    ...(area === "unknown" ? [] : [{ id: "municipality" as const, label: delhiContacts[area].name }]),
+    { id: "pwd", label: "Delhi Public Works Department (PWD)" },
+  ]
   const details = issue ? [
     issue.label,
     ward && `Ward: ${ward.ward_name}, ${ward.corporation} ${ward.ward_no}`,
     landmark.trim() && `Landmark: ${landmark.trim()}`,
     "Describe the exact location, what happened, and when you noticed it.",
   ].filter(Boolean).join("\n") : ""
+
+  function clearDelhiDraft() {
+    setReference("")
+    setLandmark("")
+    setStatus("")
+  }
 
   function cancelLocationLookup() {
     locationRequest.current += 1
@@ -168,9 +189,24 @@ function CivicHelpForm({ city, initialWard, unmatchedWard }: {
     <>
       {wardLookupUrl && (
         <section className={panel} aria-labelledby="delhi-coverage">
-          <h2 id="delhi-coverage" className="text-xl font-semibold">Delhi (MCD): MCD areas only</h2>
-          <p>This guide does not cover New Delhi Municipal Council (NDMC) or Delhi Cantonment. Confirm that MCD serves your location before filing.</p>
-          <a className={action} href={wardLookupUrl} target="_blank" rel="noreferrer">Find your ward or zone on the MCD website</a>
+          <h2 id="delhi-coverage" className="text-xl font-semibold">Which authority serves the area?</h2>
+          <p id="delhi-area-note">Choose the municipal body only if you know it. A Lok Sabha constituency does not establish municipal jurisdiction or who maintains a road, light or pipe.</p>
+          <fieldset aria-describedby="delhi-area-note">
+            <legend className="sr-only">Delhi municipal area</legend>
+            {delhiAreas.map(option => <label key={option.id} className="flex min-h-12 w-fit items-center gap-2">
+              <input type="radio" name="delhi-area" checked={area === option.id} onChange={() => {
+                setArea(option.id)
+                setOwner("unknown")
+                clearDelhiDraft()
+              }} />
+              {option.label}
+            </label>)}
+          </fieldset>
+          <div className="flex flex-wrap gap-2">
+            <a className={action} href={wardLookupUrl} target="_blank" rel="noreferrer">Check MCD wards and zones</a>
+            <a className={action} href={delhiContacts.ndmc.source} target="_blank" rel="noreferrer">Ask NDMC about coverage</a>
+            <a className={action} href={delhiContacts.cantonment.source} target="_blank" rel="noreferrer">Check with Delhi Cantonment</a>
+          </div>
         </section>
       )}
       <a href="#my-complaints" className="inline-flex min-h-11 items-center text-accent underline">Go to my complaints</a>
@@ -179,12 +215,16 @@ function CivicHelpForm({ city, initialWard, unmatchedWard }: {
         <label className="block space-y-1">
           <span>Issue</span>
           <select className={input} value={issueId} onChange={event => {
-            const item = issues.find(candidate => candidate.id === event.target.value)
+            const item = civicIssues.find(candidate => candidate.id === event.target.value)
             setIssueId(item?.id ?? "")
-            setStatus("")
+            if (isBengaluru) setStatus("")
+            else {
+              setOwner("unknown")
+              clearDelhiDraft()
+            }
           }}>
             <option value="">Choose an issue</option>
-            {issues.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+            {civicIssues.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
           </select>
         </label>
         {isBengaluru ? (
@@ -218,11 +258,29 @@ function CivicHelpForm({ city, initialWard, unmatchedWard }: {
               <input className={input} value={landmark} maxLength={180} onChange={event => setLandmark(event.target.value)} autoComplete="off" />
             </label>
           </fieldset>
-        ) : issue && (
-          <label className="block space-y-1">
-            <span>Street or nearby landmark (optional)</span>
-            <input className={input} value={landmark} maxLength={180} onChange={event => setLandmark(event.target.value)} autoComplete="off" />
-          </label>
+        ) : (
+          <>
+            {(isRoadOrLight || isWater) && <fieldset className="min-w-0 border-t border-ink/20 pt-2" aria-describedby="delhi-owner-note">
+              <legend className="pr-2 font-semibold">Who maintains it?</legend>
+              <p id="delhi-owner-note" className="text-sm">Choose only if you know who maintains this asset. Being in a municipal area does not mean that its municipal body maintains every asset there.</p>
+              {ownerOptions.map(option => <label key={option.id} className="flex min-h-12 w-fit items-center gap-2">
+                <input type="radio" name="delhi-owner" checked={owner === option.id} onChange={() => {
+                  setOwner(option.id)
+                  clearDelhiDraft()
+                }} />
+                {option.label}
+              </label>)}
+            </fieldset>}
+            {issue && !contact && <div className="space-y-2 text-sm">
+              <p role="status">No agency suggested. {issueId === "garbage" ? "Confirm the municipal area above." : "Confirm who maintains the asset before filing."}</p>
+              {isRoadOrLight && <a className="inline-flex min-h-11 items-center text-accent underline" href={pwdRoadInventoryUrl} target="_blank" rel="noreferrer">Check the PWD road inventory</a>}
+              {isWater && <a className="inline-flex min-h-11 items-center text-accent underline" href={delhiContacts.djb.source} target="_blank" rel="noreferrer">Check Delhi Jal Board’s water and sewer guidance</a>}
+            </div>}
+            {contact && <label className="block space-y-1">
+              <span>Street or nearby landmark (optional; for your copy only)</span>
+              <input className={input} value={landmark} maxLength={180} onChange={event => setLandmark(event.target.value)} autoComplete="off" />
+            </label>}
+          </>
         )}
       </section>
 
@@ -231,11 +289,11 @@ function CivicHelpForm({ city, initialWard, unmatchedWard }: {
           <h2 id="first-contact" className="text-xl font-semibold">Suggested first contact</h2>
           <p className="font-semibold">{contact.name}</p>
           {isBengaluru && <p className="text-sm font-medium">Citywide helpline, not a ward office</p>}
-          <p className="text-sm">Ask the helpline to confirm who handles the issue at your location and request a complaint reference.</p>
+          <p className="text-sm">{isBengaluru ? "Ask the helpline to confirm who handles the issue at your location and request a complaint reference." : "Confirm that the agency handles this issue at your location. File with the agency directly and keep the reference it gives you."}</p>
           <div className="flex flex-wrap gap-2">
-            <a className={action} href={`tel:${contact.phone}`}>Call {contact.phone}</a>
-            <a className={action} href={contact.source} target="_blank" rel="noreferrer">View official contact source</a>
-            {complaintPortalUrl && <a className={action} href={complaintPortalUrl} target="_blank" rel="noreferrer">File or track a complaint via MCD 311</a>}
+            {contact.phone && <a className={action} href={`tel:${contact.phone}`}>Call {contact.phone}</a>}
+            {contact.source !== channel?.portalUrl && <a className={action} href={contact.source} target="_blank" rel="noreferrer">View official contact source</a>}
+            {channel && <a className={action} href={channel.portalUrl} target="_blank" rel="noreferrer">{channel.portalLabel}</a>}
           </div>
           <p className="text-sm text-ink/70">Contact source checked {contact.checkedOn}.</p>
           <pre className="whitespace-pre-wrap break-words bg-paper-muted p-3 text-sm">{details}</pre>
@@ -245,41 +303,44 @@ function CivicHelpForm({ city, initialWard, unmatchedWard }: {
 
       <section id="my-complaints" className={panel} aria-labelledby="complaints-heading">
         <h2 id="complaints-heading" className="text-xl font-semibold">My complaints</h2>
-        <p className="text-sm">File with the authority first, then save its reference here. Saved references stay in this browser and can be removed by clearing site data.{complaintPortalUrl && " Status changes here are manual and do not update your official complaint."}</p>
+        <p className="text-sm">File with the authority first, then save its reference here. Saved references stay in this browser and can be removed by clearing site data.{!isBengaluru && " Status changes here are manual and do not update your official complaint."}</p>
         {storage === "unavailable" && <p role="alert">This browser is blocking access to saved complaints.</p>}
         {storage === "invalid" && <p role="alert">Saved complaints could not be read. Their stored data has been preserved.</p>}
         <form className="space-y-2" onSubmit={event => {
           event.preventDefault()
           const value = reference.trim()
-          if (!issue || !value || storage !== "ready") return
-          const item = { id: crypto.randomUUID(), issue: issue.id, agency: issue.agency, reference: value, savedAt: new Date().toISOString(), resolved: false }
+          if (!issue || !agency || !value || storage !== "ready") return
+          const item = { id: crypto.randomUUID(), issue: issue.id, agency, reference: value, savedAt: new Date().toISOString(), resolved: false }
           if (updateComplaints(items => [item, ...items])) {
             setReference("")
             setStatus("Complaint reference saved on this device.")
           }
         }}>
           {!issue && <p className="text-sm">Choose an issue above to save a new reference.</p>}
+          {issue && !agency && <p className="text-sm">Confirm the responsible agency above to save a reference.</p>}
+          {!isBengaluru && contact && <p className="text-sm">Save a reference from {contact.name}.</p>}
           <label className="block space-y-1">
             <span>Official reference number</span>
-            <input className={input} value={reference} maxLength={120} autoComplete="off" onChange={event => setReference(event.target.value)} />
+            <input className={input} value={reference} maxLength={120} autoComplete="off" disabled={!isBengaluru && !agency} onChange={event => setReference(event.target.value)} />
           </label>
-          <button className={action + " disabled:opacity-50"} disabled={!issue || !reference.trim() || storage !== "ready"}>Save reference</button>
+          <button className={action + " disabled:opacity-50"} disabled={!agency || !reference.trim() || storage !== "ready"}>Save reference</button>
         </form>
         {saveError && <p role="alert">{saveError}</p>}
         {complaints.length > 0 && <ul className="divide-y divide-ink/20">
           {complaints.map(item => {
-            const savedIssue = issues.find(candidate => candidate.id === item.issue)!
-            const agency = civicContacts[item.agency]
+            const savedIssue = civicIssues.find(candidate => candidate.id === item.issue)!
+            const savedChannel = delhiComplaintChannel(item.agency)
+            const savedContact = civicContacts[item.agency]
             return (
               <li key={item.id} className="space-y-2 py-4">
                 <h3 className="font-semibold">{savedIssue.label}</h3>
                 <p className="break-all font-mono">{item.reference}</p>
-                <p className="text-sm">{agency.name} · {new Date(item.savedAt).toLocaleDateString("en-IN")}</p>
+                <p className="text-sm">{savedContact.name} · {new Date(item.savedAt).toLocaleDateString("en-IN")}</p>
                 <p className="text-sm">{item.resolved ? "Resolved" : "Open"} · Updated by you</p>
                 <div className="flex flex-wrap gap-2">
                   <button type="button" className={action} onClick={() => void copy(item.reference, "Complaint reference copied.")}>Copy reference</button>
-                  <a className={action} href={`tel:${agency.phone}`}>Follow up: call {agency.phone}</a>
-                  {complaintPortalUrl && <a className={action} href={complaintPortalUrl} target="_blank" rel="noreferrer">Track with MCD 311</a>}
+                  {savedContact.phone && <a className={action} href={`tel:${savedContact.phone}`}>Follow up: call {savedContact.phone}</a>}
+                  {savedChannel && <a className={action} href={savedChannel.portalUrl} target="_blank" rel="noreferrer">{savedChannel.portalLabel}</a>}
                   <button type="button" className={action} onClick={() => {
                     if (updateComplaints(items => items.map(saved => saved.id === item.id ? { ...saved, resolved: !saved.resolved } : saved))) {
                       setStatus("Complaint status updated.")
@@ -289,15 +350,17 @@ function CivicHelpForm({ city, initialWard, unmatchedWard }: {
                     if (updateComplaints(items => items.filter(saved => saved.id !== item.id))) setStatus("Saved reference deleted.")
                   }}>Delete</button>
                 </div>
-                {isBengaluru && !item.resolved && (
+                {!item.resolved && (
                   <details className="border border-ink/20 px-3">
-                    <summary className="cursor-pointer py-3 text-sm font-semibold">Follow-up message and escalation</summary>
+                    <summary className="cursor-pointer py-3 text-sm font-semibold">{isBengaluru ? "Follow-up message and escalation" : "Follow-up message"}</summary>
                     <div className="space-y-3 pb-3 text-sm">
                       <pre className="whitespace-pre-wrap break-words bg-paper-muted p-3 text-sm">{complaintFollowUpDraft(item)}</pre>
                       <button type="button" className={action} onClick={() => void copy(complaintFollowUpDraft(item), "Follow-up message copied.")}>Copy follow-up message</button>
-                      <p>If the original agency hasn’t resolved the issue after you follow up, you can raise a separate grievance with the relevant department. The state portal gives its own reference; it does not check the status of the number saved here.</p>
-                      <a className="text-accent underline" href={karnatakaGrievances.url} target="_blank" rel="noreferrer">Open the {karnatakaGrievances.label}<span className="sr-only"> (opens in a new tab)</span></a>
-                      <p className="text-ink/70">Portal checked {karnatakaGrievances.checkedOn}. Merailaka does not send this message or your reference.</p>
+                      {isBengaluru ? <>
+                        <p>If the original agency hasn’t resolved the issue after you follow up, you can raise a separate grievance with the relevant department. The state portal gives its own reference; it does not check the status of the number saved here.</p>
+                        <a className="text-accent underline" href={karnatakaGrievances.url} target="_blank" rel="noreferrer">Open the {karnatakaGrievances.label}<span className="sr-only"> (opens in a new tab)</span></a>
+                        <p className="text-ink/70">Portal checked {karnatakaGrievances.checkedOn}. Merailaka does not send this message or your reference.</p>
+                      </> : <p className="text-ink/70">Use the reference with the agency that issued it. Merailaka does not send this message or your reference.</p>}
                     </div>
                   </details>
                 )}

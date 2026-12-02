@@ -3,6 +3,7 @@ import { headers } from "next/headers"
 import Link from "next/link"
 import { PageHeader } from "@/components/shared/PageHeader"
 import { civicCityOptions } from "@/lib/civic-help"
+import { delhiContacts } from "@/lib/delhi-civic"
 import { DelhiMap } from "./DelhiMap"
 import { DelhiToday } from "./DelhiToday"
 
@@ -26,12 +27,12 @@ export default async function DelhiPage() {
         </section>
         <div className="mx-auto max-w-4xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
           <DelhiToday />
-          <section id="delhi-civic-services" aria-labelledby="mcd-services" className="space-y-4 border border-ink/20 bg-paper p-4 sm:p-6">
-            <h2 id="mcd-services" className="text-2xl font-semibold">Municipal Corporation of Delhi (MCD)</h2>
-            <p>Look up your ward or zone on the official MCD site. For streetlights, damaged roads, or missed garbage collection, Civic Help can point you to the official complaint channel and keep a reference on this device.</p>
+          <section id="delhi-civic-services" aria-labelledby="delhi-civic-help" className="space-y-4 border border-ink/20 bg-paper p-4 sm:p-6">
+            <h2 id="delhi-civic-help" className="text-2xl font-semibold">Get help with a civic complaint</h2>
+            <p>Find official channels for MCD, NDMC and Delhi Cantonment, or for PWD and Delhi Jal Board if you know they maintain the asset. Save an official reference on this device for follow-up.</p>
             <div className="flex flex-wrap gap-3">
               <Link href="/civic-help?city=delhi" className="inline-flex min-h-11 items-center bg-ink px-4 py-2 text-sm font-semibold text-paper hover:bg-ink/85">
-                Get help with an MCD issue
+                Open Delhi Civic Help
               </Link>
               {wardLookupUrl && <a href={wardLookupUrl} className="inline-flex min-h-11 items-center border border-ink/40 px-4 py-2 text-sm font-semibold hover:bg-paper-muted">Find your MCD ward or zone</a>}
             </div>
@@ -40,10 +41,10 @@ export default async function DelhiPage() {
             <h2 id="other-areas" className="text-xl font-semibold">Other authorities</h2>
             <p>Not sure who owns the service or road? Check the responsible agency before filing. Your Lok Sabha constituency doesn’t tell you who handles your complaint.</p>
             <ul className="flex flex-wrap gap-x-5 gap-y-1">
-              <li><a className="inline-flex min-h-11 items-center text-accent underline" href="https://www.ndmc.gov.in/complaints.aspx">NDMC complaints</a></li>
-              <li><a className="inline-flex min-h-11 items-center text-accent underline" href="https://delhi.cantt.gov.in/public-grievance-redressal/">Delhi Cantonment grievances</a></li>
-              <li><a className="inline-flex min-h-11 items-center text-accent underline" href="https://delhijalboard.delhi.gov.in/">Delhi Jal Board</a> for water or sewer services it manages</li>
-              <li><a className="inline-flex min-h-11 items-center text-accent underline" href="https://pwd.delhi.gov.in/">Public Works Department</a> for roads or assets it maintains</li>
+              <li><a className="inline-flex min-h-11 items-center text-accent underline" href={delhiContacts.ndmc.portalUrl}>NDMC complaints</a></li>
+              <li><a className="inline-flex min-h-11 items-center text-accent underline" href={delhiContacts.cantonment.portalUrl}>Delhi Cantonment grievances</a></li>
+              <li><a className="inline-flex min-h-11 items-center text-accent underline" href={delhiContacts.djb.portalUrl}>Delhi Jal Board</a> for water or sewer services it manages</li>
+              <li><a className="inline-flex min-h-11 items-center text-accent underline" href={delhiContacts.pwd.portalUrl}>Public Works Department</a> for roads or assets it maintains</li>
             </ul>
             <p><a className="inline-flex min-h-11 items-center text-accent underline" href="https://rtionline.delhi.gov.in/">Delhi RTI Online</a> for information requests to public authorities listed on the portal, not service complaints.</p>
           </section>

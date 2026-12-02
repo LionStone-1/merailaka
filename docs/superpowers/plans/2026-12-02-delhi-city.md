@@ -39,10 +39,12 @@
 
 **Files:** create `apps/web/lib/delhi-civic.ts`; update `apps/web/lib/civic-help.ts`, `apps/web/app/civic-help/CivicHelp.tsx`, and `tests/civic-help.test.mjs`.
 
-- [ ] Record reviewed official sources and their applicable areas. Model `DelhiJurisdiction` as `"mcd" | "ndmc" | "cantonment" | "unknown"` and use explicit confirmed asset ownership for PWD/DJB. Test that unknown cases return no agency; test that a municipal issue in each confirmed area returns only that area's approved contact.
-- [ ] Add red tests for preserving existing Bengaluru and MCD records, validating new city/authority combinations, and keeping references out of official follow-up URLs.
-- [ ] Implement supported issue-to-agency mappings, an explicit **Not sure** path, and agency-aware saved record actions. Keep old files readable without rewriting on load. Label save status as local.
-- [ ] Run Civic Help tests and browser checks for the three jurisdictions, uncertain cases, old records, and city switching. File no real complaints.
+- [x] Record reviewed official sources and their applicable areas. Model `DelhiJurisdiction` as `"mcd" | "ndmc" | "cantonment" | "unknown"` and use explicit confirmed asset ownership for PWD/DJB. Test that unknown cases return no agency; test that a municipal issue in each confirmed area returns only that area's approved contact.
+- [x] Add red tests for preserving existing Bengaluru and MCD records, validating new city/authority combinations, and keeping references out of official follow-up URLs.
+- [x] Implement supported issue-to-agency mappings, an explicit **Not sure** path, and agency-aware saved record actions. Keep old files readable without rewriting on load. Label save status as local.
+- [x] Run Civic Help tests and browser checks for the three jurisdictions, uncertain cases, old records, and city switching. File no real complaints.
+
+**Task 2 checkpoint:** [Official handoffs and limits](../../../data/delhi/README.md#official-complaint-channels) were verified from public pages. At 390px in Orca, all three municipal routes, PWD/DJB ownership, unknown ownership, legacy MCD storage, new NDMC follow-up, manual status and switching to Bengaluru and back were exercised with dummy data. The dummy reference and landmark stayed out of links, the page URL and observed requests. No complaint was filed and no authenticated portal status was checked. Focused tests: 49 passed. Full suite: 871 passed, 4 skipped, the same 11 failures as the untouched `7ce8911` baseline.
 
 ### Task 3: Verified MCD ward directory and representative links
 
