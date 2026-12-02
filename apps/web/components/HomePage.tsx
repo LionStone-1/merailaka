@@ -885,9 +885,9 @@ export default function HomePage({ host = "" }: { host?: string }) {
                     <CitySwitcher activeCityId={activeCity.id} />
                   </div>
                   {activeCity.id === "bengaluru" && (
-                    <Link href="/civic-help" aria-label="Get help with a civic issue"
+                    <Link href="/civic-help#my-area" aria-label="My area and Bengaluru civic help"
                       className="flex min-h-11 shrink-0 items-center border border-ink/55 bg-paper px-2 text-xs font-semibold text-ink hover:bg-paper-muted sm:px-3">
-                      Civic help
+                      My area
                     </Link>
                   )}
                   <a

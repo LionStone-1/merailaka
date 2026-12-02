@@ -6,7 +6,7 @@ import { CivicHelp } from "./CivicHelp"
 
 export const metadata: Metadata = {
   title: "Get help with a civic issue | Merailaka",
-  description: "Find a Bengaluru complaint contact and keep your official reference number on this device.",
+  description: "Save your Bengaluru ward, find the right civic complaint channel and keep track of your follow-ups on this device.",
 }
 
 export default function CivicHelpPage() {

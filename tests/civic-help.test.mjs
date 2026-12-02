@@ -12,6 +12,9 @@ test("civic issues reach the municipal or water helpline", () => {
     garbage: "1533",
     "water-leak": "1916",
     sewage: "1916",
+    "no-water": "1916",
+    "power-cut": "1912",
+    "blocked-drain": "1533",
   })
 })
 
