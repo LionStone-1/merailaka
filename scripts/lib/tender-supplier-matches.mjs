@@ -1,4 +1,4 @@
-// Match Kaun's contractors (contractor_profiles, built from BBMP work orders)
+// Match Merailaka's contractors (contractor_profiles, built from BBMP work orders)
 // to the suppliers awarded tenders in blr-tenders-bids, by company name.
 //
 // Neither dataset has a registration number, so the only link is the name,

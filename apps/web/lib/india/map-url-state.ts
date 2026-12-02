@@ -18,7 +18,7 @@
  * After the cutover (NEXT_PUBLIC_INDIA_ROOT=1) this map is served at "/" on
  * the root domain, and "/" on the root domain is also where the viral
  * Bengaluru deep links land. lib/host-routing.ts 308s a bare "/" to
- * bengaluru.kaun.city the moment it carries ANY of CITY_UI_PARAMS —
+ * bengaluru.merailaka.vercel.app the moment it carries ANY of CITY_UI_PARAMS —
  * ward, report, city, layer.
  *
  * So "layer" — the obvious name for the choropleth, and the one the city map

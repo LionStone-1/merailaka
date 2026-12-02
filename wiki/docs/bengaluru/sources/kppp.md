@@ -3,13 +3,13 @@
 ## Portal
 
 - **URL**: [kppp.karnataka.gov.in](https://kppp.karnataka.gov.in)
-- **Status**: Active. Kaun loads tenders from 11 Bengaluru agencies every week.
-- **On kaun.city**: the ward card's *Latest corporation tenders* list shows the newest tenders from the ward's GBA city corporation. The list isn't ward-specific, because KPPP tenders aren't reliably tagged to wards.
+- **Status**: Active. Merailaka loads tenders from 11 Bengaluru agencies every week.
+- **On merailaka.vercel.app**: the ward card's *Latest corporation tenders* list shows the newest tenders from the ward's GBA city corporation. The list isn't ward-specific, because KPPP tenders aren't reliably tagged to wards.
 - **Coverage (17 September 2026)**: 15,756 tenders; the newest was published on 12 September 2026.
 
 ## API Endpoints
 
-[`scripts/adapters/kppp.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/adapters/kppp.mjs) uses KPPP's public tender search. Every endpoint is a `POST` under this base URL:
+[`scripts/adapters/kppp.mjs`](https://github.com/LionStone-1/merailaka/blob/main/scripts/adapters/kppp.mjs) uses KPPP's public tender search. Every endpoint is a `POST` under this base URL:
 
 `https://kppp.karnataka.gov.in/supplier-registration-service/v1/api/`
 
@@ -36,7 +36,7 @@ curl -X POST 'https://kppp.karnataka.gov.in/supplier-registration-service/v1/api
 
 ### Departments searched
 
-Kaun searches by KPPP department ID, not by title. The `title` search is a loose full-text match that mixes departments. These IDs were checked against KPPP on 10 September 2026. Each agency is searched in all three categories, with a 300 ms pause between pages.
+Merailaka searches by KPPP department ID, not by title. The `title` search is a loose full-text match that mixes departments. These IDs were checked against KPPP on 10 September 2026. Each agency is searched in all three categories, with a 300 ms pause between pages.
 
 | deptId | Agency |
 |---|---|
@@ -61,7 +61,7 @@ Kaun searches by KPPP department ID, not by title. The `title` search is a loose
 
 ## Fields Currently Extracted
 
-| KPPP field | Kaun column | Notes |
+| KPPP field | Merailaka column | Notes |
 |---|---|---|
 | `tenderNumber` (or `id`) | `kppp_id` | |
 | department searched | `agency` | |
@@ -74,7 +74,7 @@ Kaun searches by KPPP department ID, not by title. The `title` search is a loose
 | `tenderClosureDate` | `deadline` | |
 | — | `source_url` | The portal's home page |
 
-The search also returns fields Kaun doesn't store yet, including `description`, `workCategoryName`, `locationName`, `tenderType` and `nitId`.
+The search also returns fields Merailaka doesn't store yet, including `description`, `workCategoryName`, `locationName`, `tenderType` and `nitId`.
 
 ## Known Gaps
 
@@ -82,7 +82,7 @@ The search also returns fields Kaun doesn't store yet, including `description`, 
 - **Status changes**: an incremental run never re-fetches older tenders. A tender awarded or cancelled after it was first loaded keeps its old status until a full run.
 - **Same-day tenders**: an incremental run only fetches tenders published after the newest stored date. Tenders published later on that same day can be missed until a full run.
 - **Partial failures**: a failed department or category is logged and skipped, and the run still reports success.
-- **Ward numbers**: titles use older BBMP ward numbers and, since 2026, the new corporations' own numbers (for example "Ward No.40 Shakthinagar" from Bengaluru North City Corporation). `ward_no` keeps the first number found and is not matched to a boundary, so Kaun doesn't use it to place tenders on the map.
+- **Ward numbers**: titles use older BBMP ward numbers and, since 2026, the new corporations' own numbers (for example "Ward No.40 Shakthinagar" from Bengaluru North City Corporation). `ward_no` keeps the first number found and is not matched to a boundary, so Merailaka doesn't use it to place tenders on the map.
 - **Section 4(g) works**: these are awarded without tendering, so they never appear on KPPP.
 - **Subcontractors**: not available through this portal.
 

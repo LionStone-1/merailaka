@@ -84,7 +84,7 @@ const REQUIRES = "in_central_project_snapshots"
 
 export const SQL = `
 -- ===========================================================================
--- Kaun for India — "longest unchanged" ranking for the central-projects
+-- Merailaka for India — "longest unchanged" ranking for the central-projects
 -- tracker. Additive, idempotent, reversible: one view, nothing else.
 -- ===========================================================================
 BEGIN;

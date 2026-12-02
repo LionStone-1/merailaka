@@ -36,11 +36,11 @@ import {
 } from "./lib/contractor-flags.mjs"
 
 const ARTIFACT = resolve(dirname(fileURLToPath(import.meta.url)), "../.artifacts/contractor-flags.dry-run.json")
-const UA = { "User-Agent": "Mozilla/5.0 (compatible; KaunBot/1.0; civic-transparency)" }
+const UA = { "User-Agent": "Mozilla/5.0 (compatible; MerailakaBot/1.0; civic-transparency)" }
 
 // ─── Sources ──────────────────────────────────────────────────
 // Each returns { id, ok, entries }. A list entry's flag names the list, who
-// published the listing and when Kaun read it; it claims nothing more.
+// published the listing and when Merailaka read it; it claims nothing more.
 
 function documentedCases() {
   return {

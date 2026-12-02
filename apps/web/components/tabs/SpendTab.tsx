@@ -82,7 +82,7 @@ function WorkOrdersList({ workOrders, profileLoading, profile, failed, onRetry }
             <span className="font-medium text-ink">{sourceWards.join(", ")}</span>.
             Reconciled to this map&apos;s ward by spatial overlap —{" "}
             <a
-              href="https://data.kaun.city/bengaluru/ward-crosswalk/"
+              href="https://github.com/LionStone-1/merailaka/blob/main/wiki/docs/bengaluru/ward-crosswalk.md"
               target="_blank"
               rel="noopener noreferrer"
               className={`${LINK} ${FOCUS}`}

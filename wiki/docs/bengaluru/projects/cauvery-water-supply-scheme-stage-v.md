@@ -10,7 +10,7 @@
 
 **Record reviewed:** 16 September 2026
 
-[Open the interactive project record on Kaun](https://bengaluru.kaun.city/bengaluru/projects/cauvery-water-supply-scheme-stage-v)
+[Open the interactive project record on Merailaka](https://bengaluru.merailaka.vercel.app/bengaluru/projects/cauvery-water-supply-scheme-stage-v)
 
 ## Summary
 
@@ -86,4 +86,4 @@ Not attached to wards. The sources reviewed have no ward-level service map for t
 [hans-legal-2026]: https://www.thehansindia.com/karnataka/legal-hurdles-delay-cauvery-stage-v-project-1039329
 
 ---
-*Compiled from public sources on 16 September 2026 and maintained as an append-only Kaun civic project record. Absence from this record means "not found in the sources reviewed", not proof that a document does not exist.*
+*Compiled from public sources on 16 September 2026 and maintained as an append-only Merailaka civic project record. Absence from this record means "not found in the sources reviewed", not proof that a document does not exist.*

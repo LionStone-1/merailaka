@@ -134,7 +134,7 @@ export function OgFrame({
           fontSize: "21px",
           fontWeight: 700,
           letterSpacing: "0.5px",
-        }}>kaun.city</div>
+        }}>merailaka.vercel.app</div>
       </div>
     </div>
   )

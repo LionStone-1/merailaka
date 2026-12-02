@@ -2,7 +2,7 @@
  * Build the BBMP-198 (2010 delimitation) -> DataMeet-243 spatial crosswalk.
  *
  * ward_spend_category, ward_potholes and ward_committee_meetings are keyed on
- * BBMP's 198-ward map. Kaun's historical ward reference is the DataMeet-243
+ * BBMP's 198-ward map. Merailaka's historical ward reference is the DataMeet-243
  * map, and the two numberings name different places (198 #25 is Horamavu,
  * 243 #25 is Rajeshwari Nagar), so these tables must never be joined on ward
  * number. This builder derives the correspondence from the two official
@@ -30,7 +30,7 @@ import { fileURLToPath } from "node:url"
 
 const VERSION = "bbmp198-dm243-2026.09"
 const STEPS = 40
-/** Kaun's material-overlap rule (apps/web/lib/gba-crosswalk.ts MATERIAL_OVERLAP). */
+/** Merailaka's material-overlap rule (apps/web/lib/gba-crosswalk.ts MATERIAL_OVERLAP). */
 const MATERIAL_OVERLAP = 0.1
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, "../..")
@@ -129,11 +129,11 @@ function methodologySection(artifact) {
 ## BBMP-198 (2010 delimitation) → historical DataMeet-243
 
 Three BBMP tables are keyed on the **198-ward** map in force for the 2010 and
-2015 councils, not on the 243-ward map Kaun uses as its historical reference:
+2015 councils, not on the 243-ward map Merailaka uses as its historical reference:
 \`ward_spend_category\` (ward works spend 2018–23), \`ward_potholes\` (Fix My
 Street complaints 2022) and \`ward_committee_meetings\` (2020–22). The two
 maps number different places — 198 #25 is Horamavu, 243 #25 is Rajeshwari
-Nagar — so a lookup by ward number shows another ward's figures. Kaun
+Nagar — so a lookup by ward number shows another ward's figures. Merailaka
 verified all three tables against the source layer by ward number and name
 (every mismatch is a spelling variant such as "HSLayout" for HSR Layout), then
 derives the correspondence spatially.
@@ -170,7 +170,7 @@ describes an institution, not a quantity spread over land: a 243 ward covering
 summed or weighted. A 198 ward committee is named under a 243 ward only when
 the overlap is material in both directions (\`bbmp198_share\` ≥ ${MATERIAL_OVERLAP} and
 \`dm243_share\` ≥ ${MATERIAL_OVERLAP}) or it is that ward's largest overlap — the same rule
-Kaun applies to GBA-369 → 243 record lists. Each committee keeps its own name
+Merailaka applies to GBA-369 → 243 record lists. Each committee keeps its own name
 and count.
 
 ### Result (version \`${artifact.version}\`)
@@ -186,7 +186,7 @@ and count.
 - \`data/ward-crosswalk/bbmp2010_198_to_datameet_243_pairs.csv\` — one row per overlapping pair with both shares.
 - \`wiki/docs/bengaluru/ward-crosswalk/bbmp2010_198_to_datameet_243{.json,_pairs.csv}\` — public download copies, written by the builder.
 
-Corrections: open an issue at \`github.com/kaun-city/kaun\` with label
+Corrections: open an issue at \`github.com/LionStone-1/merailaka\` with label
 \`ward-crosswalk\`.
 ${METHODOLOGY_END}`
 }

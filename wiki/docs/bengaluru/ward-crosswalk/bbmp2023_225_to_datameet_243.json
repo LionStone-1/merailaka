@@ -16,7 +16,7 @@
   "BBMP-Final-225 and DataMeet-243 are DIFFERENT delimitations. A 225 ward often spans 2+ 243 wards — this is expected, not an error.",
   "FULL area-share vector: every overlapped 243 ward is listed in `shares` (machine-readable) and `split` (compact string) — no truncation. `outside_share` is the fraction in no 243 ward; shares + outside_share sum to ~1.",
   "tier=clean: ≥70% of the 225 ward sits in one 243 ward. tier=split-primary: 50–70% (clear primary). tier=true-split: <50% (no dominant 243 ward — consumer must choose a policy; use `shares` for proportional).",
-  "Corrections: open an issue at github.com/kaun-city/kaun (label: ward-crosswalk)."
+  "Corrections: open an issue at github.com/LionStone-1/merailaka (label: ward-crosswalk)."
  ],
  "rows": [
   {

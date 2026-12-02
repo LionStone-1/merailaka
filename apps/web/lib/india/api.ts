@@ -2,7 +2,7 @@
  * India layer read path.
  *
  * ONE PATH, DELIBERATELY. The ward-crosswalk work left a trap worth not
- * repeating: kaun.city has two ways to read data — the interactive UI talks to
+ * repeating: merailaka.vercel.app has two ways to read data — the interactive UI talks to
  * Supabase PostgREST directly with the anon key (lib/api.ts -> lib/supabase.ts),
  * while /api/data/* exists separately for third parties. They drifted, and a fix
  * applied to one did not reach the other.

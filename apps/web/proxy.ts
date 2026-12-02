@@ -10,13 +10,13 @@ import { mergedProjectPath } from "@/lib/india/merged-projects"
  * Named proxy.ts, not middleware.ts: Next 16 renamed the convention and warns
  * on every build about the old name.
  *
- *   kaun.city            Bengaluru while indiaRootEnabled() is temporarily off
- *   bengaluru.kaun.city  the existing city UI
+ *   merailaka.vercel.app            Bengaluru while indiaRootEnabled() is temporarily off
+ *   bengaluru.merailaka.vercel.app  the existing city UI
  *
  * The matcher below already excludes /api, /_next and static files, and
  * resolveSurface() refuses to touch them a second time — belt and braces,
  * because every cron, the wiki generator and the BNP export pipeline call
- * kaun.city/api/... and a rewrite there would break them silently.
+ * merailaka.vercel.app/api/... and a rewrite there would break them silently.
  */
 export default function proxy(req: NextRequest) {
   const url = req.nextUrl

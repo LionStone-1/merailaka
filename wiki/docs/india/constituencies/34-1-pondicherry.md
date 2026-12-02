@@ -2,7 +2,7 @@
 
 _`34-1` · पुदुच्चेरी · General seat · 30 assembly segments_
 
-**[Open Pondicherry on kaun.city →](https://kaun.city/india/c/34-1)** for the interactive view — the seat
+**[Open Pondicherry on merailaka.vercel.app →](https://merailaka.vercel.app/india/c/34-1)** for the interactive view — the seat
 on the national map, the choropleth layers (declared cases, MPLADS utilization, attendance) and
 side-by-side comparison against any other seat.
 
@@ -12,7 +12,7 @@ side-by-side comparison against any other seat.
 
 | Field | Value |
 |---|---|
-| Kaun seat key | `34-1` |
+| Merailaka seat key | `34-1` |
 | State / UT | Puducherry |
 | Seat number within the state | 1 |
 | Reservation | General (source: `2008-delimitation-order-table-b`) |
@@ -23,7 +23,7 @@ side-by-side comparison against any other seat.
 | Crosswalk verification | verified |
 | Boundary source | `datameet` |
 
-_Reservation is shown only when it comes from the Delimitation Order. Kaun does not repeat the
+_Reservation is shown only when it comes from the Delimitation Order. Merailaka does not repeat the
 SC/ST flags published in boundary files and roster APIs, because both were checked and both
 undercount ST seats._
 
@@ -97,7 +97,7 @@ _sansad.in spells this seat "Puducherry". The two names were matched by `alias_t
 
 ## Declared record
 
-From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Kaun
+From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Merailaka
 reproduces the declaration, it does not verify it.
 
 | Declared | Value |
@@ -117,7 +117,7 @@ reproduces the declaration, it does not verify it.
 
 ## In Parliament
 
-Components, not a score. Kaun publishes what Parliament records and does not compose it into a
+Components, not a score. Merailaka publishes what Parliament records and does not compose it into a
 single ranking — attendance, questions and debates measure different things and a weighted
 average of them measures none of them.
 
@@ -147,11 +147,11 @@ come from eSAKSHI (MoSPI) on a weekly cadence, and this section fills in once th
 
 ## Central projects in Puducherry
 
-MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
+MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Merailaka does not guess one from a project's name.
 
 **No central projects loaded for Puducherry yet.** MoSPI's Flash Report tracks every central
 project of ₹150 crore or more and publishes monthly with a ~7–8 week lag; the first load is
-pending, or this state has no projects in the latest report Kaun holds.
+pending, or this state has no projects in the latest report Merailaka holds.
 
 ---
 
@@ -160,9 +160,9 @@ pending, or this state has no projects in the latest report Kaun holds.
 | Dataset | Publisher | Notes |
 |---|---|---|
 | Seat identity and boundaries (543) | [DataMeet + shijithpk 2024 supplement](https://github.com/datameet/maps/tree/master/parliamentary-constituencies) | 2008 delimitation, with the 2022 J&K and 2023 Assam orders applied. Assam, J&K and Ladakh outlines were re-georeferenced from ECI press-note PDFs and are not survey-grade. |
-| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Kaun, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
+| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Merailaka, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
 | MP roster — 18th Lok Sabha | [sansad.in (Lok Sabha Secretariat)](https://sansad.in) | sansad.in publishes constituency names with no seat number. Names resolve to a `pc_code` through an alias table and exact normalized matching only — never by similarity. |
-| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Kaun reproduces the declaration; it does not verify it. |
+| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Merailaka reproduces the declaration; it does not verify it. |
 | Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/LionStone-1/merailaka/blob/main/scripts/generate-wiki/india-index.mjs), reading the merailaka.vercel.app Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/LionStone-1/merailaka/issues/new) with the seat code and the correction._

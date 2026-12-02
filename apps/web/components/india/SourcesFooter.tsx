@@ -27,7 +27,7 @@ export interface SourceEntry {
   caveat?: string
 }
 
-const BOUNDARY_BUILD_URL = "https://github.com/kaun-city/kaun/blob/master/scripts/india/build-pc-geojson.mjs"
+const BOUNDARY_BUILD_URL = "https://github.com/LionStone-1/merailaka/blob/main/scripts/india/build-pc-geojson.mjs"
 
 const LINK = "text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent " +
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
@@ -78,9 +78,9 @@ export function SourcesFooter({
         <p className="text-ink/60 text-xs mt-2 leading-relaxed">{crosswalkNote}</p>
       )}
       <p className="text-ink/60 text-xs mt-3">
-        All data is from public records. kaun.city aggregates and serves — we don&apos;t generate the
+        All data is from public records. merailaka.vercel.app aggregates and serves — we don&apos;t generate the
         underlying data. Found an error?{" "}
-        <a href="https://github.com/kaun-city/kaun/issues/new" target="_blank" rel="noopener noreferrer"
+        <a href="https://github.com/LionStone-1/merailaka/issues/new" target="_blank" rel="noopener noreferrer"
           className={`inline-flex min-h-11 items-center ${LINK}`}>Open an issue.</a>
       </p>
     </footer>

@@ -2,7 +2,7 @@
 
 _Current GBA 369-ward delimitation · **Mahadevapura** assembly constituency_
 
-**[Open this ward on kaun.city →](https://bengaluru.kaun.city/?gba_corporation=3&gba_ward=28)**
+**[Open this ward on merailaka.vercel.app →](https://bengaluru.merailaka.vercel.app/?gba_corporation=3&gba_ward=28)**
 
 ## Current ward identity
 
@@ -23,6 +23,6 @@ The MLA mapped by the published assembly-constituency field is **Manjula S (BJP)
 
 ## Historical data near this ward's published centre
 
-Kaun could not resolve the published ward-centre point to the historical BBMP 243-ward layer. Historical spending and contractor records therefore remain unassigned here.
+Merailaka could not resolve the published ward-centre point to the historical BBMP 243-ward layer. Historical spending and contractor records therefore remain unassigned here.
 
 _Auto-generated on 2026-11-29 from the checked-in final GBA boundary dataset. Corrections should identify **Bengaluru East, Ward 28**._

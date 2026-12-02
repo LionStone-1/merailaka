@@ -40,7 +40,7 @@
   "SC/ST reservation is taken from the Order, NOT from any geodata or roster field — every one of those checked was wrong.",
   "`districts_order` is authoritative (the Order's own district headings, as on the Order's stated reference dates). `district_shares` is a spatial share vector against 2011 Census districts and is INFORMATIONAL — India has split many districts since 2011.",
   "`ac_agreement` compares the Order against DataMeet AC polygons. Disagreement usually means the AC shapefile is pre-2008-delimitation for that state (DataMeet flags J&K, Jharkhand, Assam, Manipur, Nagaland and Arunachal Pradesh itself), not that the Order was misparsed.",
-  "Corrections: open an issue at github.com/kaun-city/kaun (label: pc-crosswalk)."
+  "Corrections: open an issue at github.com/LionStone-1/merailaka (label: pc-crosswalk)."
  ],
  "rows": [
   {

@@ -11,7 +11,7 @@
  *   2. THE ONE THAT COULD BREAK PRODUCTION. After the cutover this map is
  *      served at "/" on the root domain, which is also where the viral
  *      Bengaluru deep links land — and lib/host-routing.ts 308s a bare "/" to
- *      bengaluru.kaun.city the moment it carries ward, report, city or layer.
+ *      bengaluru.merailaka.vercel.app the moment it carries ward, report, city or layer.
  *      So the map's own parameters must be disjoint from that list, and a fully
  *      populated map URL must still resolve to the map in BOTH cutover modes.
  *      These tests drive the real resolveSurface() rather than asserting on
@@ -52,7 +52,7 @@ test("a fully populated map URL still resolves to the map, in both modes", () =>
 
   // Post-cutover the map is "/" on the root domain. It must be rewritten to
   // /india, never redirected off the host.
-  for (const host of ["kaun.city", "www.kaun.city", "localhost:3000"]) {
+  for (const host of ["merailaka.vercel.app", "www.merailaka.vercel.app", "localhost:3000"]) {
     const d = resolveSurface({
       host, pathname: "/", search, indiaRoot: true, allowHostOverride: false,
     })
@@ -62,7 +62,7 @@ test("a fully populated map URL still resolves to the map, in both modes", () =>
   }
 
   // Pre-cutover it is /india, which is passed through untouched.
-  for (const host of ["kaun.city", "localhost:3000"]) {
+  for (const host of ["merailaka.vercel.app", "localhost:3000"]) {
     const d = resolveSurface({
       host, pathname: "/india", search, indiaRoot: false, allowHostOverride: false,
     })
@@ -74,26 +74,26 @@ test("the legacy Bengaluru deep links still redirect, map parameters or not", ()
   const legacy = ["?ward=42", "?report=118", "?city=bengaluru", "?layer=potholes"]
   for (const search of legacy) {
     const d = resolveSurface({
-      host: "kaun.city", pathname: "/", search, indiaRoot: true, allowHostOverride: false,
+      host: "merailaka.vercel.app", pathname: "/", search, indiaRoot: true, allowHostOverride: false,
     })
     assert.equal(d.action, "redirect", `${search} -> ${d.action}`)
     assert.equal(d.status, 308)
-    assert.equal(d.url, `https://bengaluru.kaun.city/${search}`)
+    assert.equal(d.url, `https://bengaluru.merailaka.vercel.app/${search}`)
   }
 
   // And a hybrid — a stale city link that somehow also carries map state —
   // still goes to the city, because ?ward= is the part a human shared.
   const hybrid = "?ward=42&seat=29-25&lyr=attendance"
   const d = resolveSurface({
-    host: "kaun.city", pathname: "/", search: hybrid, indiaRoot: true, allowHostOverride: false,
+    host: "merailaka.vercel.app", pathname: "/", search: hybrid, indiaRoot: true, allowHostOverride: false,
   })
   assert.equal(d.action, "redirect")
-  assert.equal(d.url, `https://bengaluru.kaun.city/${hybrid}`)
+  assert.equal(d.url, `https://bengaluru.merailaka.vercel.app/${hybrid}`)
 })
 
 test("map parameters never make /api/* move", () => {
   const search = encodeMapState(FULL)
-  for (const host of ["kaun.city", "bengaluru.kaun.city"]) {
+  for (const host of ["merailaka.vercel.app", "bengaluru.merailaka.vercel.app"]) {
     for (const indiaRoot of [false, true]) {
       const d = resolveSurface({
         host, pathname: "/api/export", search, indiaRoot, allowHostOverride: false,

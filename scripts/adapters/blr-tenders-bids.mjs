@@ -14,7 +14,7 @@
 // generated_at with the loaded snapshot. A newer snapshot replaces both tables
 // in one transaction; an unchanged or older one is left alone.
 //
-// Every run that is current also rematches Kaun's contractors to the awarded
+// Every run that is current also rematches Merailaka's contractors to the awarded
 // suppliers by company name (scripts/lib/tender-supplier-matches.mjs) and
 // replaces contractor_supplier_matches, so new contractor profiles are picked
 // up even when the dataset hasn't changed.
@@ -27,7 +27,7 @@ import { indexWinners, matchContractors } from "../lib/tender-supplier-matches.m
 
 export const DATASET_URL = "https://raw.githubusercontent.com/Vonter/blr-tenders-bids/main/data/tenders.parquet"
 
-/** The dataset columns Kaun loads. Contacts, documents and bid groups are left out. */
+/** The dataset columns Merailaka loads. Contacts, documents and bid groups are left out. */
 export const DATASET_COLUMNS = [
   "source", "tender_number", "title", "department", "category", "status", "status_label",
   "procurement_method", "location", "published_at", "closes_at", "awarded_at",
@@ -186,7 +186,7 @@ export function matchesSql(matches) {
   ].join("\n")
 }
 
-/** Kaun's contractors, matched against the dataset's winners, and the matches written. */
+/** Merailaka's contractors, matched against the dataset's winners, and the matches written. */
 export async function rematchContractors(query, rows, { dryRun = false } = {}) {
   const [ready] = await query("SELECT to_regclass('public.contractor_supplier_matches') IS NOT NULL AS ready;")
   if (!ready?.ready) throw new Error("public.contractor_supplier_matches does not exist; apply migration 20260922_contractor_tender_wins.sql first")

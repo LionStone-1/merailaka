@@ -10,7 +10,7 @@
  * Env:
  *   SUPABASE_URL, SUPABASE_SERVICE_KEY   (or KAUN_LOCAL_PG for local testing)
  *
- * mpsno is Kaun's canonical MP id. It is the ONE strong numeric identifier in
+ * mpsno is Merailaka's canonical MP id. It is the ONE strong numeric identifier in
  * the whole India recon, and it is the same value as the Zenodo bulk export's
  * mpCode (cross-checked: 5814 = "Shri Mani A" in both). Two members appear in
  * both houses, which is why the natural key is (mpsno, house, term_label) and
@@ -23,7 +23,7 @@
  *     cannot silently truncate the roster.
  *   - sansad.in returns an empty reply to curl's default UA; the JSON APIs need
  *     a browser-shaped User-Agent + Referer. lib/http.mjs sends one that is
- *     browser-shaped AND still says it is Kaun.
+ *     browser-shaped AND still says it is Merailaka.
  *   - The LS payload has NO PC number, only constName. That is what the alias
  *     table exists for.
  *   - 544 records for 543 seats: Nanded has both a deceased and a bypoll MP.
@@ -60,7 +60,7 @@ const PRS_MP_TRACK =
 
 const HEADERS = { Accept: "application/json, */*", Referer: `${SANSAD}/` }
 
-/** Terms Kaun tracks. term_label is part of in_mps' natural key. */
+/** Terms Merailaka tracks. term_label is part of in_mps' natural key. */
 export const LS_TERM = { lok_sabha_no: 18, term_label: "LS18" }
 
 /** in_mps_status_chk. Anything outside this list is reported, never coerced. */

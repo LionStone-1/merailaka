@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Merailaka?",
+    title: "Merailaka",
   },
 }
 
@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${inter.className} ${plexMono.variable}`}>
         {children}
         <footer className="border-t px-4 py-2 text-center text-xs">
-          Merailaka is independently operated. Built from <a className="underline" href="https://github.com/kaun-city/kaun">Kaun.city</a> (MIT).
+          Merailaka · Civic accountability through public data. <a className="underline" href="https://github.com/LionStone-1/merailaka">Source code</a> · MIT licensed.
         </footer>
         <Analytics />
         <Suspense fallback={null}><PageActivity /></Suspense>

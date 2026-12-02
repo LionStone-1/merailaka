@@ -46,7 +46,7 @@ export async function GET(req: Request) {
     addLog("Downloading 2024-25 work orders from opencity.in...")
     const csvUrl = "https://data.opencity.in/dataset/4e539082-aca3-4df0-b676-dc1655cf17d2/resource/67637545-30aa-4a6c-80fa-b46bc22bdc24/download"
     const csvRes = await fetch(csvUrl, {
-      headers: { "User-Agent": "kaun-civic/1.0 (civic-transparency-project)" },
+      headers: { "User-Agent": "merailaka-civic/1.0 (civic-transparency-project)" },
     })
     if (!csvRes.ok) throw new Error(`CSV download failed: ${csvRes.status}`)
     const csvText = await csvRes.text()

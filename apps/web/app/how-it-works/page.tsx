@@ -3,8 +3,8 @@ import Link from "next/link"
 import { BackLink, PageHeader } from "@/components/shared/PageHeader"
 
 export const metadata: Metadata = {
-  title: "How Merailaka works | kaun.city",
-  description: "How kaun.city sources, verifies, and presents civic data about Bengaluru's wards, elected representatives, and public spending.",
+  title: "How Merailaka works | merailaka.vercel.app",
+  description: "How merailaka.vercel.app sources, verifies, and presents civic data about Bengaluru's wards, elected representatives, and public spending.",
 }
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
@@ -61,7 +61,7 @@ export default function HowItWorksPage() {
               for 11 Bengaluru agencies: the five GBA city corporations, BWSSB, BDA, BESCOM, BMTC, BSWML and BMRCL.
               A ward card shows the latest tenders from its city corporation, not only that ward, because KPPP
               tenders are not reliably tagged to wards. Tenders refresh weekly; how they are fetched is documented at{" "}
-              <a href="https://data.kaun.city/bengaluru/sources/kppp/" target="_blank" rel="noopener noreferrer" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">data.kaun.city</a>.</p>
+              <a href="https://github.com/LionStone-1/merailaka/blob/main/wiki/docs/bengaluru/sources/kppp.md" target="_blank" rel="noopener noreferrer" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">Merailaka data documentation</a>.</p>
               <p className="mt-2">Contractor records (total contracts, wards covered, payment deductions) are derived from BBMP work
               orders published on{" "}
               <a href="https://opencity.in" target="_blank" rel="noopener noreferrer" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">OpenCity.in</a>.
@@ -167,7 +167,7 @@ export default function HowItWorksPage() {
             </p>
             <p className="mt-2">
               Full methodology, the dataset (CSV/JSON), and how to report an error:{" "}
-              <a href="https://data.kaun.city/bengaluru/ward-crosswalk/" target="_blank" rel="noopener noreferrer" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">data.kaun.city/bengaluru/ward-crosswalk</a>.
+              <a href="https://github.com/LionStone-1/merailaka/blob/main/wiki/docs/bengaluru/ward-crosswalk.md" target="_blank" rel="noopener noreferrer" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">Ward crosswalk documentation</a>.
             </p>
           </div>
         </Section>
@@ -254,43 +254,43 @@ export default function HowItWorksPage() {
             as the highest priority fix.
           </p>
           <p>
-            <a href="mailto:hello@kaun.city" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">hello@kaun.city</a>
+            <a href="https://github.com/LionStone-1/merailaka/issues" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">GitHub issues</a>
             {" "}or file an issue on{" "}
-            <a href="https://github.com/kaun-city/kaun" target="_blank" rel="noopener noreferrer" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">GitHub</a>.
+            <a href="https://github.com/LionStone-1/merailaka" target="_blank" rel="noopener noreferrer" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">GitHub</a>.
           </p>
         </Section>
 
         <Section title="Legal & disclaimer">
           <p>
-            kaun.city presents data sourced entirely from public government records, official portals, and open civic datasets.
+            merailaka.vercel.app presents data sourced entirely from public government records, official portals, and open civic datasets.
             We do not create, modify, or editorially characterise government data beyond what is stated in the source records.
           </p>
           <p>
-            Data accuracy depends on the source agencies. kaun.city is not responsible for errors, omissions, or outdated
+            Data accuracy depends on the source agencies. merailaka.vercel.app is not responsible for errors, omissions, or outdated
             information in source data. If you find an error, please report it to{" "}
-            <a href="mailto:hello@kaun.city" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">hello@kaun.city</a> and we will prioritise correcting it.
+            <a href="https://github.com/LionStone-1/merailaka/issues" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">GitHub issues</a> and we will prioritise correcting it.
           </p>
           <p>
-            Contractor records shown on kaun.city are derived from BBMP work order data. Tenders shown on kaun.city come from the Karnataka Public Procurement Portal (KPPP).
+            Contractor records shown on merailaka.vercel.app are derived from BBMP work order data. Tenders shown on merailaka.vercel.app come from the Karnataka Public Procurement Portal (KPPP).
             Blacklist information, where shown, is a documented case that names its source and date.
             Payment deduction percentages reflect data in BBMP work orders and may reflect legitimate scope changes, quality disputes, or administrative adjustments.
           </p>
           <p>
             Criminal cases shown for elected representatives refer to cases self-declared by the candidate in their Election Commission
-            of India nomination affidavit. These are not convictions. kaun.city makes no editorial judgment about individuals.
+            of India nomination affidavit. These are not convictions. merailaka.vercel.app makes no editorial judgment about individuals.
           </p>
           <p>
             Net worth figures are self-declared in Election Commission nomination affidavits and are presented as-is.
-            Percentage changes between election cycles are calculated by kaun.city from successive affidavit data.
+            Percentage changes between election cycles are calculated by merailaka.vercel.app from successive affidavit data.
           </p>
         </Section>
 
         <div className="border-t border-ink/15 pt-6 text-xs text-ink/60">
           <p>Merailaka is open source (MIT licence). Data sources are public government records and open civic datasets.</p>
           <p className="mt-1">
-            <Link href="/" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">kaun.city</Link>
+            <Link href="/" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">merailaka.vercel.app</Link>
             {" "}&middot;{" "}
-            <a href="https://github.com/kaun-city/kaun" target="_blank" rel="noopener noreferrer" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">GitHub</a>
+            <a href="https://github.com/LionStone-1/merailaka" target="_blank" rel="noopener noreferrer" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">GitHub</a>
           </p>
         </div>
 

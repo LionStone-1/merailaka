@@ -7,7 +7,7 @@
 - **Organization**: Open City Foundation
 - **API**: CKAN REST API
 
-## Key Datasets for kaun.city
+## Key Datasets for merailaka.vercel.app
 
 | Dataset | ID | Records | Period |
 |---|---|---|---|

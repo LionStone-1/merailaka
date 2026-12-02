@@ -416,7 +416,7 @@ test("every committed snapshot file is loadable and internally consistent", () =
     }
     // A year outside living memory is usually a parse defect and occasionally a
     // government typo: the October 2016 report really does print an approval
-    // date of "04/2093" for LUMDING-DIBRUGARH on its page 66. Kaun publishes
+    // date of "04/2093" for LUMDING-DIBRUGARH on its page 66. Merailaka publishes
     // what the source says, with the page number beside it, rather than quietly
     // correcting it — so this asserts the RATE. A column that had slipped would
     // put thousands of cells out of range, not two.

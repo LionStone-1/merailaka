@@ -5,7 +5,7 @@
  * volunteer-run site with no API at all. None of them owes us anything, so the
  * rules are the same everywhere:
  *
- *   - identify Kaun honestly in the User-Agent (never spoof a bare browser),
+ *   - identify Merailaka honestly in the User-Agent (never spoof a bare browser),
  *   - leave a delay between requests to the same host,
  *   - retry a small, bounded number of times with backoff on 429/5xx,
  *   - cache every response on disk so a re-run of a dry-run costs the source
@@ -30,7 +30,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 export const CACHE_DIR = resolve(__dirname, "../../../.cache/india")
 
 export const KAUN_UA =
-  "Mozilla/5.0 (compatible; KaunBot/1.0; civic-transparency; +https://kaun.city)"
+  "Mozilla/5.0 (compatible; MerailakaBot/1.0; civic-transparency; +https://merailaka.vercel.app)"
 
 const lastHit = new Map()
 
@@ -86,7 +86,7 @@ export async function politeFetch(url, {
       const timer = setTimeout(() => ctrl.abort(), timeoutMs)
       let res
       try {
-        // PAIMANA and other relayed hosts go through Kaun's India egress relay
+        // PAIMANA and other relayed hosts go through Merailaka's India egress relay
         // when the workflow configures it; everything else is a plain fetch.
         res = await egressFetch(url, {
           method,

@@ -2,7 +2,7 @@ import { existsSync, readFileSync, unlinkSync, writeFileSync } from "node:fs"
 import { backupWebEnv, webEnvFile } from "./shared.mjs"
 
 if (!existsSync(webEnvFile)) {
-  console.log("No apps/web/.env.local file exists; Kaun already uses its hosted defaults.")
+  console.log("No apps/web/.env.local file exists; Merailaka already uses its hosted defaults.")
   process.exit(0)
 }
 
@@ -20,4 +20,4 @@ if (remaining.length !== lines.length) {
   else unlinkSync(webEnvFile)
 }
 
-console.log("Kaun will use hosted Supabase defaults after the Next.js dev server restarts.")
+console.log("Merailaka will use hosted Supabase defaults after the Next.js dev server restarts.")

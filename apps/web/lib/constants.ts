@@ -28,7 +28,7 @@ export const PARTY_COLORS: Record<string, string> = {
   "JD(S)": "#138808",
   JDS: "#138808",
   AAP: "#0066CC",
-  // National layer (india.kaun.city): the parties holding Lok Sabha seats.
+  // National layer (india.merailaka.vercel.app): the parties holding Lok Sabha seats.
   // Additive only — every key above keeps its existing colour. PartyBadge
   // still falls back to grey for anything unlisted.
   SP: "#ED1B24",

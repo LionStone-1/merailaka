@@ -1,5 +1,5 @@
 /**
- * Merailaka API layer  talks to Supabase through kaun.city (lib/supabase.ts).
+ * Merailaka API layer  talks to Supabase through merailaka.vercel.app (lib/supabase.ts).
  *
  * Spatial queries use PostgreSQL functions (RPC).
  * CRUD uses PostgREST.

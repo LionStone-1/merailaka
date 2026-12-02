@@ -17,7 +17,7 @@ Migration `20260917_bmtc_stops_dedup.sql` fixes the data:
 | `bmtc_stop_booths` | New, public-read table. It has one row per distinct `(stop_id, boothcode)` (39,687 rows), with the booth's constituency. |
 | `ward_infra_stats` | Signals and stops are counted in separate per-ward subqueries. A stop with NULL trips counts as a stop and adds no trips, which is how `ward_bus_stops` was built. Bus figures now equal `ward_bus_stops` for all 237 wards it lists. |
 | `refresh_ward_infra_stats()` | Refreshes the view. Only the service role can run it. |
-| `ward_bus_stops` | Was a static table with no loader. It is now a view over `ward_infra_stats` with the same columns and types (`ward_no integer`, `stop_count integer`, `total_trips bigint`). It has one row per ward with at least one stop (237 wards), as the table did. `anon`, `authenticated` and `service_role` can only read it. The app, `/api/data/wards`, `/api/export` and Ask Kaun read bus figures only from here. |
+| `ward_bus_stops` | Was a static table with no loader. It is now a view over `ward_infra_stats` with the same columns and types (`ward_no integer`, `stop_count integer`, `total_trips bigint`). It has one row per ward with at least one stop (237 wards), as the table did. `anon`, `authenticated` and `service_role` can only read it. The app, `/api/data/wards`, `/api/export` and Ask Merailaka read bus figures only from here. |
 
 The migration checks its inputs first. It stops if a stop's rows disagree on
 trips or routes, or if a constituency label doesn't match its booth code. After
@@ -125,4 +125,4 @@ replay replaces.
 
 `ward_bus_stops` is a view over `ward_infra_stats`, so that refresh updates
 every surface that shows bus figures: the ward sheet, `/api/data/wards`,
-`/api/export` and Ask Kaun. No other step is needed.
+`/api/export` and Ask Merailaka. No other step is needed.

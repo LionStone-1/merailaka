@@ -68,7 +68,7 @@ const CPCB_API = "https://app.cpcbccr.com/water/v2/getWaterStationData"
 async function fetchCPCBData(stationName) {
   try {
     const res = await fetch(`${CPCB_API}?stationName=${encodeURIComponent(stationName)}&state=Karnataka`, {
-      headers: { "User-Agent": "kaun-civic/1.0 (civic-transparency)" },
+      headers: { "User-Agent": "merailaka-civic/1.0 (civic-transparency)" },
     })
     if (!res.ok) return null
     const data = await res.json()

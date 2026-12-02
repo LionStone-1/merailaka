@@ -2,7 +2,7 @@
 
 _`5-2` · गढ़वाल · General seat · 14 assembly segments_
 
-**[Open Garhwal on kaun.city →](https://kaun.city/india/c/5-2)** for the interactive view — the seat
+**[Open Garhwal on merailaka.vercel.app →](https://merailaka.vercel.app/india/c/5-2)** for the interactive view — the seat
 on the national map, the choropleth layers (declared cases, MPLADS utilization, attendance) and
 side-by-side comparison against any other seat.
 
@@ -12,7 +12,7 @@ side-by-side comparison against any other seat.
 
 | Field | Value |
 |---|---|
-| Kaun seat key | `5-2` |
+| Merailaka seat key | `5-2` |
 | State / UT | Uttarakhand |
 | Seat number within the state | 2 |
 | Reservation | General (source: `2008-delimitation-order-table-b`) |
@@ -23,7 +23,7 @@ side-by-side comparison against any other seat.
 | Crosswalk verification | verified |
 | Boundary source | `datameet` |
 
-_Reservation is shown only when it comes from the Delimitation Order. Kaun does not repeat the
+_Reservation is shown only when it comes from the Delimitation Order. Merailaka does not repeat the
 SC/ST flags published in boundary files and roster APIs, because both were checked and both
 undercount ST seats._
 
@@ -78,7 +78,7 @@ geometry disagree the order's text is the fixed point — the published AC bound
 
 ## Declared record
 
-From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Kaun
+From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Merailaka
 reproduces the declaration, it does not verify it.
 
 | Declared | Value |
@@ -98,7 +98,7 @@ reproduces the declaration, it does not verify it.
 
 ## In Parliament
 
-Components, not a score. Kaun publishes what Parliament records and does not compose it into a
+Components, not a score. Merailaka publishes what Parliament records and does not compose it into a
 single ranking — attendance, questions and debates measure different things and a weighted
 average of them measures none of them.
 
@@ -131,20 +131,20 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 ## Central projects in Uttarakhand
 
-MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
+MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Merailaka does not guess one from a project's name.
 
 The 6 projects in Uttarakhand furthest above sanctioned cost, as of the Sep 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
-| [Tapovan-Vishnugad HEP [4x130 MW]](https://kaun.city/india/projects/602185) | Ministry of Power | ₹2,978 Cr | ₹10,907 Cr | +₹7,929 Cr | 196 months later | 76% |
-| [Vishnugad Pipalkoti Hydro Electric Project [444 MW]](https://kaun.city/india/projects/602195) | Ministry of Power | ₹3,860 Cr | ₹6,405 Cr | +₹2,545 Cr | 66 months later | 83% |
-| [CONSTRUCTION OF 300 BEDDED HOSPITAL AT HARIDWAR](https://kaun.city/india/projects/612259) | Ministry of Labour and Employment | ₹102 Cr | ₹298 Cr | +₹195 Cr | 21 months later | 92% |
-| [Green Building Development Project](https://kaun.city/india/projects/701766) | Ministry of Housing & Urban Affairs | ₹151 Cr | ₹206 Cr | +₹55.03 Cr | 37 months later | 41% |
-| [Construction of 4-lane connectivity to Banbasa ICP at India Nepal border from NH-09 old NH-125 Sitarganj-Tanakpur at Km 40.00 near Jagbuda bridge under Bharatmala Priyojana of NH-109D on EPC mode in the State of Uttarakhand](https://kaun.city/india/projects/619142) | Ministry of Road Transport & Highways | ₹217 Cr | ₹237 Cr | +₹20.04 Cr | 31 months later | 75% |
-| [Construction & Development of Infrastructural Facilities in the main campus of NIT Uttarakhand at Sumari, Pauri Garhwal](https://kaun.city/india/projects/611963) | Department of Higher Education | ₹651 Cr | ₹651 Cr | no change | unchanged 0 months | 68% |
+| [Tapovan-Vishnugad HEP [4x130 MW]](https://merailaka.vercel.app/india/projects/602185) | Ministry of Power | ₹2,978 Cr | ₹10,907 Cr | +₹7,929 Cr | 196 months later | 76% |
+| [Vishnugad Pipalkoti Hydro Electric Project [444 MW]](https://merailaka.vercel.app/india/projects/602195) | Ministry of Power | ₹3,860 Cr | ₹6,405 Cr | +₹2,545 Cr | 66 months later | 83% |
+| [CONSTRUCTION OF 300 BEDDED HOSPITAL AT HARIDWAR](https://merailaka.vercel.app/india/projects/612259) | Ministry of Labour and Employment | ₹102 Cr | ₹298 Cr | +₹195 Cr | 21 months later | 92% |
+| [Green Building Development Project](https://merailaka.vercel.app/india/projects/701766) | Ministry of Housing & Urban Affairs | ₹151 Cr | ₹206 Cr | +₹55.03 Cr | 37 months later | 41% |
+| [Construction of 4-lane connectivity to Banbasa ICP at India Nepal border from NH-09 old NH-125 Sitarganj-Tanakpur at Km 40.00 near Jagbuda bridge under Bharatmala Priyojana of NH-109D on EPC mode in the State of Uttarakhand](https://merailaka.vercel.app/india/projects/619142) | Ministry of Road Transport & Highways | ₹217 Cr | ₹237 Cr | +₹20.04 Cr | 31 months later | 75% |
+| [Construction & Development of Infrastructural Facilities in the main campus of NIT Uttarakhand at Sumari, Pauri Garhwal](https://merailaka.vercel.app/india/projects/611963) | Department of Higher Education | ₹651 Cr | ₹651 Cr | no change | unchanged 0 months | 68% |
 
-[All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=5)
+[All central projects, ranked and filterable →](../projects.md) · [on merailaka.vercel.app →](https://merailaka.vercel.app/india/projects?state=5)
 
 ---
 
@@ -153,11 +153,11 @@ The 6 projects in Uttarakhand furthest above sanctioned cost, as of the Sep 2026
 | Dataset | Publisher | Notes |
 |---|---|---|
 | Seat identity and boundaries (543) | [DataMeet + shijithpk 2024 supplement](https://github.com/datameet/maps/tree/master/parliamentary-constituencies) | 2008 delimitation, with the 2022 J&K and 2023 Assam orders applied. Assam, J&K and Ladakh outlines were re-georeferenced from ECI press-note PDFs and are not survey-grade. |
-| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Kaun, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
+| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Merailaka, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
 | MP roster — 18th Lok Sabha | [sansad.in (Lok Sabha Secretariat)](https://sansad.in) | sansad.in publishes constituency names with no seat number. Names resolve to a `pc_code` through an alias table and exact normalized matching only — never by similarity. |
-| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Kaun reproduces the declaration; it does not verify it. |
+| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Merailaka reproduces the declaration; it does not verify it. |
 | Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/LionStone-1/merailaka/blob/main/scripts/generate-wiki/india-index.mjs), reading the merailaka.vercel.app Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/LionStone-1/merailaka/issues/new) with the seat code and the correction._

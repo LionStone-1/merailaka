@@ -19,7 +19,7 @@ const KPPP_BASE = "https://kppp.karnataka.gov.in/supplier-registration-service/v
 const HEADERS = {
   "Content-Type": "application/json",
   "Accept": "application/json, */*",
-  "User-Agent": "Mozilla/5.0 (compatible; KaunBot/1.0; civic-transparency)",
+  "User-Agent": "Mozilla/5.0 (compatible; MerailakaBot/1.0; civic-transparency)",
   "Origin": "https://kppp.karnataka.gov.in",
   "Referer": "https://kppp.karnataka.gov.in/",
 }

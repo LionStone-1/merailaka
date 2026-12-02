@@ -10,7 +10,7 @@
 
 **Record reviewed:** 16 September 2026
 
-[Open the interactive project record on Kaun](https://bengaluru.kaun.city/bengaluru/projects/peripheral-ring-road-bengaluru-business-corridor)
+[Open the interactive project record on Merailaka](https://bengaluru.merailaka.vercel.app/bengaluru/projects/peripheral-ring-road-bengaluru-business-corridor)
 
 ## Summary
 
@@ -81,7 +81,7 @@ These are appropriate subjects for a records-based RTI request to the responsibl
 
 ## Affected current wards
 
-Wards within 50 m of the alignment traced from OpenCity's October 2023 PRR alignment map, as mapped in OpenStreetMap (checked 17 September 2026). Kaun derived this list; the agency does not publish one. About 59 km of that alignment lies outside GBA wards.
+Wards within 50 m of the alignment traced from OpenCity's October 2023 PRR alignment map, as mapped in OpenStreetMap (checked 17 September 2026). Merailaka derived this list; the agency does not publish one. About 59 km of that alignment lies outside GBA wards.
 
 - K Narayanapura · East Ward 1
 - Byrathi · East Ward 28
@@ -141,4 +141,4 @@ Wards within 50 m of the alignment traced from OpenCity's October 2023 PRR align
 [cm-2026-02-04]: https://citizenmatters.in/bengalurus-peripheral-ring-road-two-decades-on-who-really-benefits/
 
 ---
-*Compiled from public sources on 16 September 2026 and maintained as an append-only Kaun civic project record. Absence from this record means "not found in the sources reviewed", not proof that a document does not exist.*
+*Compiled from public sources on 16 September 2026 and maintained as an append-only Merailaka civic project record. Absence from this record means "not found in the sources reviewed", not proof that a document does not exist.*

@@ -2,7 +2,7 @@
 
 _`22-10` · बस्तर · Reserved for ST · 8 assembly segments_
 
-**[Open Bastar on kaun.city →](https://kaun.city/india/c/22-10)** for the interactive view — the seat
+**[Open Bastar on merailaka.vercel.app →](https://merailaka.vercel.app/india/c/22-10)** for the interactive view — the seat
 on the national map, the choropleth layers (declared cases, MPLADS utilization, attendance) and
 side-by-side comparison against any other seat.
 
@@ -12,7 +12,7 @@ side-by-side comparison against any other seat.
 
 | Field | Value |
 |---|---|
-| Kaun seat key | `22-10` |
+| Merailaka seat key | `22-10` |
 | State / UT | Chhattisgarh |
 | Seat number within the state | 10 |
 | Reservation | ST (source: `2008-delimitation-order-table-b`) |
@@ -68,7 +68,7 @@ geometry disagree the order's text is the fixed point — the published AC bound
 
 ## Declared record
 
-From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Kaun
+From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Merailaka
 reproduces the declaration, it does not verify it.
 
 | Declared | Value |
@@ -88,7 +88,7 @@ reproduces the declaration, it does not verify it.
 
 ## In Parliament
 
-Components, not a score. Kaun publishes what Parliament records and does not compose it into a
+Components, not a score. Merailaka publishes what Parliament records and does not compose it into a
 single ranking — attendance, questions and debates measure different things and a weighted
 average of them measures none of them.
 
@@ -121,20 +121,20 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 ## Central projects in Chhattisgarh
 
-MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
+MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Merailaka does not guess one from a project's name.
 
 The 6 projects in Chhattisgarh furthest above sanctioned cost, as of the Sep 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
-| [Rowghat- Jagdalpur 140 km ItemSECR/2025-26](https://kaun.city/india/projects/602773) | Ministry of Railways | ₹632 Cr | ₹4,009 Cr | +₹3,377 Cr | 35 months earlier | 1% |
-| [Dharamjaigarh-Korba](https://kaun.city/india/projects/400203) | Ministry of Coal | ₹1,686 Cr | ₹2,439 Cr | +₹752 Cr | 4 months earlier | 44% |
-| [4L of Bilaspur to Urga km 0.00 to 70.2 of NH-130A](https://kaun.city/india/projects/618639) | Ministry of Road Transport & Highways | ₹1,856 Cr | ₹2,524 Cr | +₹668 Cr | 33 months later | 95% |
-| [4L of Urga - Pathalgaon from Km. 70.200 to km. 157.745 of NH-130A](https://kaun.city/india/projects/618640) | Ministry of Road Transport & Highways | ₹2,261 Cr | ₹2,860 Cr | +₹599 Cr | 2 months later | 82% |
-| [Lara Super Thermal Power Project Stage-II [2 x 800 MW]](https://kaun.city/india/projects/611930) | Ministry of Power | ₹15,530 Cr | ₹16,106 Cr | +₹576 Cr | 5 months later | 37% |
-| [Chirimiri-Nagpur Halt 11 km](https://kaun.city/india/projects/705756) | Ministry of Railways | ₹241 Cr | ₹671 Cr | +₹430 Cr | on original schedule | 25% |
+| [Rowghat- Jagdalpur 140 km ItemSECR/2025-26](https://merailaka.vercel.app/india/projects/602773) | Ministry of Railways | ₹632 Cr | ₹4,009 Cr | +₹3,377 Cr | 35 months earlier | 1% |
+| [Dharamjaigarh-Korba](https://merailaka.vercel.app/india/projects/400203) | Ministry of Coal | ₹1,686 Cr | ₹2,439 Cr | +₹752 Cr | 4 months earlier | 44% |
+| [4L of Bilaspur to Urga km 0.00 to 70.2 of NH-130A](https://merailaka.vercel.app/india/projects/618639) | Ministry of Road Transport & Highways | ₹1,856 Cr | ₹2,524 Cr | +₹668 Cr | 33 months later | 95% |
+| [4L of Urga - Pathalgaon from Km. 70.200 to km. 157.745 of NH-130A](https://merailaka.vercel.app/india/projects/618640) | Ministry of Road Transport & Highways | ₹2,261 Cr | ₹2,860 Cr | +₹599 Cr | 2 months later | 82% |
+| [Lara Super Thermal Power Project Stage-II [2 x 800 MW]](https://merailaka.vercel.app/india/projects/611930) | Ministry of Power | ₹15,530 Cr | ₹16,106 Cr | +₹576 Cr | 5 months later | 37% |
+| [Chirimiri-Nagpur Halt 11 km](https://merailaka.vercel.app/india/projects/705756) | Ministry of Railways | ₹241 Cr | ₹671 Cr | +₹430 Cr | on original schedule | 25% |
 
-[All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=22)
+[All central projects, ranked and filterable →](../projects.md) · [on merailaka.vercel.app →](https://merailaka.vercel.app/india/projects?state=22)
 
 ---
 
@@ -143,11 +143,11 @@ The 6 projects in Chhattisgarh furthest above sanctioned cost, as of the Sep 202
 | Dataset | Publisher | Notes |
 |---|---|---|
 | Seat identity and boundaries (543) | [DataMeet + shijithpk 2024 supplement](https://github.com/datameet/maps/tree/master/parliamentary-constituencies) | 2008 delimitation, with the 2022 J&K and 2023 Assam orders applied. Assam, J&K and Ladakh outlines were re-georeferenced from ECI press-note PDFs and are not survey-grade. |
-| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Kaun, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
+| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Merailaka, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
 | MP roster — 18th Lok Sabha | [sansad.in (Lok Sabha Secretariat)](https://sansad.in) | sansad.in publishes constituency names with no seat number. Names resolve to a `pc_code` through an alias table and exact normalized matching only — never by similarity. |
-| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Kaun reproduces the declaration; it does not verify it. |
+| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Merailaka reproduces the declaration; it does not verify it. |
 | Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/LionStone-1/merailaka/blob/main/scripts/generate-wiki/india-index.mjs), reading the merailaka.vercel.app Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/LionStone-1/merailaka/issues/new) with the seat code and the correction._

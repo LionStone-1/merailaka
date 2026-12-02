@@ -2,7 +2,7 @@
 
 _Current GBA 369-ward delimitation · **Sarvagnanagar** assembly constituency_
 
-**[Open this ward on kaun.city →](https://bengaluru.kaun.city/?gba_corporation=2&gba_ward=28)**
+**[Open this ward on merailaka.vercel.app →](https://bengaluru.merailaka.vercel.app/?gba_corporation=2&gba_ward=28)**
 
 ## Current ward identity
 

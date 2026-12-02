@@ -2,7 +2,7 @@
 
 _Current GBA 369-ward delimitation · **K.R. Pura** assembly constituency_
 
-**[Open this ward on kaun.city →](https://bengaluru.kaun.city/?gba_corporation=3&gba_ward=19)**
+**[Open this ward on merailaka.vercel.app →](https://bengaluru.merailaka.vercel.app/?gba_corporation=3&gba_ward=19)**
 
 ## Current ward identity
 

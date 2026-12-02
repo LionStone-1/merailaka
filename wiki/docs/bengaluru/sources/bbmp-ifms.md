@@ -32,7 +32,7 @@ Returns:
 - Budget monitoring
 - Job number → work order → bill → payment (13 approval levels)
 
-## How kaun.city Uses This Data
+## How merailaka.vercel.app Uses This Data
 
 **Direct ingestion** via `scripts/adapters/ifms.mjs`, scheduled weekly (Sundays 02:00 UTC). The adapter talks to the PublicView portal over plain HTTPS and writes into `bbmp_work_orders` with `data_source='ifms_direct'`. No scraping UI is involved — the portal's own XHR endpoints return JSON.
 

@@ -2,7 +2,7 @@
 
 _`8-13` · अजमेर · General seat · 8 assembly segments_
 
-**[Open Ajmer on kaun.city →](https://kaun.city/india/c/8-13)** for the interactive view — the seat
+**[Open Ajmer on merailaka.vercel.app →](https://merailaka.vercel.app/india/c/8-13)** for the interactive view — the seat
 on the national map, the choropleth layers (declared cases, MPLADS utilization, attendance) and
 side-by-side comparison against any other seat.
 
@@ -12,7 +12,7 @@ side-by-side comparison against any other seat.
 
 | Field | Value |
 |---|---|
-| Kaun seat key | `8-13` |
+| Merailaka seat key | `8-13` |
 | State / UT | Rajasthan |
 | Seat number within the state | 13 |
 | Reservation | General (source: `2008-delimitation-order-table-b`) |
@@ -23,7 +23,7 @@ side-by-side comparison against any other seat.
 | Crosswalk verification | verified |
 | Boundary source | `datameet` |
 
-_Reservation is shown only when it comes from the Delimitation Order. Kaun does not repeat the
+_Reservation is shown only when it comes from the Delimitation Order. Merailaka does not repeat the
 SC/ST flags published in boundary files and roster APIs, because both were checked and both
 undercount ST seats._
 
@@ -72,7 +72,7 @@ geometry disagree the order's text is the fixed point — the published AC bound
 
 ## Declared record
 
-From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Kaun
+From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Merailaka
 reproduces the declaration, it does not verify it.
 
 | Declared | Value |
@@ -128,20 +128,20 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 ## Central projects in Rajasthan
 
-MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
+MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Merailaka does not guess one from a project's name.
 
 The 6 projects in Rajasthan furthest above sanctioned cost, as of the Sep 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
-| [Ajmer-Chittaurgarh-Udaipur 300 km, incl. material modifications for extension from Udaipur to Umra 11 km and Mavli Jn.-Bari Sadri 82.01 km](https://kaun.city/india/projects/400200) | Ministry of Railways | ₹1,288 Cr | ₹1,540 Cr | +₹252 Cr | 1 month earlier | 30% |
-| [Dedicatedtest track for RDSO Phase-2 34 km Umbrella work PB22/2019-20/NR](https://kaun.city/india/projects/706836) | Ministry of Railways | ₹466 Cr | ₹619 Cr | +₹153 Cr | — | 98% |
-| [Nathdwara Mavli - Devgarh Madariya 82.542 km](https://kaun.city/india/projects/611855) | Ministry of Railways | ₹969 Cr | ₹1,100 Cr | +₹131 Cr | unchanged 0 months | 75% |
-| [Bikaner-Merta-Jodhpur & Merta-Phulera (424 rkm) (North Western Railway)](https://kaun.city/india/projects/CPD%20%2F%20RE%20%2F%20Jaipur%20CORE%20mor) | Ministry of Railways | ₹375 Cr | ₹454 Cr | +₹79.19 Cr | unchanged 0 months | 100% |
-| [Sangariya near Chautala-Rasisar near Bikaner section of NH-754K Phase-I AJ/SR- Package-7](https://kaun.city/india/projects/618611) | Ministry of Road Transport & Highways | ₹521 Cr | ₹548 Cr | +₹27.79 Cr | 40 months later | 100% |
-| [Sadulpur-Ratangarh-Bikaner-Lalgarh incl Ratangarh-Sardarshahar 286 rkm](https://kaun.city/india/projects/706884) | Ministry of Railways | ₹280 Cr | ₹299 Cr | +₹18.38 Cr | — | 70% |
+| [Ajmer-Chittaurgarh-Udaipur 300 km, incl. material modifications for extension from Udaipur to Umra 11 km and Mavli Jn.-Bari Sadri 82.01 km](https://merailaka.vercel.app/india/projects/400200) | Ministry of Railways | ₹1,288 Cr | ₹1,540 Cr | +₹252 Cr | 1 month earlier | 30% |
+| [Dedicatedtest track for RDSO Phase-2 34 km Umbrella work PB22/2019-20/NR](https://merailaka.vercel.app/india/projects/706836) | Ministry of Railways | ₹466 Cr | ₹619 Cr | +₹153 Cr | — | 98% |
+| [Nathdwara Mavli - Devgarh Madariya 82.542 km](https://merailaka.vercel.app/india/projects/611855) | Ministry of Railways | ₹969 Cr | ₹1,100 Cr | +₹131 Cr | unchanged 0 months | 75% |
+| [Bikaner-Merta-Jodhpur & Merta-Phulera (424 rkm) (North Western Railway)](https://merailaka.vercel.app/india/projects/CPD%20%2F%20RE%20%2F%20Jaipur%20CORE%20mor) | Ministry of Railways | ₹375 Cr | ₹454 Cr | +₹79.19 Cr | unchanged 0 months | 100% |
+| [Sangariya near Chautala-Rasisar near Bikaner section of NH-754K Phase-I AJ/SR- Package-7](https://merailaka.vercel.app/india/projects/618611) | Ministry of Road Transport & Highways | ₹521 Cr | ₹548 Cr | +₹27.79 Cr | 40 months later | 100% |
+| [Sadulpur-Ratangarh-Bikaner-Lalgarh incl Ratangarh-Sardarshahar 286 rkm](https://merailaka.vercel.app/india/projects/706884) | Ministry of Railways | ₹280 Cr | ₹299 Cr | +₹18.38 Cr | — | 70% |
 
-[All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=8)
+[All central projects, ranked and filterable →](../projects.md) · [on merailaka.vercel.app →](https://merailaka.vercel.app/india/projects?state=8)
 
 ---
 
@@ -150,11 +150,11 @@ The 6 projects in Rajasthan furthest above sanctioned cost, as of the Sep 2026 r
 | Dataset | Publisher | Notes |
 |---|---|---|
 | Seat identity and boundaries (543) | [DataMeet + shijithpk 2024 supplement](https://github.com/datameet/maps/tree/master/parliamentary-constituencies) | 2008 delimitation, with the 2022 J&K and 2023 Assam orders applied. Assam, J&K and Ladakh outlines were re-georeferenced from ECI press-note PDFs and are not survey-grade. |
-| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Kaun, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
+| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Merailaka, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
 | MP roster — 18th Lok Sabha | [sansad.in (Lok Sabha Secretariat)](https://sansad.in) | sansad.in publishes constituency names with no seat number. Names resolve to a `pc_code` through an alias table and exact normalized matching only — never by similarity. |
-| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Kaun reproduces the declaration; it does not verify it. |
+| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Merailaka reproduces the declaration; it does not verify it. |
 | Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/LionStone-1/merailaka/blob/main/scripts/generate-wiki/india-index.mjs), reading the merailaka.vercel.app Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/LionStone-1/merailaka/issues/new) with the seat code and the correction._

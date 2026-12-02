@@ -2,7 +2,7 @@
 
 _Current GBA 369-ward delimitation · **Hebbal** assembly constituency_
 
-**[Open this ward on kaun.city →](https://bengaluru.kaun.city/?gba_corporation=2&gba_ward=51)**
+**[Open this ward on merailaka.vercel.app →](https://bengaluru.merailaka.vercel.app/?gba_corporation=2&gba_ward=51)**
 
 ## Current ward identity
 

@@ -1,6 +1,6 @@
 # BBMP Work Orders — Bengaluru (city-wide)
 
-_Top 200 work orders across all 243 BBMP wards, ordered by sanctioned amount. Mixes **live IFMS data** (contractor code, division, budget head, current bill-stage approval status) with the **opencity.in mirror** (FY 2024-25 with net_paid / deduction values). Auto-generated from [kaun.city](https://kaun.city) public APIs._
+_Top 200 work orders across all 243 BBMP wards, ordered by sanctioned amount. Mixes **live IFMS data** (contractor code, division, budget head, current bill-stage approval status) with the **opencity.in mirror** (FY 2024-25 with net_paid / deduction values). Auto-generated from [merailaka.vercel.app](https://merailaka.vercel.app) public APIs._
 
 ---
 
@@ -240,9 +240,9 @@ Live IFMS work orders by current approval-chain position. Payment references (e.
 
 ## Sources
 
-- **Live rows** come from the BBMP IFMS PublicView portal at [accounts.bbmp.gov.in/PublicView](https://accounts.bbmp.gov.in/PublicView/?l=1) via the [`ifms` adapter](https://github.com/kaun-city/kaun/blob/master/scripts/adapters/ifms.mjs), refreshed Sundays 02:00 UTC.
+- **Live rows** come from the BBMP IFMS PublicView portal at [accounts.bbmp.gov.in/PublicView](https://accounts.bbmp.gov.in/PublicView/?l=1) via the [`ifms` adapter](https://github.com/LionStone-1/merailaka/blob/main/scripts/adapters/ifms.mjs), refreshed Sundays 02:00 UTC.
 - **Legacy rows** come from the [opencity.in](https://opencity.in) mirror of BBMP's FY 2024-25 work orders, loaded once via `seed-work-orders-full.mjs`.
-- For the interactive per-ward view (including tabs for amenities, water/air quality, grievances, service delivery, elected reps), see the [kaun.city map](https://kaun.city).
-- For the full dataset (bulk download as CSV/XLSX/JSON), the static exporter at `data.kaun.city/datasets/bbmp-work-orders.csv` is pending.
+- For the interactive per-ward view (including tabs for amenities, water/air quality, grievances, service delivery, elected reps), see the [merailaka.vercel.app map](https://merailaka.vercel.app).
+- For the full dataset (bulk download as CSV/XLSX/JSON), the static exporter at `Merailaka data documentation/datasets/bbmp-work-orders.csv` is pending.
 
-_Auto-generated from the kaun.city public APIs. If a row looks wrong, the source of truth is the kaun.city Supabase database — please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the work order id._
+_Auto-generated from the merailaka.vercel.app public APIs. If a row looks wrong, the source of truth is the merailaka.vercel.app Supabase database — please [open an issue](https://github.com/LionStone-1/merailaka/issues/new) with the work order id._

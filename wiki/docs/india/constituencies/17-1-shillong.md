@@ -2,7 +2,7 @@
 
 _`17-1` · शिलांग · Reserved for ST · 36 assembly segments_
 
-**[Open Shillong on kaun.city →](https://kaun.city/india/c/17-1)** for the interactive view — the seat
+**[Open Shillong on merailaka.vercel.app →](https://merailaka.vercel.app/india/c/17-1)** for the interactive view — the seat
 on the national map, the choropleth layers (declared cases, MPLADS utilization, attendance) and
 side-by-side comparison against any other seat.
 
@@ -12,7 +12,7 @@ side-by-side comparison against any other seat.
 
 | Field | Value |
 |---|---|
-| Kaun seat key | `17-1` |
+| Merailaka seat key | `17-1` |
 | State / UT | Meghalaya |
 | Seat number within the state | 1 |
 | Reservation | ST (source: `2008-delimitation-order-table-b`) |
@@ -78,7 +78,7 @@ geometry disagree the order's text is the fixed point — the published AC bound
 ## Who holds this seat
 
 **This seat is vacant.** The bypoll to fill it has not been held, or its result has not reached
-the roster yet. Kaun keeps the predecessor's record and names them below, but never presents a
+the roster yet. Merailaka keeps the predecessor's record and names them below, but never presents a
 former member as the current MP.
 
 | Previous member | Party | Left the seat as | Term |
@@ -91,7 +91,7 @@ _Ricky Andrew J Syngkon is recorded with status `Died`. The database enforces at
 
 ## Declared record
 
-From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Kaun
+From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Merailaka
 reproduces the declaration, it does not verify it.
 
 | Declared | Value |
@@ -115,7 +115,7 @@ reproduces the declaration, it does not verify it.
 debate figures come from PRS MP Track and sansad.in on a separate cadence to the roster; this
 section fills in on the next refresh once that pipeline has run.
 
-Nothing here is a zero. An absent figure is absent, and Kaun will not render it as 0 —
+Nothing here is a zero. An absent figure is absent, and Merailaka will not render it as 0 —
 that is the difference between "not recorded" and "did nothing".
 
 ---
@@ -133,20 +133,20 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 ## Central projects in Meghalaya
 
-MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
+MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Merailaka does not guess one from a project's name.
 
 The 6 projects in Meghalaya furthest above sanctioned cost, as of the Sep 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
-| [Byrnihat-Shillong 108.4 km](https://kaun.city/india/projects/705396) | Ministry of Railways | ₹8,324 Cr | ₹8,324 Cr | +₹0.11 Cr | 72 months later | 3% |
-| [Rehabilitation and Up-gradation of Nongstoin Wahkaji section of Project Road Km 0000 to Km 43060 to Intermediate Lane with earthern shoulder under SARDP-NE Phase-A in the State of Meghalaya on EPC mode. Job No- SARDP-NE ong-Don- Maw/MG/2020-21/294](https://kaun.city/india/projects/617885) | Ministry of Road Transport & Highways | ₹303 Cr | ₹303 Cr | no change | 38 months later | 100% |
-| [Improvement and Widening of National Highway No. 127B Darugiri - Songsak - Williamnagar Junction Section to two lane with paved shoulder from design Km 0000 to Km 36635 Design length 36.635 Km existing Km 112000 to Km 151060 of NH-1278 under Bharatmala Pariyojana Lot-1 Pkg-1B Meghalaya portion](https://kaun.city/india/projects/618294) | Ministry of Road Transport & Highways | ₹801 Cr | ₹801 Cr | no change | on original schedule | 33% |
-| [Improvement/Widening of New NH-217 Dainadubi-Darugiri section to Two lane with paved shoulder in Meghalaya from design Km 0000 to Km 40840 existing Km 8600 to Km 53000 of Old NH-62 under BMP Lot-1 Pkg-1B Meghalaya portion](https://kaun.city/india/projects/618295) | Ministry of Road Transport & Highways | ₹706 Cr | ₹706 Cr | no change | on original schedule | 51% |
-| [Improvement/Widening to 2-L with Paved Shoulder/ 4-Laning of NH-40 section from Km 151330 to Km 163400 design Km 63.530 to Km 71.520 including Dawki Bridge of length 368 m between Shillong-Dawki under JICA ODA Loan assistance Phase-II Pkg- 5 -Balance work](https://kaun.city/india/projects/618374) | Ministry of Road Transport & Highways | ₹284 Cr | ₹284 Cr | no change | 12 months later | 47% |
-| [Improvement/Widening to 2-Lane with Paved Shoulder from design Km 45.760 to Km 63.530 between Shillong-Dawki under JICA ODA Loan assistance Phase-II -Balance work Pkg-4](https://kaun.city/india/projects/618375) | Ministry of Road Transport & Highways | ₹446 Cr | ₹446 Cr | no change | 8 months later | 55% |
+| [Byrnihat-Shillong 108.4 km](https://merailaka.vercel.app/india/projects/705396) | Ministry of Railways | ₹8,324 Cr | ₹8,324 Cr | +₹0.11 Cr | 72 months later | 3% |
+| [Rehabilitation and Up-gradation of Nongstoin Wahkaji section of Project Road Km 0000 to Km 43060 to Intermediate Lane with earthern shoulder under SARDP-NE Phase-A in the State of Meghalaya on EPC mode. Job No- SARDP-NE ong-Don- Maw/MG/2020-21/294](https://merailaka.vercel.app/india/projects/617885) | Ministry of Road Transport & Highways | ₹303 Cr | ₹303 Cr | no change | 38 months later | 100% |
+| [Improvement and Widening of National Highway No. 127B Darugiri - Songsak - Williamnagar Junction Section to two lane with paved shoulder from design Km 0000 to Km 36635 Design length 36.635 Km existing Km 112000 to Km 151060 of NH-1278 under Bharatmala Pariyojana Lot-1 Pkg-1B Meghalaya portion](https://merailaka.vercel.app/india/projects/618294) | Ministry of Road Transport & Highways | ₹801 Cr | ₹801 Cr | no change | on original schedule | 33% |
+| [Improvement/Widening of New NH-217 Dainadubi-Darugiri section to Two lane with paved shoulder in Meghalaya from design Km 0000 to Km 40840 existing Km 8600 to Km 53000 of Old NH-62 under BMP Lot-1 Pkg-1B Meghalaya portion](https://merailaka.vercel.app/india/projects/618295) | Ministry of Road Transport & Highways | ₹706 Cr | ₹706 Cr | no change | on original schedule | 51% |
+| [Improvement/Widening to 2-L with Paved Shoulder/ 4-Laning of NH-40 section from Km 151330 to Km 163400 design Km 63.530 to Km 71.520 including Dawki Bridge of length 368 m between Shillong-Dawki under JICA ODA Loan assistance Phase-II Pkg- 5 -Balance work](https://merailaka.vercel.app/india/projects/618374) | Ministry of Road Transport & Highways | ₹284 Cr | ₹284 Cr | no change | 12 months later | 47% |
+| [Improvement/Widening to 2-Lane with Paved Shoulder from design Km 45.760 to Km 63.530 between Shillong-Dawki under JICA ODA Loan assistance Phase-II -Balance work Pkg-4](https://merailaka.vercel.app/india/projects/618375) | Ministry of Road Transport & Highways | ₹446 Cr | ₹446 Cr | no change | 8 months later | 55% |
 
-[All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=17)
+[All central projects, ranked and filterable →](../projects.md) · [on merailaka.vercel.app →](https://merailaka.vercel.app/india/projects?state=17)
 
 ---
 
@@ -155,10 +155,10 @@ The 6 projects in Meghalaya furthest above sanctioned cost, as of the Sep 2026 r
 | Dataset | Publisher | Notes |
 |---|---|---|
 | Seat identity and boundaries (543) | [DataMeet + shijithpk 2024 supplement](https://github.com/datameet/maps/tree/master/parliamentary-constituencies) | 2008 delimitation, with the 2022 J&K and 2023 Assam orders applied. Assam, J&K and Ladakh outlines were re-georeferenced from ECI press-note PDFs and are not survey-grade. |
-| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Kaun, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
+| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Merailaka, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
 | MP roster — 18th Lok Sabha | [sansad.in (Lok Sabha Secretariat)](https://sansad.in) | sansad.in publishes constituency names with no seat number. Names resolve to a `pc_code` through an alias table and exact normalized matching only — never by similarity. |
-| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Kaun reproduces the declaration; it does not verify it. |
+| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Merailaka reproduces the declaration; it does not verify it. |
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/LionStone-1/merailaka/blob/main/scripts/generate-wiki/india-index.mjs), reading the merailaka.vercel.app Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/LionStone-1/merailaka/issues/new) with the seat code and the correction._

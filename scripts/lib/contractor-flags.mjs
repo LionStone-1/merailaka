@@ -2,11 +2,11 @@
  * contractor-flags.mjs — the one place contractor_profiles.blacklist_flags
  * text is made, and the one name matcher that decides which firm gets it.
  *
- * A flag is printed next to a named firm on kaun.city, in the public data API
+ * A flag is printed next to a named firm on merailaka.vercel.app, in the public data API
  * and on the wiki. So every flag must be:
  *   - one fact in neutral words: who did what, and when;
  *   - cited: it ends "(<publisher>, <d Mon yyyy>)";
- *   - in Kaun's money format: "₹4,721 Cr", never "Rs 4,700 crore".
+ *   - in Merailaka's money format: "₹4,721 Cr", never "Rs 4,700 crore".
  * checkFlag() tests all three and scripts/scrape-blacklists.mjs refuses to
  * write a flag that fails it.
  *

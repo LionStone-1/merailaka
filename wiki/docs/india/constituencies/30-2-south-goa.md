@@ -2,7 +2,7 @@
 
 _`30-2` · दक्षिण गोवा · General seat · 20 assembly segments_
 
-**[Open South Goa on kaun.city →](https://kaun.city/india/c/30-2)** for the interactive view — the seat
+**[Open South Goa on merailaka.vercel.app →](https://merailaka.vercel.app/india/c/30-2)** for the interactive view — the seat
 on the national map, the choropleth layers (declared cases, MPLADS utilization, attendance) and
 side-by-side comparison against any other seat.
 
@@ -12,7 +12,7 @@ side-by-side comparison against any other seat.
 
 | Field | Value |
 |---|---|
-| Kaun seat key | `30-2` |
+| Merailaka seat key | `30-2` |
 | State / UT | Goa |
 | Seat number within the state | 2 |
 | Reservation | General (source: `2008-delimitation-order-table-b`) |
@@ -23,7 +23,7 @@ side-by-side comparison against any other seat.
 | Crosswalk verification | verified |
 | Boundary source | `datameet` |
 
-_Reservation is shown only when it comes from the Delimitation Order. Kaun does not repeat the
+_Reservation is shown only when it comes from the Delimitation Order. Merailaka does not repeat the
 SC/ST flags published in boundary files and roster APIs, because both were checked and both
 undercount ST seats._
 
@@ -84,7 +84,7 @@ geometry disagree the order's text is the fixed point — the published AC bound
 
 ## Declared record
 
-From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Kaun
+From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Merailaka
 reproduces the declaration, it does not verify it.
 
 | Declared | Value |
@@ -109,7 +109,7 @@ reproduces the declaration, it does not verify it.
 
 ## In Parliament
 
-Components, not a score. Kaun publishes what Parliament records and does not compose it into a
+Components, not a score. Merailaka publishes what Parliament records and does not compose it into a
 single ranking — attendance, questions and debates measure different things and a weighted
 average of them measures none of them.
 
@@ -141,19 +141,19 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 ## Central projects in Goa
 
-MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
+MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Merailaka does not guess one from a project's name.
 
 The 5 projects in Goa furthest above sanctioned cost, as of the Sep 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
-| [4-Laning from End of Zuari approaches to Start of Margao Bypass section of NH-66 from Km 536.800 to Km 543.450](https://kaun.city/india/projects/617941) | Ministry of Road Transport & Highways | ₹398 Cr | ₹398 Cr | no change | on original schedule | 2% |
-| [Construction of Six lane Elevated Corridor from Km. 508.000 to Km. 513.150 including approaches on NH-66](https://kaun.city/india/projects/617942) | Ministry of Road Transport & Highways | ₹641 Cr | ₹641 Cr | no change | 6 months later | 100% |
-| [4-laning of Navelim to Cuncolim Section of NH-66 from Km 554.245 to Km 561.480 on HAM Mode](https://kaun.city/india/projects/617943) | Ministry of Road Transport & Highways | ₹747 Cr | ₹747 Cr | no change | on original schedule | 0% |
-| [Chandorgaon-Cansaulim rail flyover 16 km Umbrella work PB57/2019-20/NR](https://kaun.city/india/projects/706865) | Ministry of Railways | ₹1,892 Cr | ₹1,892 Cr | no change | — | 0% |
-| [Construction of 4L Flyover from MES College Junction to Bogmalo Junction on NH- 566 from Km. 7.106 to Km. 10.460 and 4L VUP at Queeny Nagar Junction from Km. 3.330 to Km. 4.550](https://kaun.city/india/projects/618609) | Ministry of Road Transport & Highways | ₹463 Cr | ₹316 Cr | −₹147 Cr | 10 months later | 59% |
+| [4-Laning from End of Zuari approaches to Start of Margao Bypass section of NH-66 from Km 536.800 to Km 543.450](https://merailaka.vercel.app/india/projects/617941) | Ministry of Road Transport & Highways | ₹398 Cr | ₹398 Cr | no change | on original schedule | 2% |
+| [Construction of Six lane Elevated Corridor from Km. 508.000 to Km. 513.150 including approaches on NH-66](https://merailaka.vercel.app/india/projects/617942) | Ministry of Road Transport & Highways | ₹641 Cr | ₹641 Cr | no change | 6 months later | 100% |
+| [4-laning of Navelim to Cuncolim Section of NH-66 from Km 554.245 to Km 561.480 on HAM Mode](https://merailaka.vercel.app/india/projects/617943) | Ministry of Road Transport & Highways | ₹747 Cr | ₹747 Cr | no change | on original schedule | 0% |
+| [Chandorgaon-Cansaulim rail flyover 16 km Umbrella work PB57/2019-20/NR](https://merailaka.vercel.app/india/projects/706865) | Ministry of Railways | ₹1,892 Cr | ₹1,892 Cr | no change | — | 0% |
+| [Construction of 4L Flyover from MES College Junction to Bogmalo Junction on NH- 566 from Km. 7.106 to Km. 10.460 and 4L VUP at Queeny Nagar Junction from Km. 3.330 to Km. 4.550](https://merailaka.vercel.app/india/projects/618609) | Ministry of Road Transport & Highways | ₹463 Cr | ₹316 Cr | −₹147 Cr | 10 months later | 59% |
 
-[All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=30)
+[All central projects, ranked and filterable →](../projects.md) · [on merailaka.vercel.app →](https://merailaka.vercel.app/india/projects?state=30)
 
 ---
 
@@ -162,11 +162,11 @@ The 5 projects in Goa furthest above sanctioned cost, as of the Sep 2026 report.
 | Dataset | Publisher | Notes |
 |---|---|---|
 | Seat identity and boundaries (543) | [DataMeet + shijithpk 2024 supplement](https://github.com/datameet/maps/tree/master/parliamentary-constituencies) | 2008 delimitation, with the 2022 J&K and 2023 Assam orders applied. Assam, J&K and Ladakh outlines were re-georeferenced from ECI press-note PDFs and are not survey-grade. |
-| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Kaun, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
+| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Merailaka, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
 | MP roster — 18th Lok Sabha | [sansad.in (Lok Sabha Secretariat)](https://sansad.in) | sansad.in publishes constituency names with no seat number. Names resolve to a `pc_code` through an alias table and exact normalized matching only — never by similarity. |
-| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Kaun reproduces the declaration; it does not verify it. |
+| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Merailaka reproduces the declaration; it does not verify it. |
 | Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/LionStone-1/merailaka/blob/main/scripts/generate-wiki/india-index.mjs), reading the merailaka.vercel.app Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/LionStone-1/merailaka/issues/new) with the seat code and the correction._

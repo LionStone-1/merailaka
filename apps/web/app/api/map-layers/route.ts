@@ -193,7 +193,7 @@ export async function GET(req: Request) {
       values,
       breaks: quantileBreaks(nums),
       ward_count: nums.length,
-      source: "kaun.city — public civic data, MIT licensed platform",
+      source: "merailaka.vercel.app — public civic data, MIT licensed platform",
     },
     { headers: CORS_HEADERS },
   )

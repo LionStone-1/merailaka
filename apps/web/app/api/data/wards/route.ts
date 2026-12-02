@@ -87,7 +87,7 @@ export async function GET(req: Request) {
         ? { ...spendEstimate.values, period: spendRows[0]?.period ?? null, estimate: bbmp198EstimateProvenance(spendEstimate) }
         : null,
       work_orders: workOrders.data ?? [],
-      source: "kaun.city — public records aggregated from BBMP, opencity.in, OSM, CPCB",
+      source: "merailaka.vercel.app — public records aggregated from BBMP, opencity.in, OSM, CPCB",
       license: "Public data, MIT licensed platform",
     }, { headers: CORS_HEADERS })
   }
@@ -102,6 +102,6 @@ export async function GET(req: Request) {
   return Response.json({
     data: data ?? [],
     count: data?.length ?? 0,
-    source: "kaun.city",
+    source: "merailaka.vercel.app",
   }, { headers: CORS_HEADERS })
 }

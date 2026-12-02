@@ -14,7 +14,7 @@
  * That route has a loading.tsx, so the page body renders inside a Suspense
  * boundary and Next has already flushed the shell — 200 OK, headers sent — by
  * the time the redirect throws. The Location header has nowhere to go.
- * Measured against kaun.city: `/projects/ocms:N24001693` returned 200 with the
+ * Measured against merailaka.vercel.app: `/projects/ocms:N24001693` returned 200 with the
  * not-found body and no Location at all.
  *
  * proxy.ts runs before rendering starts, so a redirect there is a real one.

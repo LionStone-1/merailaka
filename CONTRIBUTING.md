@@ -1,6 +1,6 @@
-# Contributing to Kaun
+# Contributing to Merailaka
 
-Thanks for being here. Kaun is a public good — every contribution makes a city more accountable.
+Thanks for being here. Merailaka is a public good — every contribution makes a city more accountable.
 
 ## Ways to Contribute
 
@@ -27,8 +27,8 @@ Open an issue. Include: what you expected, what happened, city + ward + lat/lng 
 **Prerequisites:** Node.js 20+, a free Supabase account
 
 ```bash
-git clone https://github.com/kaun-city/kaun
-cd kaun/apps/web
+git clone https://github.com/LionStone-1/merailaka
+cd merailaka/apps/web
 cp .env.example .env.local
 ```
 
@@ -39,7 +39,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=<your-anon-key>
 ```
 
 ```bash
-npm install
+npm ci
 npm run dev        # http://localhost:3000
 npm run typecheck  # TypeScript check
 npm run build      # Production build

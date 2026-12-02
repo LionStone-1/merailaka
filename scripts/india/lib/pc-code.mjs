@@ -1,5 +1,5 @@
 /**
- * pc-code.mjs — the SINGLE source of truth for Kaun's canonical parliamentary
+ * pc-code.mjs — the SINGLE source of truth for Merailaka's canonical parliamentary
  * constituency key and for constituency-name normalization.
  *
  * Shared by every India loader (and mirrored by a CHECK constraint on

@@ -10,13 +10,13 @@
 
 **Record reviewed:** 15 September 2026
 
-[Open the interactive project record on Kaun](https://bengaluru.kaun.city/bengaluru/projects/varthur-gunjur-road)
+[Open the interactive project record on Merailaka](https://bengaluru.merailaka.vercel.app/bengaluru/projects/varthur-gunjur-road)
 
 ## Summary
 
 The Varthur–Gunjur work combines road widening and an elevated-corridor programme whose scope, cost and completion date have changed repeatedly. Work was reported as beginning on 20 May 2019 with an original November 2021 target. Completion was later reported as moving to July 2025,[^toi-2024] and in November 2025 KRDCL described 2027 as realistic.[^toi-2025] In August 2026, KRDCL set a new December 2026 target and reported that 80% of land acquisition was complete, with 14 properties pending.[^toi-2026]
 
-The accepted contract value, project-specific contractor identity, milestone schedule, payment record, penalties and extension orders were not found in the public sources reviewed by Kaun. This is an evidence gap, not a claim that the records do not exist.
+The accepted contract value, project-specific contractor identity, milestone schedule, payment record, penalties and extension orders were not found in the public sources reviewed by Merailaka. This is an evidence gap, not a claim that the records do not exist.
 
 ## Current signals
 
@@ -80,4 +80,4 @@ These are appropriate subjects for a records-based RTI request to KRDCL. The PIO
 [khc-2024]: https://indiankanoon.org/doc/178667971/
 
 ---
-*Initial record compiled from public sources supplied for review; maintained as an append-only Kaun civic project record.*
+*Initial record compiled from public sources supplied for review; maintained as an append-only Merailaka civic project record.*

@@ -10,7 +10,7 @@
  *
  * The schema refuses to store the zero (in_mp_activity_excluded_is_null_not_zero
  * requires NULL plus a reason), and this component refuses to render one. The
- * copy matches the city app's MLA scorecard exactly — kaun.city already prints
+ * copy matches the city app's MLA scorecard exactly — merailaka.vercel.app already prints
  * "N/A (Minister)" in this situation, so the national layer prints the same
  * words in the same muted italic, with PRS's own sentence underneath.
  *

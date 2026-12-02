@@ -1,4 +1,4 @@
-# Kaun for India — the surface
+# Merailaka for India — the surface
 
 Status: **built, fixture-driven, not live.** No production data exists behind
 these pages yet.
@@ -14,15 +14,15 @@ Companion files:
 
 ## 1. Routing: one app, two surfaces, one switch
 
-kaun.city becomes the **national** layer. Each city moves to its own
-subdomain, starting with `bengaluru.kaun.city`. Both are served by the same
+merailaka.vercel.app becomes the **national** layer. Each city moves to its own
+subdomain, starting with `bengaluru.merailaka.vercel.app`. Both are served by the same
 Next app on the same Vercel project; a host-based rewrite in `proxy.ts` decides
 which surface a request belongs to.
 
 | Host | Serves |
 |---|---|
-| `kaun.city` | India layer — national map, constituency pages, project tracker |
-| `bengaluru.kaun.city` | the existing ward UI, unchanged |
+| `merailaka.vercel.app` | India layer — national map, constituency pages, project tracker |
+| `bengaluru.merailaka.vercel.app` | the existing ward UI, unchanged |
 | anything else | root behaviour |
 
 ### Why not the existing multi-city mechanism
@@ -47,8 +47,8 @@ second project would duplicate all of it and immediately drift.
 ### The cutover is one env var, off by default
 
 `NEXT_PUBLIC_INDIA_ROOT` unset or `0` — **the default, and what merging this PR
-gives you** — means nothing a visitor can see changes. `kaun.city/` still serves
-Bengaluru exactly as today. The India surface is reachable at `kaun.city/india/*`
+gives you** — means nothing a visitor can see changes. `merailaka.vercel.app/` still serves
+Bengaluru exactly as today. The India surface is reachable at `merailaka.vercel.app/india/*`
 and nowhere else.
 
 `NEXT_PUBLIC_INDIA_ROOT=1` flips the root to the India layer and starts
@@ -69,9 +69,9 @@ extension.
 
 ### Legacy deep links
 
-`kaun.city/?ward=42` and `?report=118` were shared in screenshots and forwards
+`merailaka.vercel.app/?ward=42` and `?report=118` were shared in screenshots and forwards
 when the site went viral. After the cutover they 308 (permanent) to
-`bengaluru.kaun.city` with their query string intact. Same for `?city=`,
+`bengaluru.merailaka.vercel.app` with their query string intact. Same for `?city=`,
 `?layer=`, and the city UI's own pages `/how-it-works`, `/data`, `/admin`.
 
 `/status` stays on the root domain: it reports on the whole platform, not one
@@ -84,7 +84,7 @@ No DNS required, three ways in:
 * `http://localhost:3000/india/*` — always works, in either mode.
 * `http://bengaluru.localhost:3000/` — browsers resolve `*.localhost` to the
   loopback address, so city-subdomain routing can be exercised as-is.
-* `?host=bengaluru.kaun.city` — overrides the Host header. Ignored on
+* `?host=bengaluru.merailaka.vercel.app` — overrides the Host header. Ignored on
   production, and stripped from the query string before any redirect is built
   so it cannot end up in a shared link.
 
@@ -99,7 +99,7 @@ never produce a dead internal link.
 
 ## 2. Reading the data: one path
 
-The ward-crosswalk work left a trap worth not repeating: kaun.city has two ways
+The ward-crosswalk work left a trap worth not repeating: merailaka.vercel.app has two ways
 to read data — the interactive UI hits Supabase PostgREST directly with the anon
 key (`lib/api.ts` → `lib/supabase.ts`), while `/api/data/*` exists separately for
 third parties. They drifted, and a fix applied to one did not reach the other.
@@ -255,7 +255,7 @@ therefore shows *the state's* projects and says so in as many words. Inferring a
 district from a project's name is the name matching this codebase refuses to do
 anywhere else, and it is not done here.
 
-The sibling PC↔district crosswalk (#64) will let Kaun narrow this the day MoSPI
+The sibling PC↔district crosswalk (#64) will let Merailaka narrow this the day MoSPI
 publishes anything below state level. Not before.
 
 ---
@@ -265,14 +265,14 @@ publishes anything below state level. Not before.
 Ordered. Each step is safe to stop at.
 
 1. **Merge this PR.** Nothing user-visible changes. The India surface is live at
-   `kaun.city/india/*` in fixture mode, reviewable immediately.
+   `merailaka.vercel.app/india/*` in fixture mode, reviewable immediately.
 2. **Apply the schema** (`feat/india-schema`, PR #63) to Supabase.
 3. **Run the loaders** — `seed-constituencies`, `sansad-roster`,
    `myneta-affidavits`, `mp-activity`, `esakshi-mplads`,
    `mospi/load_flash_report`.
 4. **Set `NEXT_PUBLIC_KAUN_INDIA_FIXTURES=0`** in Vercel. The pages now read
    Supabase. The banner disappears. Nothing about routing has changed yet.
-5. **Add `bengaluru.kaun.city`** as a domain on the existing Vercel project and
+5. **Add `bengaluru.merailaka.vercel.app`** as a domain on the existing Vercel project and
    create its DNS record. Verify it serves the ward UI.
 6. **Set `NEXT_PUBLIC_INDIA_ROOT=1`.** The root becomes the India layer and the
    legacy city URLs start redirecting. This is the only user-visible cutover,
@@ -285,7 +285,7 @@ other.
 
 ## 8. Open questions
 
-1. **Wildcard DNS.** `*.kaun.city` on Vercel means a new city needs a
+1. **Wildcard DNS.** `*.merailaka.vercel.app` on Vercel means a new city needs a
    `CITY_HOSTS` entry and a deploy, no DNS work. One record per city is more
    explicit but is a manual step per launch. Wildcard is the scalable choice;
    confirm before Hyderabad.

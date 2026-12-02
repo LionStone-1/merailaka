@@ -9,7 +9,7 @@ Data API, not inaccessible to someone with direct database role access. It
 must not be added to the PostgREST exposed schemas. Neither public view bypasses
 RLS via its owner. This migration does not change source-table RLS.
 
-The browser ward card reads `ward_infra_stats`; Ask Kaun, ward data and CSV
+The browser ward card reads `ward_infra_stats`; Ask Merailaka, ward data and CSV
 export read its signal count, while bus counts come from `ward_bus_stops`.
 The BMTC loader calls `refresh_ward_infra_stats()` as service_role after its
 writes. That function now refreshes the moved materialization; anon and

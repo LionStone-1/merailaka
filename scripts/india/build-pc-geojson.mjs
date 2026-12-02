@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * build-pc-geojson.mjs — builds the 543-seat parliamentary-constituency polygon
- * asset the india.kaun.city map renders.
+ * asset the india.merailaka.vercel.app map renders.
  *
  * This is the PC analogue of the ward-map asset step: the Bengaluru map streams
  * DataMeet's ward GeoJSON straight from raw.githubusercontent.com, which is fine
@@ -46,7 +46,7 @@
  *
  * Run:
  *   node scripts/india/build-pc-geojson.mjs \
- *     --src ~/Documents/Kaun/india-recon/geo-roster/pc-boundaries
+ *     --src ~/Documents/Merailaka/india-recon/geo-roster/pc-boundaries
  *
  * Writes:
  *   apps/web/public/india-pc.geojson        (committed — the map fetches this)
@@ -66,7 +66,7 @@ export const PC_GEOJSON_VERSION = "2024-2026.07"
 const argSrc = process.argv.indexOf("--src")
 const SRC = argSrc > -1
   ? resolve(process.argv[argSrc + 1])
-  : resolve(process.env.HOME ?? "", "Documents/Kaun/india-recon/geo-roster/pc-boundaries")
+  : resolve(process.env.HOME ?? "", "Documents/Merailaka/india-recon/geo-roster/pc-boundaries")
 
 const OUT_GEOJSON = resolve(ROOT, "apps/web/public/india-pc.geojson")
 const OUT_MANIFEST = resolve(ROOT, "data/india/pc-boundaries-manifest.json")

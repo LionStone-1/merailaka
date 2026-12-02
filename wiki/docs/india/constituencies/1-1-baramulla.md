@@ -2,7 +2,7 @@
 
 _`1-1` · बारामूला · General seat · 18 assembly segments_
 
-**[Open Baramulla on kaun.city →](https://kaun.city/india/c/1-1)** for the interactive view — the seat
+**[Open Baramulla on merailaka.vercel.app →](https://merailaka.vercel.app/india/c/1-1)** for the interactive view — the seat
 on the national map, the choropleth layers (declared cases, MPLADS utilization, attendance) and
 side-by-side comparison against any other seat.
 
@@ -12,7 +12,7 @@ side-by-side comparison against any other seat.
 
 | Field | Value |
 |---|---|
-| Kaun seat key | `1-1` |
+| Merailaka seat key | `1-1` |
 | State / UT | Jammu & Kashmir |
 | Seat number within the state | 1 |
 | Reservation | General (source: `2008-delimitation-order-table-b`) |
@@ -23,7 +23,7 @@ side-by-side comparison against any other seat.
 | Crosswalk verification | verified |
 | Boundary source | `shijithpk-2024` |
 
-_Reservation is shown only when it comes from the Delimitation Order. Kaun does not repeat the
+_Reservation is shown only when it comes from the Delimitation Order. Merailaka does not repeat the
 SC/ST flags published in boundary files and roster APIs, because both were checked and both
 undercount ST seats._
 
@@ -81,7 +81,7 @@ geometry disagree the order's text is the fixed point — the published AC bound
 
 ## Declared record
 
-From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Kaun
+From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Merailaka
 reproduces the declaration, it does not verify it.
 
 | Declared | Value |
@@ -106,7 +106,7 @@ reproduces the declaration, it does not verify it.
 
 ## In Parliament
 
-Components, not a score. Kaun publishes what Parliament records and does not compose it into a
+Components, not a score. Merailaka publishes what Parliament records and does not compose it into a
 single ranking — attendance, questions and debates measure different things and a weighted
 average of them measures none of them.
 
@@ -136,20 +136,20 @@ come from eSAKSHI (MoSPI) on a weekly cadence, and this section fills in once th
 
 ## Central projects in Jammu & Kashmir
 
-MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
+MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Merailaka does not guess one from a project's name.
 
 The 6 projects in Jammu & Kashmir furthest above sanctioned cost, as of the Sep 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
-| [Pakal Dul [Drangdhuran] Hydroelectric Project, 1000 MW](https://kaun.city/india/projects/602525) | Ministry of Power | ₹8,112 Cr | ₹12,728 Cr | +₹4,616 Cr | 6 months earlier | 89% |
-| [Kiru HE Project](https://kaun.city/india/projects/602532) | Ministry of Power | ₹4,288 Cr | ₹5,409 Cr | +₹1,121 Cr | 3 months earlier | 92% |
-| [Delhi-Amritsar-Katra Expressway Phase-II Pkg-XV [Junction with Hiranagar Road near village Gurha Baildaran to Junction with Jammu Ring Road NH-244A near Jakh village from Km 468100 to Km 503250]](https://kaun.city/india/projects/618494) | Ministry of Road Transport & Highways | ₹2,715 Cr | ₹3,717 Cr | +₹1,002 Cr | 27 months later | 90% |
-| [AIIMS Kashmir at Awantipora Jammu & Kashmir](https://kaun.city/india/projects/701167) | Ministry of Health & Family Welfare | ₹1,828 Cr | ₹2,570 Cr | +₹742 Cr | 12 months later | 81% |
-| [Delhi-Amritsar-Katra Expressway Phase-II Pkg-XVI Existing Jakh Vijaypur-Kunjwani section of NH-44 including spur Connectivity to Jammu Airport NH-144A [Km 503500 to km 514500]](https://kaun.city/india/projects/618496) | Ministry of Road Transport & Highways | ₹1,822 Cr | ₹2,523 Cr | +₹701 Cr | 30 months later | 94% |
-| [Construction of twin tube tunnels on Jammu Kashmir Ring Road NH-244A Between Design Ch. 50600 to 51700 and design Ch. 53535 to 55700 on EPC mode under residual NHDP component of Bharatmala Pariyojna](https://kaun.city/india/projects/618549) | Ministry of Road Transport & Highways | ₹243 Cr | ₹732 Cr | +₹489 Cr | 18 months later | 84% |
+| [Pakal Dul [Drangdhuran] Hydroelectric Project, 1000 MW](https://merailaka.vercel.app/india/projects/602525) | Ministry of Power | ₹8,112 Cr | ₹12,728 Cr | +₹4,616 Cr | 6 months earlier | 89% |
+| [Kiru HE Project](https://merailaka.vercel.app/india/projects/602532) | Ministry of Power | ₹4,288 Cr | ₹5,409 Cr | +₹1,121 Cr | 3 months earlier | 92% |
+| [Delhi-Amritsar-Katra Expressway Phase-II Pkg-XV [Junction with Hiranagar Road near village Gurha Baildaran to Junction with Jammu Ring Road NH-244A near Jakh village from Km 468100 to Km 503250]](https://merailaka.vercel.app/india/projects/618494) | Ministry of Road Transport & Highways | ₹2,715 Cr | ₹3,717 Cr | +₹1,002 Cr | 27 months later | 90% |
+| [AIIMS Kashmir at Awantipora Jammu & Kashmir](https://merailaka.vercel.app/india/projects/701167) | Ministry of Health & Family Welfare | ₹1,828 Cr | ₹2,570 Cr | +₹742 Cr | 12 months later | 81% |
+| [Delhi-Amritsar-Katra Expressway Phase-II Pkg-XVI Existing Jakh Vijaypur-Kunjwani section of NH-44 including spur Connectivity to Jammu Airport NH-144A [Km 503500 to km 514500]](https://merailaka.vercel.app/india/projects/618496) | Ministry of Road Transport & Highways | ₹1,822 Cr | ₹2,523 Cr | +₹701 Cr | 30 months later | 94% |
+| [Construction of twin tube tunnels on Jammu Kashmir Ring Road NH-244A Between Design Ch. 50600 to 51700 and design Ch. 53535 to 55700 on EPC mode under residual NHDP component of Bharatmala Pariyojna](https://merailaka.vercel.app/india/projects/618549) | Ministry of Road Transport & Highways | ₹243 Cr | ₹732 Cr | +₹489 Cr | 18 months later | 84% |
 
-[All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=1)
+[All central projects, ranked and filterable →](../projects.md) · [on merailaka.vercel.app →](https://merailaka.vercel.app/india/projects?state=1)
 
 ---
 
@@ -158,10 +158,10 @@ The 6 projects in Jammu & Kashmir furthest above sanctioned cost, as of the Sep 
 | Dataset | Publisher | Notes |
 |---|---|---|
 | Seat identity and boundaries (543) | [DataMeet + shijithpk 2024 supplement](https://github.com/datameet/maps/tree/master/parliamentary-constituencies) | 2008 delimitation, with the 2022 J&K and 2023 Assam orders applied. Assam, J&K and Ladakh outlines were re-georeferenced from ECI press-note PDFs and are not survey-grade. |
-| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Kaun, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
+| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Merailaka, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
 | MP roster — 18th Lok Sabha | [sansad.in (Lok Sabha Secretariat)](https://sansad.in) | sansad.in publishes constituency names with no seat number. Names resolve to a `pc_code` through an alias table and exact normalized matching only — never by similarity. |
-| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Kaun reproduces the declaration; it does not verify it. |
+| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Merailaka reproduces the declaration; it does not verify it. |
 | Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/LionStone-1/merailaka/blob/main/scripts/generate-wiki/india-index.mjs), reading the merailaka.vercel.app Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/LionStone-1/merailaka/issues/new) with the seat code and the correction._

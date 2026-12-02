@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   /**
    * Canonical home of the national layer, in both modes.
    *
-   * Pre-cutover the India pages live at kaun.city/india/*; post-cutover they
-   * are kaun.city/* . Either way the host is kaun.city — never a city
+   * Pre-cutover the India pages live at merailaka.vercel.app/india/*; post-cutover they
+   * are merailaka.vercel.app/* . Either way the host is merailaka.vercel.app — never a city
    * subdomain, never a preview URL — so every relative OG image and canonical
    * this subtree emits resolves to the address a share is supposed to point
    * at. Without it Next emits relative image paths, which LinkedIn and

@@ -2,212 +2,155 @@
 
 **Pin a place. Know who's responsible.**
 
-Civic accountability for Indian cities — drop a pin anywhere in Bengaluru and instantly see your elected representative, who gets the contracts, how public money is spent, and what you can do about it.
+I'm a collaborator on Merailaka, a civic accountability project for India. It brings ward boundaries, elected representatives, public spending and civic contacts into one place, starting with Bengaluru. There's also an India map for parliamentary constituencies and a tracker for central government projects.
 
-**[Merailaka](https://merailaka.vercel.app)** is an independently operated deployment of [Kaun.city](https://kaun.city), with Bengaluru ward lookup and an India parliamentary constituency and project tracker. See [deployment status](DEPLOYMENT_STATUS.md) for available datasets and integrations.
+The question at the centre of it is straightforward: **what can I find out about the place where I live, and who can I approach when something needs attention?**
 
-**[data.kaun.city](https://data.kaun.city)** is the upstream civic data commons.
+Merailaka starts with a location. From there, you can explore the records connected to that area and follow their sources. I'll walk through the main views below, then explain how to run the project yourself.
 
----
+[Try Merailaka](https://merailaka.vercel.app) · [Report a problem](https://github.com/LionStone-1/merailaka/issues) · [Contribute](CONTRIBUTING.md)
 
-## What You See
+## Start with your neighbourhood
 
-### Before dropping a pin
+Open the Bengaluru map and search for a ward or select a place. A ward record opens beside the map, with its corporation, ward number and representative information.
 
-**City Pulse** — a rotating ticker of verified civic facts sourced from Deccan Herald, The News Minute, Citizen Matters, and CPCB/NCRB data. Auto-refreshed daily via RSS classification. No interaction needed — the city's accountability picture is on the face.
+![Bengaluru ward boundaries with the Jayanagar East ward record open beside the map.](docs/screenshots/bengaluru-ward.png)
 
-### After dropping a pin
+*Jayanagar East on the live site. The note below the ward name explains how older records are mapped to the current boundaries.*
 
-**Ward Grade (A-F)** appears in the card header — a composite score from MLA attendance, LAD fund utilization, criminal cases, ward committee meetings, infrastructure gaps, and flagged contractors. Visible at a glance, no scrolling.
+That note matters. A work order collected under an older ward boundary cannot always be assigned directly to a new ward. Merailaka uses map overlap to connect some historical records to the current boundaries, and labels those estimates so you can tell how a figure was derived.
 
-**Ward Headline** — the single most alarming finding for your ward, shown as a red/yellow alert above the tabs.
+The ward record has four sections:
 
-| Tab | What you get |
-|---|---|
-| **Who** | Your MLA and corporator — party, criminal cases, asset growth, assembly attendance, LAD fund utilization. Ward committee meeting count. GBA corporation contacts. Community-submitted facts. RTI draft generator. |
-| **Spend** | BBMP budget breakdown by department. Ward-level spending by category (roads, drainage, water, waste). Work orders with contractor names. **Contractor profiles** — total value, ward spread, deduction rate, blacklist flags. Property tax collections. Trade licenses. |
-| **Citizen** | Demographics, infrastructure (road length, streetlights, schools, police/fire stations, clinics). Traffic signals + bus stops vs city average. Neighbourhood amenities (hospitals, pharmacies, ATMs, public toilets, EV charging, metro stations — from OSM). Water body health (pH, BOD, DO, coliform — from KSPCB). Road crashes. Air quality. Pothole complaints. Civic reports. Reddit community buzz. |
-| **Reach** | Civic agency helplines (GBA, BWSSB, BESCOM, BTP, BDA). Local offices (BESCOM division, police station, SRO). RTI draft generator for 5 civic issues. Service delivery performance (Sakala). Grievance trends. |
+| Section | What you can look for |
+| --- | --- |
+| **Who** | Elected representatives, affidavit records and available performance information |
+| **Spend** | Budgets, work orders, tenders and contractor records |
+| **Citizen** | Neighbourhood infrastructure, amenities, environmental indicators and civic reports |
+| **Reach** | Civic agency contacts, local offices and help drafting an RTI application |
 
-**Ask Merailaka** — AI assistant (Groq-hosted `openai/gpt-oss-20b` by default, configurable with `GROQ_ASK_KAUN_MODEL`) for Bengaluru civic records. Compare historical ward data, find who has the worst attendance, look up contractors, and check if someone is blacklisted.
+Ask Merailaka adds a way to ask questions about the available civic records. The RTI tool helps draft a request that you can review and submit yourself. Both need the relevant AI service configuration; coverage in the other sections depends on the underlying datasets.
 
----
+## Look beyond a ward
 
-## Contractor Accountability
+The India view lets you explore parliamentary constituencies, search for a constituency or MP, and filter the map by state. Selecting a constituency takes you into its available representative and public records.
 
-The platform includes an investigative-grade contractor intelligence layer:
+![India map showing parliamentary constituency boundaries, constituency search and a state filter.](docs/screenshots/india-map.png)
 
-- **Entity resolution** — contractor names in BBMP work orders have phone numbers embedded. Same phone, different company names = same entity. Grouped by phone to collapse aliases.
-- **Blacklist cross-referencing** — every contractor profile is checked against GeM suspended sellers, World Bank debarment (via OpenSanctions), CPPP national debarment list, KPCL Karnataka blacklisted firms, and documented BBMP cases.
-- **AI tools** — Ask Kaun can search contractors by name, show top contractors by value/contracts/deduction rate, and list who operates in any ward.
+*The national map provides a geographic starting point for exploring Lok Sabha constituencies.*
 
----
+Ward and parliamentary boundaries answer different questions. I've kept that distinction in this walkthrough: the Bengaluru view is for local civic records, while the India view is for parliamentary representation and national project records.
 
-## Data Sources & Attribution
+## Follow a project's cost and timeline
 
-All data is sourced from public records and open datasets.
+The central project tracker brings together sanctioned costs, reported cost changes, completion-date changes and progress from MoSPI reports. It keeps monthly records so changes can be followed over time.
 
-| Dataset | Source |
-|---|---|
-| Current GBA ward boundaries (369 wards, five corporations) | [OpenCity](https://data.opencity.in/dataset/gba-wards-delimitation-2025) |
-| Historical 243-ward boundary used for legacy record joins | [DataMeet](https://github.com/datameet/Municipal_Spatial_Data/tree/master/Bangalore) |
-| MLA affidavits (criminal cases, assets) | Election Commission via [MyNeta](https://www.myneta.info) |
-| MLA performance (attendance, LAD, questions) | CIVIC Bengaluru via [opencity.in](https://opencity.in) |
-| BBMP budget, work orders, grievances | [opencity.in](https://opencity.in) / BBMP |
-| Tenders across five GBA corporations, BWSSB, BDA, BESCOM, BMTC, BSWML and BMRCL | [KPPP](https://kppp.karnataka.gov.in) (Karnataka Public Procurement Portal) |
-| Ward amenities (hospitals, ATMs, toilets, etc.) | [OpenStreetMap](https://www.openstreetmap.org) via Overpass API |
-| Water body quality (pH, BOD, DO, coliform) | KSPCB / CPCB |
-| Traffic signals | OpenStreetMap via Overpass API |
-| Bus stops + routes | BMTC via opencity.in |
-| Road crashes | Bengaluru Traffic Police |
-| Air quality | KSPCB / CPCB |
-| Contractor blacklists | GeM, World Bank/OpenSanctions, CPPP, KPCL |
-| Civic news (City Pulse) | Deccan Herald, The News Minute, Citizen Matters, India Today RSS |
+![Central project tracker showing cost changes, schedule delays and reported progress, with sorting and state filters.](docs/screenshots/project-tracker.png)
 
-**Key organisations:** [datameet](https://datameet.org), [opencity.in](https://opencity.in), [CIVIC Bengaluru](https://civicbengaluru.org), [OpenStreetMap](https://www.openstreetmap.org), [ADR/MyNeta](https://adrindia.org)
+*The live tracker displaying the September 2026 report. The reporting period is shown above the records; these figures should be read in that context.*
 
-> All elected representative data is self-declared in EC nomination affidavits. Contractor data is from BBMP work orders (public records). Ward statistics reflect data available at time of last update.
+You can sort by cost overrun, schedule slip, time without an update or project size, and narrow the list by state. Individual project pages provide more detail on the available records.
 
----
+All three screenshots were captured from the live website on **2 December 2026**. They show the deployed interface and its records at that time; local changes may appear before the next deployment.
 
-## Architecture
+## A note about the data
 
-| Layer | Tech |
-|---|---|
-| Frontend — Merailaka | Next.js 16 + Leaflet.js + Tailwind CSS, hosted on Vercel |
-| Wiki — data.kaun.city | MkDocs Material, hosted on GitHub Pages |
-| Public JSON APIs | Next.js route handlers under `apps/web/app/api/data/*`, CORS-open, 1-hour cache |
-| Database | Supabase (PostgreSQL + PostGIS) |
-| AI | Groq for Ask Merailaka and RTI drafting. Optional OpenAI web search for project research. |
-| DNS / Protection | Cloudflare (Bot Fight Mode + WAF) |
-| Monitoring | [Merailaka status](https://merailaka.vercel.app/status) |
+I want readers to be able to follow a number back to its source. Merailaka aggregates public records and open datasets from sources including OpenCity, DataMeet, KPPP, Election Commission affidavits via MyNeta, CIVIC Bengaluru and OpenStreetMap.
 
-No separate API server. The Next.js app talks directly to Supabase via PostgREST + RPC. The wiki is a static site built from `wiki/` and deployed on push to `master`.
+The dates and limits of those records are part of the explanation. A historical budget estimate is not current expenditure. A missing work order does not establish that no work happened. An affidavit's declared case is not a conviction, and an older representative record may need verification against the current term.
 
-### Data Pipeline
+For a closer look, see the [data source catalog](docs/data-sources.md), [civic data documentation](wiki/docs/index.md) and [deployment coverage notes](DEPLOYMENT_STATUS.md). If you find an outdated or incorrect record, please [open an issue](https://github.com/LionStone-1/merailaka/issues) with the page and a source for the correction.
 
-Each government portal has one adapter. Every adapter writes to Supabase in a normalized shape, so adding a new source is one new file — no changes to the frontend, APIs, or wiki.
+## Run it locally
 
-```
-scripts/
-├── adapters/                    # One file per portal
-│   ├── kppp.mjs                 # KPPP tenders (five city corporations + major Bengaluru agencies)
-│   └── ifms.mjs                 # BBMP IFMS work orders (contractor, division, dates, payment status)
-├── lib/
-│   └── db.mjs                   # Shared Supabase helpers
-├── seed-boundaries.mjs          # Ward GeoJSON → PostGIS
-├── seed-work-orders-full.mjs    # BBMP work orders + contractor profiles
-├── seed-osm-amenities.mjs       # 15 amenity categories from OpenStreetMap
-├── seed-water-quality.mjs       # Lake water quality from KSPCB
-├── seed-mla-contacts.mjs        # MLA contact info from MyNeta
-├── seed-mla-lad-funds.mjs       # LAD fund data from opencity.in
-├── seed-kgis-ward-data.mjs      # Trees, clinics, waste centres from KGIS
-├── scrape-blacklists.mjs        # Cross-ref contractors against debarment lists
-├── refresh-grievances.mjs       # BBMP complaints from opencity.in
-├── refresh-city-pulse.mjs       # Civic news from RSS feeds
-├── refresh-sakala-browser.mjs   # Sakala service delivery (local Playwright — site blocks cloud IPs)
-└── refresh-trade-licenses.mjs   # Trade licence stats
-```
+You'll need **Node.js 24** and npm. The web app includes its own API routes.
 
-### Scheduled Refreshes
-
-| Schedule | Job | Runs on | Purpose |
-|---|---|---|---|
-| Daily 02:00 UTC | `/api/ingest-signals` | Vercel cron | RSS + Twitter-via-Google-News civic signal ingestion |
-| Daily 06:00 UTC | `refresh-pulse` | GitHub Actions | Civic news classification for City Pulse ticker |
-| Sundays 01:00 UTC | `refresh-kppp` | GitHub Actions | KPPP tenders across five city corporations + major Bengaluru agencies |
-| Sundays 02:00 UTC | `refresh-ifms` | GitHub Actions | BBMP IFMS work orders — contractor code, division, budget head, dates, payment status |
-| Sundays 03:00 UTC | `refresh-wiki-wards` | GitHub Actions | Regenerate per-ward wiki pages from the freshly refreshed data |
-| 2nd of month | `refresh-grievances` | GitHub Actions | BBMP grievance counts |
-| 3rd of month | `refresh-trade-licenses` | GitHub Actions | Trade licence stats |
-| 1st of month (manual) | `refresh-sakala` | Local Playwright | Sakala service delivery (cloud-blocked) |
-| On push to `master` | `deploy-wiki` | GitHub Actions | Build MkDocs and deploy data.kaun.city |
-
----
-
-## Running Locally
-
-```bash
-git clone https://github.com/LionStone-1/merailaka
+```sh
+git clone https://github.com/LionStone-1/merailaka.git
 cd merailaka/apps/web
-cp .env.example .env.local
-# Fill in NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, OPENAI_API_KEY
-npm install
+npm ci
+```
+
+Copy `.env.example` to `.env.local` inside `apps/web/`. For a first look at the India pages without setting up a database, use:
+
+```dotenv
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_KAUN_INDIA_FIXTURES=1
+```
+
+Then start the development server:
+
+```sh
 npm run dev
 ```
 
-For migration and integration testing, use the Docker-backed local Supabase
-clone described in [`docs/local-database.md`](docs/local-database.md). Its
-privacy-filtered data snapshot is kept outside git.
+Open [localhost:3000](http://localhost:3000). Fixture mode uses committed sample records for the India pages. The database-backed Bengaluru features, reports and AI tools require their corresponding services; a sample-data preview won't reproduce every live feature shown above.
 
-## Telegram Monitoring
+### Connect the services you need
 
-Kaun can send a Telegram message for each new civic report and a daily digest with
-page views, pin drops, civic reports, Ask Kaun questions, and system health. Page
-views count page loads and navigation; they do not identify unique visitors.
-Configure these
-server-side environment variables in the Vercel project:
+The full configuration reference is [apps/web/.env.example](apps/web/.env.example). Keep local credentials in `.env.local` and hosted credentials in your deployment's secret settings.
 
-- `TELEGRAM_BOT_TOKEN` — create a bot with [@BotFather](https://t.me/BotFather)
-- `TELEGRAM_CHAT_ID` — start a chat with the bot and use that chat's ID
-- `CRON_SECRET` — a long random secret used to protect the daily digest endpoint
+| Setting | What it enables |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public database access |
+| `SUPABASE_SERVICE_ROLE_KEY` | Privileged database operations on the server |
+| `GROQ_API_KEY` | Ask Merailaka and RTI drafting |
+| `GROQ_ASK_KAUN_MODEL` | Optional Groq model override |
+| `OPENAI_API_KEY` | Optional research and automation features |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Rate limiting |
+| `CRON_SECRET` | Authentication for maintenance endpoints |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Optional operational notifications |
 
-The daily digest runs at 03:00 UTC (08:30 IST). Keep the bot token private and
-never add it to a `NEXT_PUBLIC_*` variable or commit it to the repository.
+Some configuration keys retain historical names to stay compatible with existing deployments. Server credentials, especially the service-role key, must remain private.
 
-For guided setup, run `node scripts/setup-telegram.mjs` and open the localhost
-address it prints. Sign in to Vercel, send `/start` to the bot, and enter the
-BotFather token in the masked field. The helper discovers the private chat ID,
-saves both production secrets, and sends a test message without logging the token.
-A production deployment is required for new environment variables to take effect.
+Database migrations live in `supabase/`, and local database helpers live in `scripts/local-db/`. Run `npm ci` from the repository root to install their dependencies, then `npm run db:doctor` to check prerequisites. Review the database documentation and scripts before running a sync, reset or migration against your own database.
 
-The Kaun Maintenance GitHub workflow checks every six hours, retries stale
-ingestion/pulse jobs at most once per 20 hours, recovers a stale Telegram digest,
-and sends Telegram notices when system health changes. Delivery heartbeats appear
-in `/api/health`; Telegram credential values are never exposed there. Government
-scrapes retain the last known good dataset when an upstream site fails.
+## How the project fits together
 
-The digest also includes 24-hour and seven-day activity counts, comparisons to
-the previous period, top map wards, and unresolved operational failures. New
-page-view counters wait for complete baseline windows before showing trends.
-Vercel visitor and bounce-rate statistics are separate from these page loads:
-the daily desktop maintenance check reads the visible Production / Last 7 Days
-analytics dashboard and publishes only the aggregate numbers with
-`scripts/publish-traffic-snapshot.mjs` via `vercel env run -e production`.
-Snapshots are dated and omitted when older than 36 hours. Backend activity
-counts and scheduled digests continue even when that dashboard check is unavailable.
+The interface uses Next.js, React, TypeScript, Tailwind CSS and Leaflet. Supabase provides PostgreSQL and PostGIS for civic records and spatial lookups. Source adapters bring records into the database; the web app reads them through API routes and PostgREST/RPC. The live web application is hosted on Vercel.
 
----
+| Directory | Where to start |
+| --- | --- |
+| `apps/web/` | Pages, map components and application logic |
+| `apps/web/app/api/` | Civic APIs, reports, AI tools and maintenance endpoints |
+| `supabase/` | Schema, migrations and database configuration |
+| `scripts/` | Source adapters, loaders, refresh jobs and local database tools |
+| `data/`, `cities/` | Committed data and city configuration |
+| `wiki/` | Source notes, methodology and civic reference pages |
+| `tests/` | Tests for data handling and application behaviour |
+| `.github/workflows/` | Active CI and data workflows |
 
-## Adding a City
+Archived workflows in `.github/upstream-workflows/` are reference material, not active schedules.
 
-Kaun is designed to work for any Indian city. To add yours:
+## Check your changes
 
-1. **Ward boundary GeoJSON** — usually available via datameet or municipal GIS portals
-2. **City config** — create a file in `apps/web/lib/cities/` (see `bengaluru.ts` as template)
-3. **Elected rep data** — MyNeta has every state
-4. **Adapters** — write one adapter per data portal your city has (see `scripts/adapters/kppp.mjs` as template) and add a GitHub Actions workflow to cron it
-5. **Wiki** — add a `wiki/docs/<your-city>/` folder documenting what data you have and where it came from
+From the repository root, install the tooling dependencies and run the Node tests:
 
-Open a [City Request issue](https://github.com/kaun-city/kaun/issues/new?template=city-request.yml&labels=city-request) if you want to help bring Merailaka to your city.
+```sh
+npm ci
+npm test
+```
 
----
+From `apps/web/`, run:
 
-## Contributing
+```sh
+npm run typecheck
+npm run lint
+npm run build
+```
 
-All code comes in via pull request to `master`. PRs require review from a maintainer before merge.
+These checks don't verify live credentials, database permissions or scheduled ingestion. Those need to be checked in the environment where the relevant service runs.
 
-- **Request your city** — open an issue using the [City Request template](https://github.com/kaun-city/kaun/issues/new?template=city-request.yml&labels=city-request)
-- **Add data** — fix ward stats, add missing corporator names, update budget figures
-- **Build features** — pick an open issue labeled `good first issue`
-- **Report bugs** — open an issue with steps to reproduce
+## Work on it with us
 
----
+I'm working on this as part of a shared project. Contributions can be as practical as correcting a ward record with a reliable source, documenting a dataset's gaps, improving keyboard navigation or adding an adapter for another city.
 
-## License
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and open a focused pull request against `main`. To propose another city, use the [city request template](https://github.com/LionStone-1/merailaka/issues/new?template=city-request.yml&labels=city-request). Include the boundary files or public data sources you know about so there's a concrete starting point.
 
-MIT — see [LICENSE](LICENSE)
+Please keep source citations and redistribution terms with any data you contribute. Don't commit credentials, private citizen reports or personal contact details.
 
----
+## License and credits
 
-*Built with frustration, maintained with hope.*
+Merailaka builds on open-source work and public data contributed by others. The code is MIT licensed; the original copyright and permission notice is preserved in [LICENSE](LICENSE), with attribution in [NOTICE.md](NOTICE.md).
+
+Datasets keep their own licenses and source requirements. The code license doesn't replace those terms.

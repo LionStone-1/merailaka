@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * india-index.mjs — generate the India section of the wiki (data.kaun.city).
+ * india-index.mjs — generate the India section of the wiki (Merailaka data documentation).
  *
  * The national counterpart to ward-index.mjs. Same shape, same discipline:
  * one generator, honest empty states, a sources footer on every page, and
- * every page linking to its live counterpart on kaun.city.
+ * every page linking to its live counterpart on merailaka.vercel.app.
  *
  * Writes:
  *   wiki/docs/india/constituencies/index.md              all 543 seats, by state
@@ -13,7 +13,7 @@
  *
  * READ PATH — PUBLIC ANON KEY, ON PURPOSE
  * ---------------------------------------
- * ward-index.mjs reads the kaun.city public APIs. There is no /api/data/india/*
+ * ward-index.mjs reads the merailaka.vercel.app public APIs. There is no /api/data/india/*
  * route (lib/india/api.ts is deliberately the single read path for the surface,
  * see its header), so this reads Supabase PostgREST directly with the SAME
  * public anon key the browser bundle already ships in apps/web/lib/supabase.ts.
@@ -64,8 +64,8 @@ const SUPABASE_URL =
 const SUPABASE_ANON_KEY =
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? process.env.SUPABASE_ANON_KEY ?? DEFAULT_ANON_KEY
 
-/** Where kaun.city serves the India layer. Every page links to its counterpart. */
-const SITE = "https://kaun.city"
+/** Where merailaka.vercel.app serves the India layer. Every page links to its counterpart. */
+const SITE = "https://merailaka.vercel.app"
 export const seatUrl = pcCode => `${SITE}/india/c/${pcCode}`
 export const trackerUrl = `${SITE}/india/projects`
 export const projectUrl = code => `${SITE}/india/projects/${encodeURIComponent(code)}`
@@ -83,8 +83,8 @@ const PC_PROJECTS_LIMIT = 6
 /** Rows in each ranking on the projects page. */
 const TRACKER_ROWS = 25
 
-const ISSUES = "https://github.com/kaun-city/kaun/issues/new"
-const REPO = "https://github.com/kaun-city/kaun/blob/master"
+const ISSUES = "https://github.com/LionStone-1/merailaka/issues/new"
+const REPO = "https://github.com/LionStone-1/merailaka/blob/main"
 
 // Column lists mirror apps/web/lib/india/api.ts so the wiki and the interactive
 // surface read the same fields. Geometry is never selected — it is megabytes per
@@ -308,11 +308,11 @@ export const MINISTER_RULE =
 
 export const MOSPI_STATE_LEVEL_NOTE =
   "MoSPI reports central projects **by state only**. These are the state's projects, not this " +
-  "constituency's — no district or constituency breakdown exists in the source, and Kaun does not " +
+  "constituency's — no district or constituency breakdown exists in the source, and Merailaka does not " +
   "guess one from a project's name."
 
 export const AFFIDAVIT_PENDING =
-  "**Affidavit not published yet.** Kaun serves a nomination affidavit only once its MyNeta↔seat join " +
+  "**Affidavit not published yet.** Merailaka serves a nomination affidavit only once its MyNeta↔seat join " +
   "has been reviewed by a human and the source page has parsed cleanly — unreviewed rows are hidden by " +
   "a database policy, not by this page. Attaching a criminal-case count to the wrong person is the " +
   "failure this guards against, so the count is withheld rather than guessed."
@@ -340,7 +340,7 @@ export function sourcesFooter(have, crosswalk) {
   if (have.crosswalk) {
     lines.push(sourceRow(
       `Assembly segments and districts (crosswalk \`${crosswalk?.version ?? "unversioned"}\`)`,
-      "Kaun, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam",
+      "Merailaka, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam",
       "../pc-crosswalk.md",
       "Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons.",
     ))
@@ -358,7 +358,7 @@ export function sourcesFooter(have, crosswalk) {
       "Criminal cases, assets, education",
       "ECI nomination affidavits via myneta.info (ADR)",
       "https://myneta.info",
-      "Self-declared by the candidate. Kaun reproduces the declaration; it does not verify it.",
+      "Self-declared by the candidate. Merailaka reproduces the declaration; it does not verify it.",
     ))
   }
   if (have.activity) {
@@ -390,7 +390,7 @@ export function sourcesFooter(have, crosswalk) {
 }
 
 function generatedLine(extra = "") {
-  return `_Auto-generated on ${TODAY} by [\`scripts/generate-wiki/india-index.mjs\`](${REPO}/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. ${extra}Refreshed weekly by the \`refresh-india-wiki\` workflow; if something looks wrong the source of truth is the database, so please [open an issue](${ISSUES}) with the seat code and the correction._`
+  return `_Auto-generated on ${TODAY} by [\`scripts/generate-wiki/india-index.mjs\`](${REPO}/scripts/generate-wiki/india-index.mjs), reading the merailaka.vercel.app Supabase tables with the public anon key. ${extra}Refreshed weekly by the \`refresh-india-wiki\` workflow; if something looks wrong the source of truth is the database, so please [open an issue](${ISSUES}) with the seat code and the correction._`
 }
 
 // ---------------------------------------------------------------------------
@@ -463,14 +463,14 @@ export function renderIndex({ constituencies, mpByPc, formerByPc, affidavitByPc,
   lines.push("")
   lines.push("Every Lok Sabha seat gets a page here: who holds it, which assembly segments and districts")
   lines.push("it is made of, what its MP has declared, and what Parliament records of their work. Each seat")
-  lines.push("also links to its live page on kaun.city, which adds the map, the choropleth layers and the")
+  lines.push("also links to its live page on merailaka.vercel.app, which adds the map, the choropleth layers and the")
   lines.push("comparison tools this wiki does not try to reproduce.")
   lines.push("")
-  lines.push(`**[Open the interactive India map on kaun.city →](${SITE}/india)** — all ${constituencies.length} seats on one map,`)
+  lines.push(`**[Open the interactive India map on merailaka.vercel.app →](${SITE}/india)** — all ${constituencies.length} seats on one map,`)
   lines.push("shaded by declared criminal cases, MPLADS utilization or attendance, with search by seat or MP name.")
   lines.push("")
   lines.push("!!! info \"How seats are keyed\"")
-  lines.push("    Kaun's seat key is `pc_code` = `<state code>-<seat number>`, unpadded — Bangalore Central is")
+  lines.push("    Merailaka's seat key is `pc_code` = `<state code>-<seat number>`, unpadded — Bangalore Central is")
   lines.push("    `29-25`. The seat number alone is **not** nationally unique: it restarts at 1 in every state")
   lines.push("    and UT, so `pc_no = 1` names 36 different seats. Anything keyed on the seat number alone")
   lines.push("    silently merges them. The state code is the Census-2011 code as extended by DataMeet")
@@ -512,7 +512,7 @@ export function renderIndex({ constituencies, mpByPc, formerByPc, affidavitByPc,
     lines.push("A seat shows no MP for one of two reasons, and they are different reasons:")
     lines.push("")
     lines.push("- **Vacant** — the seat's MP has died, resigned or been disqualified and the bypoll has not")
-    lines.push("  happened. Kaun keeps the predecessor's row and names them on the seat page, but never presents")
+    lines.push("  happened. Merailaka keeps the predecessor's row and names them on the seat page, but never presents")
     lines.push("  them as the current MP.")
     lines.push("- **Not matched** — the roster holds an MP whose constituency name has not yet been resolved to a")
     lines.push("  seat code." + (unresolvedMps?.length
@@ -562,12 +562,12 @@ export function renderIndex({ constituencies, mpByPc, formerByPc, affidavitByPc,
   lines.push("## Reading the columns")
   lines.push("")
   lines.push("- **Reserved** — SC or ST as fixed by the Delimitation Order in force. A dash means the seat is")
-  lines.push("  General. Kaun takes this from the order's own schedule, because every boundary file and roster")
+  lines.push("  General. Merailaka takes this from the order's own schedule, because every boundary file and roster")
   lines.push("  API checked under-reports it — DataMeet's own PC file and the official Lok Sabha members API")
   lines.push("  both undercount ST seats.")
   lines.push("- **Declared cases** — pending criminal cases the winner declared in their Election Commission")
   lines.push("  nomination affidavit. Self-declared; a pending case is an accusation, not a conviction.")
-  lines.push("  \"Pending review\" means Kaun holds no publicly-cleared affidavit for that seat.")
+  lines.push("  \"Pending review\" means Merailaka holds no publicly-cleared affidavit for that seat.")
   lines.push("- **Sitting MP** — from the sansad.in roster. Ministers are marked, because their parliamentary")
   lines.push("  activity metrics are structurally absent rather than low.")
   lines.push("")
@@ -595,7 +595,7 @@ export function renderSeat({ c, cw, mp, former = [], affidavit, affidavitFiledBy
   if (acs.length) ident.push(`${acs.length} assembly segment${acs.length === 1 ? "" : "s"}`)
   lines.push(`_${ident.join(" · ")}_`)
   lines.push("")
-  lines.push(`**[Open ${c.pc_name} on kaun.city →](${seatUrl(c.pc_code)})** for the interactive view — the seat`)
+  lines.push(`**[Open ${c.pc_name} on merailaka.vercel.app →](${seatUrl(c.pc_code)})** for the interactive view — the seat`)
   lines.push("on the national map, the choropleth layers (declared cases, MPLADS utilization, attendance) and")
   lines.push("side-by-side comparison against any other seat.")
   lines.push("")
@@ -607,7 +607,7 @@ export function renderSeat({ c, cw, mp, former = [], affidavit, affidavitFiledBy
   lines.push("")
   lines.push("| Field | Value |")
   lines.push("|---|---|")
-  lines.push(`| Kaun seat key | \`${c.pc_code}\` |`)
+  lines.push(`| Merailaka seat key | \`${c.pc_code}\` |`)
   lines.push(`| State / UT | ${cell(c.state_name)} |`)
   lines.push(`| Seat number within the state | ${cell(c.pc_no)} |`)
   lines.push(`| Reservation | ${reserved}${cw?.reserved_source ? ` (source: \`${cw.reserved_source}\`)` : c.reserved_source ? ` (source: \`${c.reserved_source}\`)` : ""} |`)
@@ -624,7 +624,7 @@ export function renderSeat({ c, cw, mp, former = [], affidavit, affidavitFiledBy
   lines.push("")
 
   if (reserved === "General") {
-    lines.push("_Reservation is shown only when it comes from the Delimitation Order. Kaun does not repeat the")
+    lines.push("_Reservation is shown only when it comes from the Delimitation Order. Merailaka does not repeat the")
     lines.push("SC/ST flags published in boundary files and roster APIs, because both were checked and both")
     lines.push("undercount ST seats._")
     lines.push("")
@@ -680,7 +680,7 @@ export function renderSeat({ c, cw, mp, former = [], affidavit, affidavitFiledBy
   if (!mp && former.length > 0) {
     const prev = former[0]
     lines.push("**This seat is vacant.** The bypoll to fill it has not been held, or its result has not reached")
-    lines.push("the roster yet. Kaun keeps the predecessor's record and names them below, but never presents a")
+    lines.push("the roster yet. Merailaka keeps the predecessor's record and names them below, but never presents a")
     lines.push("former member as the current MP.")
     lines.push("")
     lines.push("| Previous member | Party | Left the seat as | Term |")
@@ -697,7 +697,7 @@ export function renderSeat({ c, cw, mp, former = [], affidavit, affidavitFiledBy
     if (unresolvedCount > 0) {
       lines.push("")
       lines.push(`${unresolvedCount} sitting member${unresolvedCount === 1 ? " was" : "s were"} awaiting a reviewed alias row` +
-        " when this page was generated. Kaun resolves a source's constituency label to a seat through a")
+        " when this page was generated. Merailaka resolves a source's constituency label to a seat through a")
       lines.push("reviewed alias table and exact normalized matching only — never by similarity — so an")
       lines.push("unresolved name stays visibly unresolved rather than being guessed onto a seat. Matching")
       lines.push("\"Mahbubnagar\" to \"Mahabubnagar\" automatically is exactly the error this refuses to make.")
@@ -744,7 +744,7 @@ export function renderSeat({ c, cw, mp, former = [], affidavit, affidavitFiledBy
     lines.push("")
     lines.push(`The underlying declarations are public at [myneta.info](https://myneta.info) in the meantime.`)
   } else {
-    lines.push("From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Kaun")
+    lines.push("From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Merailaka")
     lines.push("reproduces the declaration, it does not verify it.")
     lines.push("")
     lines.push("| Declared | Value |")
@@ -799,10 +799,10 @@ export function renderSeat({ c, cw, mp, former = [], affidavit, affidavitFiledBy
     lines.push("debate figures come from PRS MP Track and sansad.in on a separate cadence to the roster; this")
     lines.push("section fills in on the next refresh once that pipeline has run.")
     lines.push("")
-    lines.push("Nothing here is a zero. An absent figure is absent, and Kaun will not render it as 0 —")
+    lines.push("Nothing here is a zero. An absent figure is absent, and Merailaka will not render it as 0 —")
     lines.push("that is the difference between \"not recorded\" and \"did nothing\".")
   } else {
-    lines.push("Components, not a score. Kaun publishes what Parliament records and does not compose it into a")
+    lines.push("Components, not a score. Merailaka publishes what Parliament records and does not compose it into a")
     lines.push("single ranking — attendance, questions and debates measure different things and a weighted")
     lines.push("average of them measures none of them.")
     lines.push("")
@@ -846,7 +846,7 @@ export function renderSeat({ c, cw, mp, former = [], affidavit, affidavitFiledBy
   if (projects.length === 0) {
     lines.push(`**No central projects loaded for ${c.state_name} yet.** MoSPI's Flash Report tracks every central`)
     lines.push("project of ₹150 crore or more and publishes monthly with a ~7–8 week lag; the first load is")
-    lines.push("pending, or this state has no projects in the latest report Kaun holds.")
+    lines.push("pending, or this state has no projects in the latest report Merailaka holds.")
   } else {
     lines.push(`The ${projects.length} project${projects.length === 1 ? "" : "s"} in ${c.state_name} furthest above` +
       ` sanctioned cost${reportMonth ? `, as of the ${formatMonth(reportMonth)} report` : ""}.`)
@@ -864,7 +864,7 @@ export function renderSeat({ c, cw, mp, former = [], affidavit, affidavitFiledBy
       )
     }
     lines.push("")
-    lines.push(`[All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](${trackerUrl}?state=${c.st_code})`)
+    lines.push(`[All central projects, ranked and filterable →](../projects.md) · [on merailaka.vercel.app →](${trackerUrl}?state=${c.st_code})`)
   }
   lines.push("")
 
@@ -916,10 +916,10 @@ export function renderProjects({ tracked, reportMonth, totalOngoing, staleRows, 
   lines.push("")
   lines.push("MoSPI's Flash Report tracks every central-sector project of **₹150 crore or more** — what it was")
   lines.push("sanctioned at, what it now costs, when it was meant to finish and when it now will. MoSPI")
-  lines.push("publishes the current month; Kaun keeps every month, so what follows is change over time rather")
+  lines.push("publishes the current month; Merailaka keeps every month, so what follows is change over time rather")
   lines.push("than a status snapshot.")
   lines.push("")
-  lines.push(`**[Open the interactive tracker on kaun.city →](${trackerUrl})** to sort, filter by state and open`)
+  lines.push(`**[Open the interactive tracker on merailaka.vercel.app →](${trackerUrl})** to sort, filter by state and open`)
   lines.push("any project's full revision history.")
   lines.push("")
   lines.push("---")
@@ -928,7 +928,7 @@ export function renderProjects({ tracked, reportMonth, totalOngoing, staleRows, 
   if (tracked.length === 0) {
     lines.push("## First monthly load pending")
     lines.push("")
-    lines.push("**Kaun holds no MoSPI Flash Report data yet.** The tables below are generated from")
+    lines.push("**Merailaka holds no MoSPI Flash Report data yet.** The tables below are generated from")
     lines.push("`in_central_projects` and `in_central_project_snapshots`; both are empty at the moment this page")
     lines.push("was generated, so there is nothing to rank.")
     lines.push("")
@@ -943,7 +943,7 @@ export function renderProjects({ tracked, reportMonth, totalOngoing, staleRows, 
       lines.push("    computed and this page cannot be more than a placeholder.")
       lines.push("")
     }
-    lines.push("Nothing here is a zero — an empty ranking is an empty ranking, and Kaun will not publish a")
+    lines.push("Nothing here is a zero — an empty ranking is an empty ranking, and Merailaka will not publish a")
     lines.push("\"top overruns\" table whose rows do not exist.")
     lines.push("")
     lines.push("---")
@@ -1040,7 +1040,7 @@ export function renderProjects({ tracked, reportMonth, totalOngoing, staleRows, 
       .sort((a, b) => b.months_unchanged - a.months_unchanged)
       .slice(0, TRACKER_ROWS)
     if (stalled.length === 0) {
-      lines.push("Kaun holds too few monthly reports to rank projects by how long they have sat still — with a")
+      lines.push("Merailaka holds too few monthly reports to rank projects by how long they have sat still — with a")
       lines.push("single month there is nothing to compare against. This table fills in from the second monthly")
       lines.push("load onward.")
     } else {
@@ -1069,7 +1069,7 @@ export function renderProjects({ tracked, reportMonth, totalOngoing, staleRows, 
   lines.push("## What changed in the latest report")
   lines.push("")
   if (changed.length === 0) {
-    lines.push("No project's cost or completion date moved between the previous report Kaun holds and this one —")
+    lines.push("No project's cost or completion date moved between the previous report Merailaka holds and this one —")
     lines.push("or this is the first report held, in which case there is nothing to diff against. Either way it is")
     lines.push("stated rather than left to be inferred from an empty table.")
   } else {

@@ -1,7 +1,7 @@
 /**
- * Kaun's India egress relay: the scheduled jobs that Indian government sites
+ * Merailaka's India egress relay: the scheduled jobs that Indian government sites
  * refuse from GitHub's runners (MoSPI PAIMANA, BBMP IFMS, Sakala) send those
- * requests through kaun.city in Mumbai instead.
+ * requests through merailaka.vercel.app in Mumbai instead.
  *
  * Run: node --test --experimental-strip-types tests/egress.test.mjs
  */
@@ -76,20 +76,20 @@ async function withEnv(env, fetchImpl, run) {
   }
 }
 
-const RELAY = { KAUN_EGRESS_URL: "https://kaun.city/api/egress", KAUN_EGRESS_SECRET: "s3cret" }
+const RELAY = { KAUN_EGRESS_URL: "https://merailaka.vercel.app/api/egress", KAUN_EGRESS_SECRET: "s3cret" }
 
-test("relayed hosts go through kaun.city with the secret; everything else is a plain fetch", async () => {
+test("relayed hosts go through merailaka.vercel.app with the secret; everything else is a plain fetch", async () => {
   const calls = []
   await withEnv(RELAY, async (url, init = {}) => {
     calls.push({ url: String(url), init })
     return new Response("ok")
   }, async () => {
-    await egressFetch("https://paimana-proj.mospi.gov.in/", { headers: { "User-Agent": "KaunBot" } })
+    await egressFetch("https://paimana-proj.mospi.gov.in/", { headers: { "User-Agent": "MerailakaBot" } })
     await egressFetch("https://kppp.karnataka.gov.in/api", { method: "POST", body: "{}" })
   })
-  assert.equal(calls[0].url, "https://kaun.city/api/egress?url=https%3A%2F%2Fpaimana-proj.mospi.gov.in%2F")
+  assert.equal(calls[0].url, "https://merailaka.vercel.app/api/egress?url=https%3A%2F%2Fpaimana-proj.mospi.gov.in%2F")
   assert.equal(new Headers(calls[0].init.headers).get(EGRESS_SECRET_HEADER), "s3cret")
-  assert.equal(new Headers(calls[0].init.headers).get("user-agent"), "KaunBot")
+  assert.equal(new Headers(calls[0].init.headers).get("user-agent"), "MerailakaBot")
   assert.equal(calls[1].url, "https://kppp.karnataka.gov.in/api", "KPPP works from GitHub; it isn't relayed")
 })
 
@@ -144,7 +144,7 @@ test("the three jobs send their requests through the relay", () => {
   }
   for (const workflow of ["refresh-ifms", "refresh-india-mospi", "refresh-sakala"]) {
     const yml = read(`.github/upstream-workflows/${workflow}.yml`)
-    assert.match(yml, /KAUN_EGRESS_URL: https:\/\/kaun\.city\/api\/egress/, workflow)
+    assert.match(yml, /KAUN_EGRESS_URL: https:\/\/merailaka\.vercel\.app\/api\/egress/, workflow)
     assert.match(yml, /KAUN_EGRESS_SECRET: \$\{\{ secrets\.CRON_SECRET \}\}/, workflow)
   }
   assert.match(read(".github/upstream-workflows/refresh-sakala.yml"), /schedule:\s*\n\s*#[^\n]*\n\s*- cron: '30 6 4 \* \*'/, "Sakala runs monthly again")

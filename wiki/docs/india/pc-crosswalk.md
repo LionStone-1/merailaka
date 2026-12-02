@@ -5,7 +5,7 @@
     each Lok Sabha constituency** — all 543 seats, 4,122 AC links, parsed from
     the delimitation order **in force for each state** (the 2008 Order, plus
     Assam's 2023 and J&K's 2022 orders that supersede it), then verified against
-    independent geometry. Kaun derives and maintains it.
+    independent geometry. Merailaka derives and maintains it.
 
 ## Why it matters
 
@@ -89,7 +89,7 @@ order's text is the fixed point and the polygon set is the stale side.
 
 `pc_no` restarts at 1 in every state, so the canonical key is
 `pc_code = <st_code>-<pc_no>` (and `ac_code = <st_code>-<ac_no>`), shared with
-the Kaun India schema. `st_code` is the state code the DataMeet geo files carry.
+the Merailaka India schema. `st_code` is the state code the DataMeet geo files carry.
 
 ## Download
 
@@ -106,14 +106,14 @@ compact string in the CSV, `acs` as a structured array in the JSON.
 
 This is a **living dataset**. If you can show a mapping is wrong — citing the PC
 and AC numbers and a source, ideally a gazette or ECI notification — open an
-issue at [github.com/kaun-city/kaun](https://github.com/kaun-city/kaun) with the
+issue at [github.com/LionStone-1/merailaka](https://github.com/LionStone-1/merailaka) with the
 label **`pc-crosswalk`**. Accepted corrections bump the `version` and are logged.
 
 ## Provenance & licence
 
-Derived by Kaun from a Government of India publication and public open data.
+Derived by Merailaka from a Government of India publication and public open data.
 Crosswalk released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/),
 consistent with the rest of this wiki. Reproducible — see
 `scripts/india/build-pc-crosswalk.mjs` and the full
-[METHODOLOGY](https://github.com/kaun-city/kaun/blob/master/data/pc-crosswalk/METHODOLOGY.md)
+[METHODOLOGY](https://github.com/LionStone-1/merailaka/blob/main/data/pc-crosswalk/METHODOLOGY.md)
 in the repo.

@@ -10,7 +10,7 @@
 
 **Record reviewed:** 16 September 2026
 
-[Open the interactive project record on Kaun](https://bengaluru.kaun.city/bengaluru/projects/ejipura-kendriya-sadan-flyover)
+[Open the interactive project record on Merailaka](https://bengaluru.merailaka.vercel.app/bengaluru/projects/ejipura-kendriya-sadan-flyover)
 
 ## Summary
 
@@ -67,7 +67,7 @@ These are appropriate subjects for a records-based RTI request to the responsibl
 
 ## Affected current wards
 
-Wards within 40 m of the flyover as mapped in OpenStreetMap (checked 17 September 2026). Kaun derived this list; the agency does not publish one.
+Wards within 40 m of the flyover as mapped in OpenStreetMap (checked 17 September 2026). Merailaka derived this list; the agency does not publish one.
 
 - Agaram · Central Ward 24
 - A Adugodi · South Ward 24
@@ -98,4 +98,4 @@ Wards within 40 m of the flyover as mapped in OpenStreetMap (checked 17 Septembe
 [publictv-november-target-2026]: https://english.publictv.in/ejipura-flyover-to-finally-open-to-traffic-in-november/
 
 ---
-*Compiled from public sources on 16 September 2026 and maintained as an append-only Kaun civic project record. Absence from this record means "not found in the sources reviewed", not proof that a document does not exist.*
+*Compiled from public sources on 16 September 2026 and maintained as an append-only Merailaka civic project record. Absence from this record means "not found in the sources reviewed", not proof that a document does not exist.*

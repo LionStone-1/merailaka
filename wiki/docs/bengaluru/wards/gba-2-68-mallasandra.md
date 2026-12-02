@@ -2,7 +2,7 @@
 
 _Current GBA 369-ward delimitation · **Dasarahalli** assembly constituency_
 
-**[Open this ward on kaun.city →](https://bengaluru.kaun.city/?gba_corporation=2&gba_ward=68)**
+**[Open this ward on merailaka.vercel.app →](https://bengaluru.merailaka.vercel.app/?gba_corporation=2&gba_ward=68)**
 
 ## Current ward identity
 

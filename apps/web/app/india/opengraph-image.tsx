@@ -3,11 +3,11 @@
  *
  * Static by construction — no fetch, no database, nothing that can be slow or
  * absent — because this is the card that appears when someone shares
- * "kaun.city" itself, which is the most-shared URL the project has. The only
+ * "merailaka.vercel.app" itself, which is the most-shared URL the project has. The only
  * number on it is 543, which is a constitutional fact, not a query result.
  *
  * It also covers the post-cutover root: with NEXT_PUBLIC_INDIA_ROOT=1 the bare
- * domain rewrites to /india, so this is what kaun.city unfurls as.
+ * domain rewrites to /india, so this is what merailaka.vercel.app unfurls as.
  */
 import { ImageResponse } from "next/og"
 import { OgFrame, OG_CARD, OG_INK, ogInk } from "@/components/india/OgFrame"

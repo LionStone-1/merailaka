@@ -5,7 +5,7 @@ import test from "node:test"
 import { fileURLToPath } from "node:url"
 
 /**
- * One visual language for kaun.city. Every UI file uses the Signal on Paper
+ * One visual language for merailaka.vercel.app. Every UI file uses the Signal on Paper
  * tokens from apps/web/lib/design-tokens.ts; nothing may fall back to the old
  * dark theme, and globals.css may not repaint dark classes after the fact.
  */

@@ -24,11 +24,11 @@ const reply = (res, status, body) => {
   res.writeHead(status, { "Content-Type": "application/json", "Cache-Control": "no-store" })
   res.end(JSON.stringify(body))
 }
-const html = () => `<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect Kaun Alerts</title>
+const html = () => `<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect Merailaka Alerts</title>
 <style>body{font:17px system-ui;background:#f2ede4;color:#24221f;max-width:610px;margin:55px auto;padding:24px}h1{font-size:30px}button,input{font:inherit;padding:13px;border:1px solid #aaa;border-radius:6px}input{width:95%;margin:10px 0}button{background:#263c31;color:white;cursor:pointer}a{color:#24573b}#result{padding:16px 0;white-space:pre-wrap}.muted{color:#666;font-size:14px}</style>
-<h1>Connect Kaun Alerts</h1><p>This is the one-time setup. Your token will be saved as a production Secret in the Kaun project on Vercel.</p>
+<h1>Connect Merailaka Alerts</h1><p>This is the one-time setup. Your token will be saved as a production Secret in the Merailaka project on Vercel.</p>
 <p><b>1.</b> <button id="login">Sign in to Vercel</button> <a id="verify" target="_blank" hidden>Finish sign-in</a><span id="auth"></span></p>
-<p><b>2.</b> Open <a href="https://t.me/kaun_city_traffic_alerts_bot" target="_blank">Kaun Alerts</a> and send <b>/start</b> again.</p>
+<p><b>2.</b> Open <a href="https://t.me/kaun_city_traffic_alerts_bot" target="_blank">Merailaka Alerts</a> and send <b>/start</b> again.</p>
 <p><b>3.</b> In <a href="https://t.me/BotFather" target="_blank">BotFather</a>, send <b>/mybots</b>, select <b>@kaun_city_traffic_alerts_bot</b>, then <b>API Token</b>. Copy that token below.</p>
 <form id="form"><label for="token">Bot token</label><input id="token" type="password" autocomplete="off" required placeholder="Paste the BotFather token here"><button id="save">Connect Telegram and save to Vercel</button></form>
 <p class="muted">The chat ID is found automatically. The token is never shown in this chat or saved to a local file. Page views are counts of page loads, without visitor IDs.</p><div id="result" role="status"></div>
@@ -78,13 +78,13 @@ const server = http.createServer(async (req, res) => {
     const updates = await telegram("getUpdates", { timeout: 0 })
     const chats = [...new Map(updates.filter(u => u.message?.chat.type === "private" && u.message.text === "/start")
       .map(u => [u.message.chat.id, u.message.chat])).values()]
-    if (chats.length !== 1) return reply(res, 400, { message: chats.length ? "More than one private chat was found. Ask Codex to help select yours; no credentials are needed in chat." : "Send /start to Kaun Alerts now, then click Connect again." })
+    if (chats.length !== 1) return reply(res, 400, { message: chats.length ? "More than one private chat was found. Ask Codex to help select yours; no credentials are needed in chat." : "Send /start to Merailaka Alerts now, then click Connect again." })
     const chatId = String(chats[0].id)
     for (const [key, value] of [["TELEGRAM_BOT_TOKEN", token], ["TELEGRAM_CHAT_ID", chatId]]) {
       const saved = await cli(["env", "add", key, "production", "--scope", "kaun", "--project", "kaun", "--sensitive", "--force", "--yes"], `${value}\n`)
-      if (!saved) throw new Error(`Vercel could not save ${key}. Check that the signed-in account has access to Kaun, then retry.`)
+      if (!saved) throw new Error(`Vercel could not save ${key}. Check that the signed-in account has access to Merailaka, then retry.`)
     }
-    await telegram("sendMessage", { chat_id: chatId, text: "✅ Kaun Alerts connected. Your Telegram settings have been saved to Vercel. Daily traffic updates and submission alerts start once the new production deployment is active.", disable_web_page_preview: true })
+    await telegram("sendMessage", { chat_id: chatId, text: "✅ Merailaka Alerts connected. Your Telegram settings have been saved to Vercel. Daily traffic updates and submission alerts start once the new production deployment is active.", disable_web_page_preview: true })
     return reply(res, 200, { ok: true, message: "Connected ✓ A test message has been sent to your Telegram. Both production secrets are saved. Tell Codex 'connected' so it can finish the production delivery check." })
   } catch (error) {
     // Only our own fixed messages are safe to show. Never echo fetch/CLI errors.

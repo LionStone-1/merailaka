@@ -1,10 +1,10 @@
 /**
- * egressFetch — fetch() for the scheduled data jobs, routed through Kaun's
+ * egressFetch — fetch() for the scheduled data jobs, routed through Merailaka's
  * India egress relay (apps/web/app/api/egress) for the government hosts that
  * refuse GitHub's runners (apps/web/lib/egress.mjs lists them and says why).
  *
  * With KAUN_EGRESS_URL and KAUN_EGRESS_SECRET set (the workflows set them to
- * https://kaun.city/api/egress and CRON_SECRET), requests to those hosts go
+ * https://merailaka.vercel.app/api/egress and CRON_SECRET), requests to those hosts go
  * through the relay; everything else, and every request when the variables
  * are unset (a developer's own machine in India), is a plain fetch.
  *

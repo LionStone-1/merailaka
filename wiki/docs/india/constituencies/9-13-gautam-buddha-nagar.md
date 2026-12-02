@@ -2,7 +2,7 @@
 
 _`9-13` · गौतम बुद्ध नगर · General seat · 5 assembly segments_
 
-**[Open Gautam Buddha Nagar on kaun.city →](https://kaun.city/india/c/9-13)** for the interactive view — the seat
+**[Open Gautam Buddha Nagar on merailaka.vercel.app →](https://merailaka.vercel.app/india/c/9-13)** for the interactive view — the seat
 on the national map, the choropleth layers (declared cases, MPLADS utilization, attendance) and
 side-by-side comparison against any other seat.
 
@@ -12,7 +12,7 @@ side-by-side comparison against any other seat.
 
 | Field | Value |
 |---|---|
-| Kaun seat key | `9-13` |
+| Merailaka seat key | `9-13` |
 | State / UT | Uttar Pradesh |
 | Seat number within the state | 13 |
 | Reservation | General (source: `2008-delimitation-order-table-b`) |
@@ -23,7 +23,7 @@ side-by-side comparison against any other seat.
 | Crosswalk verification | verified |
 | Boundary source | `datameet` |
 
-_Reservation is shown only when it comes from the Delimitation Order. Kaun does not repeat the
+_Reservation is shown only when it comes from the Delimitation Order. Merailaka does not repeat the
 SC/ST flags published in boundary files and roster APIs, because both were checked and both
 undercount ST seats._
 
@@ -69,7 +69,7 @@ geometry disagree the order's text is the fixed point — the published AC bound
 
 ## Declared record
 
-From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Kaun
+From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Merailaka
 reproduces the declaration, it does not verify it.
 
 | Declared | Value |
@@ -89,7 +89,7 @@ reproduces the declaration, it does not verify it.
 
 ## In Parliament
 
-Components, not a score. Kaun publishes what Parliament records and does not compose it into a
+Components, not a score. Merailaka publishes what Parliament records and does not compose it into a
 single ranking — attendance, questions and debates measure different things and a weighted
 average of them measures none of them.
 
@@ -121,20 +121,20 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 ## Central projects in Uttar Pradesh
 
-MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
+MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Merailaka does not guess one from a project's name.
 
 The 6 projects in Uttar Pradesh furthest above sanctioned cost, as of the Sep 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
-| [Madhya Ganga canal Phase-II](https://kaun.city/india/projects/701408) | Department of Water Resources, River Development & GR | ₹1,061 Cr | ₹4,417 Cr | +₹3,357 Cr | 72 months later | 82% |
-| [Raising of speed to 160 kmph/200 kmph on existing New Delhi-Howrah route incl. Kanpur-Lucknow - A mission to achieve a travel time of 12 hours between Delhi & Howrah](https://kaun.city/india/projects/705794) | Ministry of Railways | ₹6,685 Cr | ₹8,766 Cr | +₹2,081 Cr | — | 9% |
-| [Janghai - Pratapgarh - Amethi 87 km](https://kaun.city/india/projects/705588) | Ministry of Railways | ₹722 Cr | ₹1,529 Cr | +₹807 Cr | 12 months later | 95% |
-| [Construction of 4/6 lane Highway of Southern Bareilly Bypass, starting at Ch. 237000 of NH 530 near Jhumka chauraha, Dhantiya village and ending at Ch. 267000 of NH 30 near Invertis University including Trumpet Interchange](https://kaun.city/india/projects/618869) | Ministry of Road Transport & Highways | ₹1,122 Cr | ₹1,870 Cr | +₹748 Cr | on original schedule | 16% |
-| [Anand Nagar - Ghughuli via Maharajganj 53.37 km](https://kaun.city/india/projects/617252) | Ministry of Railways | ₹958 Cr | ₹1,501 Cr | +₹543 Cr | unchanged 0 months | 14% |
-| [4L Behsuma at Km 39.250 Ex. Km 39240 To Bijnor at Km 78.810 Ex. Km 86590 Design Length 39.560 Km of NH-119 Pkg-II](https://kaun.city/india/projects/618923) | Ministry of Road Transport & Highways | ₹2,158 Cr | ₹2,553 Cr | +₹395 Cr | 10 months later | 70% |
+| [Madhya Ganga canal Phase-II](https://merailaka.vercel.app/india/projects/701408) | Department of Water Resources, River Development & GR | ₹1,061 Cr | ₹4,417 Cr | +₹3,357 Cr | 72 months later | 82% |
+| [Raising of speed to 160 kmph/200 kmph on existing New Delhi-Howrah route incl. Kanpur-Lucknow - A mission to achieve a travel time of 12 hours between Delhi & Howrah](https://merailaka.vercel.app/india/projects/705794) | Ministry of Railways | ₹6,685 Cr | ₹8,766 Cr | +₹2,081 Cr | — | 9% |
+| [Janghai - Pratapgarh - Amethi 87 km](https://merailaka.vercel.app/india/projects/705588) | Ministry of Railways | ₹722 Cr | ₹1,529 Cr | +₹807 Cr | 12 months later | 95% |
+| [Construction of 4/6 lane Highway of Southern Bareilly Bypass, starting at Ch. 237000 of NH 530 near Jhumka chauraha, Dhantiya village and ending at Ch. 267000 of NH 30 near Invertis University including Trumpet Interchange](https://merailaka.vercel.app/india/projects/618869) | Ministry of Road Transport & Highways | ₹1,122 Cr | ₹1,870 Cr | +₹748 Cr | on original schedule | 16% |
+| [Anand Nagar - Ghughuli via Maharajganj 53.37 km](https://merailaka.vercel.app/india/projects/617252) | Ministry of Railways | ₹958 Cr | ₹1,501 Cr | +₹543 Cr | unchanged 0 months | 14% |
+| [4L Behsuma at Km 39.250 Ex. Km 39240 To Bijnor at Km 78.810 Ex. Km 86590 Design Length 39.560 Km of NH-119 Pkg-II](https://merailaka.vercel.app/india/projects/618923) | Ministry of Road Transport & Highways | ₹2,158 Cr | ₹2,553 Cr | +₹395 Cr | 10 months later | 70% |
 
-[All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=9)
+[All central projects, ranked and filterable →](../projects.md) · [on merailaka.vercel.app →](https://merailaka.vercel.app/india/projects?state=9)
 
 ---
 
@@ -143,11 +143,11 @@ The 6 projects in Uttar Pradesh furthest above sanctioned cost, as of the Sep 20
 | Dataset | Publisher | Notes |
 |---|---|---|
 | Seat identity and boundaries (543) | [DataMeet + shijithpk 2024 supplement](https://github.com/datameet/maps/tree/master/parliamentary-constituencies) | 2008 delimitation, with the 2022 J&K and 2023 Assam orders applied. Assam, J&K and Ladakh outlines were re-georeferenced from ECI press-note PDFs and are not survey-grade. |
-| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Kaun, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
+| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Merailaka, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
 | MP roster — 18th Lok Sabha | [sansad.in (Lok Sabha Secretariat)](https://sansad.in) | sansad.in publishes constituency names with no seat number. Names resolve to a `pc_code` through an alias table and exact normalized matching only — never by similarity. |
-| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Kaun reproduces the declaration; it does not verify it. |
+| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Merailaka reproduces the declaration; it does not verify it. |
 | Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/LionStone-1/merailaka/blob/main/scripts/generate-wiki/india-index.mjs), reading the merailaka.vercel.app Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/LionStone-1/merailaka/issues/new) with the seat code and the correction._

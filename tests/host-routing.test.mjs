@@ -2,7 +2,7 @@
  * Unit tests for apps/web/lib/host-routing.ts.
  *
  * These matter more than most tests in this repo, because the module decides
- * whether kaun.city's existing URLs keep working. Two properties are asserted
+ * whether merailaka.vercel.app's existing URLs keep working. Two properties are asserted
  * exhaustively rather than by example:
  *
  *   1. /api/* is never rewritten or redirected — on any host, in any mode.
@@ -25,7 +25,7 @@ import {
 const base = { search: "", indiaRoot: false, allowHostOverride: false }
 const ctx = (over) => resolveSurface({ ...base, ...over })
 
-const HOSTS = ["kaun.city", "www.kaun.city", "bengaluru.kaun.city", "localhost:3000", "bengaluru.localhost:3000"]
+const HOSTS = ["merailaka.vercel.app", "www.merailaka.vercel.app", "bengaluru.merailaka.vercel.app", "localhost:3000", "bengaluru.localhost:3000"]
 const MODES = [false, true]
 
 test("the temporary public default is Bengaluru", () => {
@@ -76,16 +76,16 @@ test("Next internals and static assets are never touched", () => {
 test("with the cutover flag off, the root domain is completely unchanged", () => {
   const paths = ["/", "/how-it-works", "/data", "/status", "/admin", "/anything"]
   for (const pathname of paths) {
-    assert.equal(ctx({ host: "kaun.city", pathname }).action, "pass", pathname)
+    assert.equal(ctx({ host: "merailaka.vercel.app", pathname }).action, "pass", pathname)
   }
-  assert.equal(ctx({ host: "kaun.city", pathname: "/", search: "?ward=42" }).action, "pass")
-  assert.equal(ctx({ host: "kaun.city", pathname: "/", search: "?report=118" }).action, "pass")
+  assert.equal(ctx({ host: "merailaka.vercel.app", pathname: "/", search: "?ward=42" }).action, "pass")
+  assert.equal(ctx({ host: "merailaka.vercel.app", pathname: "/", search: "?report=118" }).action, "pass")
 })
 
 test("with the flag off, the India surface is still reachable at /india", () => {
-  assert.equal(ctx({ host: "kaun.city", pathname: "/india" }).action, "pass")
-  assert.equal(ctx({ host: "kaun.city", pathname: "/india/c/29-25" }).action, "pass")
-  assert.equal(ctx({ host: "kaun.city", pathname: "/india/projects" }).action, "pass")
+  assert.equal(ctx({ host: "merailaka.vercel.app", pathname: "/india" }).action, "pass")
+  assert.equal(ctx({ host: "merailaka.vercel.app", pathname: "/india/c/29-25" }).action, "pass")
+  assert.equal(ctx({ host: "merailaka.vercel.app", pathname: "/india/projects" }).action, "pass")
 })
 
 // ---------------------------------------------------------------------------
@@ -93,7 +93,7 @@ test("with the flag off, the India surface is still reachable at /india", () => 
 // ---------------------------------------------------------------------------
 
 test("root serves the India map once the flag is on", () => {
-  const d = ctx({ host: "kaun.city", pathname: "/", indiaRoot: true })
+  const d = ctx({ host: "merailaka.vercel.app", pathname: "/", indiaRoot: true })
   assert.equal(d.action, "rewrite")
   assert.equal(d.path, "/india")
 })
@@ -104,7 +104,7 @@ test("pretty national paths rewrite under /india", () => {
     ["/projects", "/india/projects"],
     ["/projects/702635", "/india/projects/702635"],
   ]) {
-    const d = ctx({ host: "kaun.city", pathname: from, indiaRoot: true })
+    const d = ctx({ host: "merailaka.vercel.app", pathname: from, indiaRoot: true })
     assert.equal(d.action, "rewrite", from)
     assert.equal(d.path, to)
   }
@@ -112,51 +112,51 @@ test("pretty national paths rewrite under /india", () => {
 
 test("/india/* keeps working after the cutover, so no internal link can die", () => {
   for (const p of ["/india", "/india/c/29-25", "/india/projects", "/india/projects/702635"]) {
-    assert.equal(ctx({ host: "kaun.city", pathname: p, indiaRoot: true }).action, "pass", p)
+    assert.equal(ctx({ host: "merailaka.vercel.app", pathname: p, indiaRoot: true }).action, "pass", p)
   }
 })
 
 test("every viral city deep link 308s to the city subdomain, query intact", () => {
   for (const param of CITY_UI_PARAMS) {
     const search = `?${param}=42`
-    const d = ctx({ host: "kaun.city", pathname: "/", search, indiaRoot: true })
+    const d = ctx({ host: "merailaka.vercel.app", pathname: "/", search, indiaRoot: true })
     assert.equal(d.action, "redirect", param)
     assert.equal(d.status, 308)
-    assert.equal(d.url, `https://${LEGACY_CITY_ID}.kaun.city/${search}`)
+    assert.equal(d.url, `https://${LEGACY_CITY_ID}.merailaka.vercel.app/${search}`)
   }
 })
 
 test("a current GBA share keeps its corporation-qualified ward identity through the cutover", () => {
   const d = ctx({
-    host: "kaun.city",
+    host: "merailaka.vercel.app",
     pathname: "/",
     search: "?gba_corporation=1&gba_ward=25",
     indiaRoot: true,
   })
   assert.equal(d.action, "redirect")
-  assert.equal(d.url, "https://bengaluru.kaun.city/?gba_corporation=1&gba_ward=25")
+  assert.equal(d.url, "https://bengaluru.merailaka.vercel.app/?gba_corporation=1&gba_ward=25")
 })
 
 test("a bare root with no city params is the India map, not a redirect", () => {
-  assert.equal(ctx({ host: "kaun.city", pathname: "/", indiaRoot: true }).action, "rewrite")
+  assert.equal(ctx({ host: "merailaka.vercel.app", pathname: "/", indiaRoot: true }).action, "rewrite")
 })
 
 test("city UI pages 308 to the city subdomain", () => {
   for (const pathname of CITY_UI_PATHS) {
-    const d = ctx({ host: "kaun.city", pathname, indiaRoot: true })
+    const d = ctx({ host: "merailaka.vercel.app", pathname, indiaRoot: true })
     assert.equal(d.action, "redirect", pathname)
-    assert.equal(d.url, `https://${LEGACY_CITY_ID}.kaun.city${pathname}`)
+    assert.equal(d.url, `https://${LEGACY_CITY_ID}.merailaka.vercel.app${pathname}`)
   }
 })
 
 test("/status stays on the root domain — it covers the whole platform", () => {
-  assert.equal(ctx({ host: "kaun.city", pathname: "/status", indiaRoot: true }).action, "pass")
+  assert.equal(ctx({ host: "merailaka.vercel.app", pathname: "/status", indiaRoot: true }).action, "pass")
 })
 
 test("www is treated as the root domain and redirects to the bare city host", () => {
-  const d = ctx({ host: "www.kaun.city", pathname: "/", search: "?ward=7", indiaRoot: true })
+  const d = ctx({ host: "www.merailaka.vercel.app", pathname: "/", search: "?ward=7", indiaRoot: true })
   assert.equal(d.action, "redirect")
-  assert.equal(d.url, "https://bengaluru.kaun.city/?ward=7")
+  assert.equal(d.url, "https://bengaluru.merailaka.vercel.app/?ward=7")
 })
 
 // ---------------------------------------------------------------------------
@@ -164,14 +164,14 @@ test("www is treated as the root domain and redirects to the bare city host", ()
 // ---------------------------------------------------------------------------
 
 test("a city subdomain injects its own ?city= so the existing UI needs no change", () => {
-  const d = ctx({ host: "bengaluru.kaun.city", pathname: "/" })
+  const d = ctx({ host: "bengaluru.merailaka.vercel.app", pathname: "/" })
   assert.equal(d.action, "rewrite")
   assert.equal(d.path, "/")
   assert.equal(d.search, "?city=bengaluru")
 })
 
 test("a city subdomain preserves the visitor's own query params", () => {
-  const d = ctx({ host: "bengaluru.kaun.city", pathname: "/", search: "?ward=42&layer=potholes" })
+  const d = ctx({ host: "bengaluru.merailaka.vercel.app", pathname: "/", search: "?ward=42&layer=potholes" })
   assert.equal(d.action, "rewrite")
   const params = new URLSearchParams(d.search)
   assert.equal(params.get("ward"), "42")
@@ -180,19 +180,19 @@ test("a city subdomain preserves the visitor's own query params", () => {
 })
 
 test("a city subdomain does not rewrite twice when ?city= is already right", () => {
-  assert.equal(ctx({ host: "bengaluru.kaun.city", pathname: "/", search: "?city=bengaluru" }).action, "pass")
+  assert.equal(ctx({ host: "bengaluru.merailaka.vercel.app", pathname: "/", search: "?city=bengaluru" }).action, "pass")
 })
 
 test("city subdomain pages other than / pass through untouched", () => {
   for (const p of ["/data", "/how-it-works", "/status", "/admin"]) {
-    assert.equal(ctx({ host: "bengaluru.kaun.city", pathname: p }).action, "pass", p)
+    assert.equal(ctx({ host: "bengaluru.merailaka.vercel.app", pathname: p }).action, "pass", p)
   }
 })
 
 test("a stray /india link on a city host goes to the root domain", () => {
-  const d = ctx({ host: "bengaluru.kaun.city", pathname: "/india/c/29-25" })
+  const d = ctx({ host: "bengaluru.merailaka.vercel.app", pathname: "/india/c/29-25" })
   assert.equal(d.action, "redirect")
-  assert.equal(d.url, "https://kaun.city/india/c/29-25")
+  assert.equal(d.url, "https://merailaka.vercel.app/india/c/29-25")
 })
 
 test("city routing works on *.localhost with http and the port kept", () => {
@@ -208,16 +208,16 @@ test("city routing works on *.localhost with http and the port kept", () => {
 // ---------------------------------------------------------------------------
 
 test("cityFromHost only matches configured city subdomains", () => {
-  assert.equal(cityFromHost("kaun.city"), null)
-  assert.equal(cityFromHost("www.kaun.city"), null)
-  assert.equal(cityFromHost("hyderabad.kaun.city"), null, "not configured until DNS exists")
+  assert.equal(cityFromHost("merailaka.vercel.app"), null)
+  assert.equal(cityFromHost("www.merailaka.vercel.app"), null)
+  assert.equal(cityFromHost("hyderabad.merailaka.vercel.app"), null, "not configured until DNS exists")
   assert.equal(cityFromHost("BENGALURU.KAUN.CITY"), "bengaluru")
   assert.equal(cityFromHost("kaun-git-branch.vercel.app"), null)
 })
 
 test("rootDomain strips www and keeps the port", () => {
-  assert.equal(rootDomain("kaun.city"), "kaun.city")
-  assert.equal(rootDomain("www.kaun.city"), "kaun.city")
+  assert.equal(rootDomain("merailaka.vercel.app"), "merailaka.vercel.app")
+  assert.equal(rootDomain("www.merailaka.vercel.app"), "merailaka.vercel.app")
   assert.equal(rootDomain("localhost:3000"), "localhost:3000")
 })
 
@@ -246,7 +246,7 @@ test("with no Host header at all, links resolve for production", () => {
 })
 
 test("cityUrl uses http only for localhost", () => {
-  assert.equal(cityUrl("kaun.city", "/", "?ward=1"), "https://bengaluru.kaun.city/?ward=1")
+  assert.equal(cityUrl("merailaka.vercel.app", "/", "?ward=1"), "https://bengaluru.merailaka.vercel.app/?ward=1")
   assert.equal(cityUrl("localhost:3000", "/", ""), "http://bengaluru.localhost:3000/")
 })
 
@@ -286,7 +286,7 @@ test("the switcher always offers the same two surfaces in the same order (Data h
 })
 
 test("before the cutover, the root domain's switcher is entirely relative", () => {
-  for (const host of ["kaun.city", "www.kaun.city", "localhost:3000"]) {
+  for (const host of ["merailaka.vercel.app", "www.merailaka.vercel.app", "localhost:3000"]) {
     const l = linksOf(host, false)
     assert.equal(l.india, "/india", host)
     assert.equal(l.city, "/", `${host}: the root IS the city UI until the flag flips`)
@@ -294,19 +294,19 @@ test("before the cutover, the root domain's switcher is entirely relative", () =
 })
 
 test("after the cutover, the root domain's switcher sends the city to its subdomain", () => {
-  const l = linksOf("kaun.city", true)
+  const l = linksOf("merailaka.vercel.app", true)
   assert.equal(l.india, "/", "the root is the national layer now")
-  assert.equal(l.city, `https://${LEGACY_CITY_ID}.kaun.city/`)
+  assert.equal(l.city, `https://${LEGACY_CITY_ID}.merailaka.vercel.app/`)
   // www is the root domain wearing a hat: strip it, never link to www.bengaluru.
-  assert.equal(linksOf("www.kaun.city", true).city, `https://${LEGACY_CITY_ID}.kaun.city/`)
+  assert.equal(linksOf("www.merailaka.vercel.app", true).city, `https://${LEGACY_CITY_ID}.merailaka.vercel.app/`)
 })
 
 test("on a city subdomain the national entry is an absolute link home, in both modes", () => {
-  assert.equal(linksOf("bengaluru.kaun.city", false).india, "https://kaun.city/india")
-  assert.equal(linksOf("bengaluru.kaun.city", true).india, "https://kaun.city/")
+  assert.equal(linksOf("bengaluru.merailaka.vercel.app", false).india, "https://merailaka.vercel.app/india")
+  assert.equal(linksOf("bengaluru.merailaka.vercel.app", true).india, "https://merailaka.vercel.app/")
   // …and the city entry stays put, because you are already on it.
   for (const indiaRoot of MODES) {
-    assert.equal(linksOf("bengaluru.kaun.city", indiaRoot).city, "/", `indiaRoot=${indiaRoot}`)
+    assert.equal(linksOf("bengaluru.merailaka.vercel.app", indiaRoot).city, "/", `indiaRoot=${indiaRoot}`)
   }
 })
 
@@ -320,7 +320,7 @@ test("localhost keeps http and its port, so the switcher works in dev", () => {
 })
 
 test("BEFORE THE CUTOVER, NO LINK NAMES A HOST THAT MAY NOT RESOLVE YET", () => {
-  // This is what makes the switcher mergeable while bengaluru.kaun.city is
+  // This is what makes the switcher mergeable while bengaluru.merailaka.vercel.app is
   // still a pending DNS record. The only absolute non-wiki URL allowed is the
   // one back to the root domain — and it is only ever rendered on a request
   // that arrived on the city subdomain, which proves that record exists.
@@ -333,7 +333,7 @@ test("BEFORE THE CUTOVER, NO LINK NAMES A HOST THAT MAY NOT RESOLVE YET", () => 
     }
   }
   // And a root-domain visitor is given nothing absolute at all.
-  for (const host of ["kaun.city", "www.kaun.city", "localhost:3000"]) {
+  for (const host of ["merailaka.vercel.app", "www.merailaka.vercel.app", "localhost:3000"]) {
     for (const { id, href, external } of surfaceLinks(host, false)) {
       if (id === "data") continue
       assert.equal(external, false, `${id} on ${host} left the origin: ${href}`)

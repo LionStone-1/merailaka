@@ -69,7 +69,7 @@ export async function GET(req: Request) {
   for (const feed of RSS_FEEDS) {
     try {
       const res = await fetch(feed.url, {
-        headers: { "User-Agent": "kaun-civic/1.0 (civic-transparency-project)" },
+        headers: { "User-Agent": "merailaka-civic/1.0 (civic-transparency-project)" },
         signal: AbortSignal.timeout(10000),
       })
       if (!res.ok) { errors.push(`${feed.name}: HTTP ${res.status}`); continue }

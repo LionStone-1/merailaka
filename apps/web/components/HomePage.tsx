@@ -50,7 +50,7 @@ export function locationProblemCopy(problem: LocationProblem): string {
 const MapView = dynamic(() => import("@/components/MapView"), { ssr: false })
 
 const CITY_REQUEST_URL =
-  "https://github.com/kaun-city/kaun/issues/new?template=city-request.yml&labels=city-request"
+  "https://github.com/LionStone-1/merailaka/issues/new?template=city-request.yml&labels=city-request"
 
 function OutOfBoundsCard({ onClose }: { onClose: () => void }) {
   return (
@@ -251,7 +251,7 @@ function wardUrlSearch(
 /**
  * @param host  Request Host header, threaded down from app/page.tsx so the
  *              cross-surface links are correct on the city subdomain and in
- *              local dev. Empty is safe: links then resolve for kaun.city.
+ *              local dev. Empty is safe: links then resolve for merailaka.vercel.app.
  */
 export default function HomePage({ host = "" }: { host?: string }) {
   const searchParams = useSearchParams()

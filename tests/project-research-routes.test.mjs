@@ -201,7 +201,7 @@ test("a live search spends one token from the per-IP and site-wide daily buckets
     { kind: "fixed", tokens: 5, window: "1 d" },
     { kind: "fixed", tokens: 200, window: "1 d" },
   ])
-  // Research no longer spends Ask Kaun's per-minute AI bucket.
+  // Research no longer spends Ask Merailaka's per-minute AI bucket.
   assert.equal(mocks.limiters.includes("kaun:ai"), false)
 })
 
@@ -298,7 +298,7 @@ test("cached answers are reused only for a near-identical question, and labelled
   mocks.supabase = op => op.table === "civic_project_research_cache" && op.action === "select"
     ? { data: [cachedRow("Has the contractor been blacklisted in any other state?")], error: null }
     : { data: [], error: null }
-  mocks.openaiResponse = openaiAnswer("The public record Kaun searched does not name the contractor for this corridor.")
+  mocks.openaiResponse = openaiAnswer("The public record Merailaka searched does not name the contractor for this corridor.")
   let response = await research.POST(post({ project_slug: SLUG, question: "Who is the contractor?" }))
   let body = await response.json()
   assert.equal(body.origin, "live_research")
@@ -515,11 +515,11 @@ test("rate-limited routes answer 503, not 500, on deployments without Upstash", 
   const factory = () => { made += 1; throw new Error("limiter must not be built without credentials") }
   try {
     process.env.NODE_ENV = "production"
-    const deployed = await enforceRateLimit(factory, new Request("https://example.test"), "Ask Kaun")
+    const deployed = await enforceRateLimit(factory, new Request("https://example.test"), "Ask Merailaka")
     assert.equal(deployed.status, 503)
     assert.match((await deployed.json()).error, /isn't available on this deployment/)
     process.env.NODE_ENV = "development"
-    assert.equal(await enforceRateLimit(factory, new Request("https://example.test"), "Ask Kaun"), null)
+    assert.equal(await enforceRateLimit(factory, new Request("https://example.test"), "Ask Merailaka"), null)
     assert.equal(made, 0)
   } finally {
     if (saved.url === undefined) delete process.env.UPSTASH_REDIS_REST_URL; else process.env.UPSTASH_REDIS_REST_URL = saved.url

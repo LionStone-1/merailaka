@@ -3,7 +3,7 @@
 // Usage: node scripts/generate-wiki/ward-index.mjs
 //
 // Reads the checked-in current GBA boundary and pulls historical ward data,
-// elected reps, top contractors, and top work orders from kaun.city APIs.
+// elected reps, top contractors, and top work orders from merailaka.vercel.app APIs.
 // It writes both systems without pretending they share ward identities:
 //   wiki/docs/bengaluru/wards/index.md
 //   wiki/docs/bengaluru/wards/gba-<corp>-<num>-<slug>.md (369 current wards)
@@ -12,7 +12,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from "node:fs"
 import { join } from "node:path"
 
-const API_BASE = process.env.KAUN_API_BASE ?? "https://kaun.city"
+const API_BASE = process.env.KAUN_API_BASE ?? "https://merailaka.vercel.app"
 const WARDS_DIR = "wiki/docs/bengaluru/wards"
 const INDEX_PATH = `${WARDS_DIR}/index.md`
 const CITY_WORK_ORDERS_PATH = "wiki/docs/bengaluru/work-orders.md"
@@ -78,7 +78,7 @@ function currentWardFilename(w) {
 }
 
 function currentWardUrl(w) {
-  return `https://bengaluru.kaun.city/?gba_corporation=${w.corporation_id}&gba_ward=${w.ward_no}`
+  return `https://bengaluru.merailaka.vercel.app/?gba_corporation=${w.corporation_id}&gba_ward=${w.ward_no}`
 }
 
 function fmtMla(rep) {
@@ -115,9 +115,9 @@ function renderIndex(currentWards, legacyWards, mlaByConstituency) {
   const lines = []
   lines.push("# Wards — Bengaluru")
   lines.push("")
-  lines.push(`_Auto-generated from [kaun.city](https://kaun.city) public APIs on ${TODAY}. Each ward links to its own page in this wiki, and also to the interactive kaun.city view._`)
+  lines.push(`_Auto-generated from [merailaka.vercel.app](https://merailaka.vercel.app) public APIs on ${TODAY}. Each ward links to its own page in this wiki, and also to the interactive merailaka.vercel.app view._`)
   lines.push("")
-  lines.push("The current published structure has **369 wards across five GBA city corporations**. Historical civic datasets remain keyed to the former 243-ward BBMP layer; Kaun keeps those records separate unless an evidenced spatial crosswalk exists. Bengaluru has been under administrator rule since September 2020, so corporator seats are vacant. A ⚠ marker means the MLA has declared pending criminal cases in their nomination affidavit (source: [MyNeta](https://myneta.info)).")
+  lines.push("The current published structure has **369 wards across five GBA city corporations**. Historical civic datasets remain keyed to the former 243-ward BBMP layer; Merailaka keeps those records separate unless an evidenced spatial crosswalk exists. Bengaluru has been under administrator rule since September 2020, so corporator seats are vacant. A ⚠ marker means the MLA has declared pending criminal cases in their nomination affidavit (source: [MyNeta](https://myneta.info)).")
   lines.push("")
   lines.push("---")
   lines.push("")
@@ -168,7 +168,7 @@ function renderIndex(currentWards, legacyWards, mlaByConstituency) {
   lines.push("")
   lines.push("## Missing or out of date?")
   lines.push("")
-  lines.push("Current ward identity is generated from Kaun's checked-in final GBA boundary dataset. Historical records come from the live Supabase-backed APIs at `kaun.city/api/data/*`. Please [open an issue](https://github.com/kaun-city/kaun/issues/new) with both the corporation and ward number for a current-boundary correction.")
+  lines.push("Current ward identity is generated from Merailaka's checked-in final GBA boundary dataset. Historical records come from the live Supabase-backed APIs at `merailaka.vercel.app/api/data/*`. Please [open an issue](https://github.com/LionStone-1/merailaka/issues/new) with both the corporation and ward number for a current-boundary correction.")
   lines.push("")
 
   return lines.join("\n")
@@ -180,7 +180,7 @@ function renderCurrentWardPage(w, mla, legacyWard, contractorsHere, workOrdersHe
   lines.push("")
   lines.push(`_Current GBA 369-ward delimitation · **${w.assembly_constituency ?? "—"}** assembly constituency_`)
   lines.push("")
-  lines.push(`**[Open this ward on kaun.city →](${currentWardUrl(w)})**`)
+  lines.push(`**[Open this ward on merailaka.vercel.app →](${currentWardUrl(w)})**`)
   lines.push("")
   lines.push("## Current ward identity")
   lines.push("")
@@ -204,7 +204,7 @@ function renderCurrentWardPage(w, mla, legacyWard, contractorsHere, workOrdersHe
   lines.push("## Historical data near this ward's published centre")
   lines.push("")
   if (!legacyWard) {
-    lines.push("Kaun could not resolve the published ward-centre point to the historical BBMP 243-ward layer. Historical spending and contractor records therefore remain unassigned here.")
+    lines.push("Merailaka could not resolve the published ward-centre point to the historical BBMP 243-ward layer. Historical spending and contractor records therefore remain unassigned here.")
   } else {
     lines.push(`The published centre point for this current ward falls inside **historical BBMP Ward ${legacyWard.ward_no} — ${legacyWard.ward_name}**. This is a location-based proxy, not a claim that the two ward boundaries are equivalent. [Open the historical ward page →](${wardFilename(legacyWard)})`)
     lines.push("")
@@ -234,7 +234,7 @@ function renderWardPage(w, mla, contractorsHere, workOrdersHere) {
   lines.push("")
   lines.push(`_Part of **${w.assembly_constituency ?? "—"}** assembly constituency · historical BBMP 243-ward delimitation_`)
   lines.push("")
-  lines.push(`**[Open Ward ${w.ward_no} on kaun.city →](https://kaun.city/?ward=${w.ward_no})** for the full interactive view — spending, amenities, water and air quality, grievance data, contractor profiles, and the Ward Grade (A–F) composite score.`)
+  lines.push(`**[Open Ward ${w.ward_no} on merailaka.vercel.app →](https://merailaka.vercel.app/?ward=${w.ward_no})** for the full interactive view — spending, amenities, water and air quality, grievance data, contractor profiles, and the Ward Grade (A–F) composite score.`)
   lines.push("")
   lines.push("---")
   lines.push("")
@@ -277,7 +277,7 @@ function renderWardPage(w, mla, contractorsHere, workOrdersHere) {
   lines.push("")
 
   if (contractorsHere.length === 0) {
-    lines.push("No contractor from the city-wide top 100 shows work orders in this ward. The [kaun.city interactive view](https://kaun.city/?ward=" + w.ward_no + ") includes the full contractor list from BBMP work orders, not only the top 100 by value.")
+    lines.push("No contractor from the city-wide top 100 shows work orders in this ward. The [merailaka.vercel.app interactive view](https://merailaka.vercel.app/?ward=" + w.ward_no + ") includes the full contractor list from BBMP work orders, not only the top 100 by value.")
   } else {
     lines.push(`${contractorsHere.length} contractor${contractorsHere.length === 1 ? "" : "s"} from the city-wide top 100 have ${contractorsHere.length === 1 ? "run" : "run"} contracts in this ward. Listed here by total city-wide value.`)
     lines.push("")
@@ -306,7 +306,7 @@ function renderWardPage(w, mla, contractorsHere, workOrdersHere) {
   lines.push("")
 
   if (workOrdersHere.length === 0) {
-    lines.push("No work orders from the city-wide top 200 (by sanctioned amount) are recorded against this ward. This does not mean no work has been ordered — smaller contracts are still visible on the [kaun.city interactive view](https://kaun.city/?ward=" + w.ward_no + ").")
+    lines.push("No work orders from the city-wide top 200 (by sanctioned amount) are recorded against this ward. This does not mean no work has been ordered — smaller contracts are still visible on the [merailaka.vercel.app interactive view](https://merailaka.vercel.app/?ward=" + w.ward_no + ").")
   } else {
     const total = workOrdersHere.length
     const liveCount = workOrdersHere.filter(wo => wo.data_source === "ifms_direct").length
@@ -341,17 +341,17 @@ function renderWardPage(w, mla, contractorsHere, workOrdersHere) {
   lines.push("")
   lines.push("## What the interactive view adds")
   lines.push("")
-  lines.push("The [kaun.city view for Ward " + w.ward_no + "](https://kaun.city/?ward=" + w.ward_no + ") covers everything on this page plus:")
+  lines.push("The [merailaka.vercel.app view for Ward " + w.ward_no + "](https://merailaka.vercel.app/?ward=" + w.ward_no + ") covers everything on this page plus:")
   lines.push("")
   lines.push("- **Spend tab** — ward-level spending by category (roads, drainage, water, waste), every work order with contractor phone and deduction rate, property tax collections, trade licences")
   lines.push("- **Citizen tab** — demographics, OSM amenities (hospitals, ATMs, toilets, EV charging, metro stations), water body pH/BOD/DO/coliform, road crashes, air quality, pothole complaints, Reddit community buzz")
   lines.push("- **Reach tab** — civic agency helplines, local office addresses (BESCOM division, police station, SRO), RTI draft generator, Sakala service-delivery rankings, grievance trends")
   lines.push("- **Who tab** — full MLA profile with assets, education, profession, age; ward committee meeting count; community-submitted facts")
-  lines.push("- **Ask Kaun** — ask natural-language questions about this ward or compare against others")
+  lines.push("- **Ask Merailaka** — ask natural-language questions about this ward or compare against others")
   lines.push("")
   lines.push("---")
   lines.push("")
-  lines.push(`_Auto-generated from the kaun.city public APIs. If anything looks wrong, the source of truth is the kaun.city Supabase database — please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the ward number and the correction._`)
+  lines.push(`_Auto-generated from the merailaka.vercel.app public APIs. If anything looks wrong, the source of truth is the merailaka.vercel.app Supabase database — please [open an issue](https://github.com/LionStone-1/merailaka/issues/new) with the ward number and the correction._`)
   lines.push("")
 
   return lines.join("\n")
@@ -361,7 +361,7 @@ function renderCityWorkOrders(workOrders, wardsByNo) {
   const lines = []
   lines.push("# BBMP Work Orders — Bengaluru (city-wide)")
   lines.push("")
-  lines.push(`_Top ${workOrders.length} work orders across all 243 BBMP wards, ordered by sanctioned amount. Mixes **live IFMS data** (contractor code, division, budget head, current bill-stage approval status) with the **opencity.in mirror** (FY 2024-25 with net_paid / deduction values). Auto-generated from [kaun.city](https://kaun.city) public APIs._`)
+  lines.push(`_Top ${workOrders.length} work orders across all 243 BBMP wards, ordered by sanctioned amount. Mixes **live IFMS data** (contractor code, division, budget head, current bill-stage approval status) with the **opencity.in mirror** (FY 2024-25 with net_paid / deduction values). Auto-generated from [merailaka.vercel.app](https://merailaka.vercel.app) public APIs._`)
   lines.push("")
   lines.push("---")
   lines.push("")
@@ -453,12 +453,12 @@ function renderCityWorkOrders(workOrders, wardsByNo) {
   lines.push("")
   lines.push("## Sources")
   lines.push("")
-  lines.push("- **Live rows** come from the BBMP IFMS PublicView portal at [accounts.bbmp.gov.in/PublicView](https://accounts.bbmp.gov.in/PublicView/?l=1) via the [`ifms` adapter](https://github.com/kaun-city/kaun/blob/master/scripts/adapters/ifms.mjs), refreshed Sundays 02:00 UTC.")
+  lines.push("- **Live rows** come from the BBMP IFMS PublicView portal at [accounts.bbmp.gov.in/PublicView](https://accounts.bbmp.gov.in/PublicView/?l=1) via the [`ifms` adapter](https://github.com/LionStone-1/merailaka/blob/main/scripts/adapters/ifms.mjs), refreshed Sundays 02:00 UTC.")
   lines.push("- **Legacy rows** come from the [opencity.in](https://opencity.in) mirror of BBMP's FY 2024-25 work orders, loaded once via `seed-work-orders-full.mjs`.")
-  lines.push("- For the interactive per-ward view (including tabs for amenities, water/air quality, grievances, service delivery, elected reps), see the [kaun.city map](https://kaun.city).")
-  lines.push("- For the full dataset (bulk download as CSV/XLSX/JSON), the static exporter at `data.kaun.city/datasets/bbmp-work-orders.csv` is pending.")
+  lines.push("- For the interactive per-ward view (including tabs for amenities, water/air quality, grievances, service delivery, elected reps), see the [merailaka.vercel.app map](https://merailaka.vercel.app).")
+  lines.push("- For the full dataset (bulk download as CSV/XLSX/JSON), the static exporter at `Merailaka data documentation/datasets/bbmp-work-orders.csv` is pending.")
   lines.push("")
-  lines.push(`_Auto-generated from the kaun.city public APIs. If a row looks wrong, the source of truth is the kaun.city Supabase database — please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the work order id._`)
+  lines.push(`_Auto-generated from the merailaka.vercel.app public APIs. If a row looks wrong, the source of truth is the merailaka.vercel.app Supabase database — please [open an issue](https://github.com/LionStone-1/merailaka/issues/new) with the work order id._`)
   lines.push("")
 
   return lines.join("\n")

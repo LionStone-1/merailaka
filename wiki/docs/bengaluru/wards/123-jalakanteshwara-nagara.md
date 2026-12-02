@@ -2,7 +2,7 @@
 
 _Part of **C V Raman Nagar** assembly constituency · historical BBMP 243-ward delimitation_
 
-**[Open Ward 123 on kaun.city →](https://kaun.city/?ward=123)** for the full interactive view — spending, amenities, water and air quality, grievance data, contractor profiles, and the Ward Grade (A–F) composite score.
+**[Open Ward 123 on merailaka.vercel.app →](https://merailaka.vercel.app/?ward=123)** for the full interactive view — spending, amenities, water and air quality, grievance data, contractor profiles, and the Ward Grade (A–F) composite score.
 
 ---
 
@@ -53,14 +53,14 @@ _**Bill stage** shows where an IFMS-sourced work order currently sits in the BBM
 
 ## What the interactive view adds
 
-The [kaun.city view for Ward 123](https://kaun.city/?ward=123) covers everything on this page plus:
+The [merailaka.vercel.app view for Ward 123](https://merailaka.vercel.app/?ward=123) covers everything on this page plus:
 
 - **Spend tab** — ward-level spending by category (roads, drainage, water, waste), every work order with contractor phone and deduction rate, property tax collections, trade licences
 - **Citizen tab** — demographics, OSM amenities (hospitals, ATMs, toilets, EV charging, metro stations), water body pH/BOD/DO/coliform, road crashes, air quality, pothole complaints, Reddit community buzz
 - **Reach tab** — civic agency helplines, local office addresses (BESCOM division, police station, SRO), RTI draft generator, Sakala service-delivery rankings, grievance trends
 - **Who tab** — full MLA profile with assets, education, profession, age; ward committee meeting count; community-submitted facts
-- **Ask Kaun** — ask natural-language questions about this ward or compare against others
+- **Ask Merailaka** — ask natural-language questions about this ward or compare against others
 
 ---
 
-_Auto-generated from the kaun.city public APIs. If anything looks wrong, the source of truth is the kaun.city Supabase database — please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the ward number and the correction._
+_Auto-generated from the merailaka.vercel.app public APIs. If anything looks wrong, the source of truth is the merailaka.vercel.app Supabase database — please [open an issue](https://github.com/LionStone-1/merailaka/issues/new) with the ward number and the correction._

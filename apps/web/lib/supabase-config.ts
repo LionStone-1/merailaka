@@ -1,7 +1,7 @@
 export const DEFAULT_SUPABASE_URL = "http://127.0.0.1:54321"
 
 /**
- * Where the browser reaches Supabase: same-origin on kaun.city, which
+ * Where the browser reaches Supabase: same-origin on merailaka.vercel.app, which
  * next.config.ts rewrites to the project. Some Indian networks cannot connect
  * to *.supabase.co at all (see PR #123), so no visitor's browser should depend
  * on it. It sits under /api/ because host routing never touches /api/* on any

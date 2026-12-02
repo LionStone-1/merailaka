@@ -2,7 +2,7 @@
 
 _`12-2` · अरुणाचल पूर्व · General seat · 27 assembly segments_
 
-**[Open Arunachal East on kaun.city →](https://kaun.city/india/c/12-2)** for the interactive view — the seat
+**[Open Arunachal East on merailaka.vercel.app →](https://merailaka.vercel.app/india/c/12-2)** for the interactive view — the seat
 on the national map, the choropleth layers (declared cases, MPLADS utilization, attendance) and
 side-by-side comparison against any other seat.
 
@@ -12,7 +12,7 @@ side-by-side comparison against any other seat.
 
 | Field | Value |
 |---|---|
-| Kaun seat key | `12-2` |
+| Merailaka seat key | `12-2` |
 | State / UT | Arunachal Pradesh |
 | Seat number within the state | 2 |
 | Reservation | General (source: `2008-delimitation-order-table-b`) |
@@ -23,7 +23,7 @@ side-by-side comparison against any other seat.
 | Crosswalk verification | verified |
 | Boundary source | `datameet` |
 
-_Reservation is shown only when it comes from the Delimitation Order. Kaun does not repeat the
+_Reservation is shown only when it comes from the Delimitation Order. Merailaka does not repeat the
 SC/ST flags published in boundary files and roster APIs, because both were checked and both
 undercount ST seats._
 
@@ -91,7 +91,7 @@ geometry disagree the order's text is the fixed point — the published AC bound
 
 ## Declared record
 
-From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Kaun
+From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Merailaka
 reproduces the declaration, it does not verify it.
 
 | Declared | Value |
@@ -111,7 +111,7 @@ reproduces the declaration, it does not verify it.
 
 ## In Parliament
 
-Components, not a score. Kaun publishes what Parliament records and does not compose it into a
+Components, not a score. Merailaka publishes what Parliament records and does not compose it into a
 single ranking — attendance, questions and debates measure different things and a weighted
 average of them measures none of them.
 
@@ -144,20 +144,20 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 ## Central projects in Arunachal Pradesh
 
-MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
+MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Merailaka does not guess one from a project's name.
 
 The 6 projects in Arunachal Pradesh furthest above sanctioned cost, as of the Sep 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
-| [Construction of road from Bomdilla9th Mile- Nafra Lada section of Frontier Highway NH-913 Package 1 9th mile-Nafra 19.554 to 70.00 50.446](https://kaun.city/india/projects/198592) | Ministry of Road Transport & Highways | ₹1,273 Cr | ₹1,273 Cr | no change | unchanged 0 months | 0% |
-| [Dibang Multipurpose Project](https://kaun.city/india/projects/602182) | Ministry of Power | ₹31,876 Cr | ₹31,876 Cr | no change | on original schedule | 18% |
-| [240MW Heo HE Project](https://kaun.city/india/projects/611698) | Ministry of Power | ₹1,939 Cr | ₹1,939 Cr | no change | unchanged 0 months | 8% |
-| [186 MW Tato-I H E Project](https://kaun.city/india/projects/611699) | Ministry of Power | ₹1,750 Cr | ₹1,750 Cr | no change | unchanged 0 months | 6% |
-| [700 MW Tato-II HE Project](https://kaun.city/india/projects/611716) | Ministry of Power | ₹8,146 Cr | ₹8,146 Cr | no change | unchanged 0 months | 7% |
-| [Construction of Permanent Campus of National Institute of Technology Arunachal Pradesh](https://kaun.city/india/projects/612898) | Department of Higher Education | ₹593 Cr | ₹593 Cr | no change | 24 months earlier | 80% |
+| [Construction of road from Bomdilla9th Mile- Nafra Lada section of Frontier Highway NH-913 Package 1 9th mile-Nafra 19.554 to 70.00 50.446](https://merailaka.vercel.app/india/projects/198592) | Ministry of Road Transport & Highways | ₹1,273 Cr | ₹1,273 Cr | no change | unchanged 0 months | 0% |
+| [Dibang Multipurpose Project](https://merailaka.vercel.app/india/projects/602182) | Ministry of Power | ₹31,876 Cr | ₹31,876 Cr | no change | on original schedule | 18% |
+| [240MW Heo HE Project](https://merailaka.vercel.app/india/projects/611698) | Ministry of Power | ₹1,939 Cr | ₹1,939 Cr | no change | unchanged 0 months | 8% |
+| [186 MW Tato-I H E Project](https://merailaka.vercel.app/india/projects/611699) | Ministry of Power | ₹1,750 Cr | ₹1,750 Cr | no change | unchanged 0 months | 6% |
+| [700 MW Tato-II HE Project](https://merailaka.vercel.app/india/projects/611716) | Ministry of Power | ₹8,146 Cr | ₹8,146 Cr | no change | unchanged 0 months | 7% |
+| [Construction of Permanent Campus of National Institute of Technology Arunachal Pradesh](https://merailaka.vercel.app/india/projects/612898) | Department of Higher Education | ₹593 Cr | ₹593 Cr | no change | 24 months earlier | 80% |
 
-[All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=12)
+[All central projects, ranked and filterable →](../projects.md) · [on merailaka.vercel.app →](https://merailaka.vercel.app/india/projects?state=12)
 
 ---
 
@@ -166,11 +166,11 @@ The 6 projects in Arunachal Pradesh furthest above sanctioned cost, as of the Se
 | Dataset | Publisher | Notes |
 |---|---|---|
 | Seat identity and boundaries (543) | [DataMeet + shijithpk 2024 supplement](https://github.com/datameet/maps/tree/master/parliamentary-constituencies) | 2008 delimitation, with the 2022 J&K and 2023 Assam orders applied. Assam, J&K and Ladakh outlines were re-georeferenced from ECI press-note PDFs and are not survey-grade. |
-| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Kaun, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
+| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Merailaka, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
 | MP roster — 18th Lok Sabha | [sansad.in (Lok Sabha Secretariat)](https://sansad.in) | sansad.in publishes constituency names with no seat number. Names resolve to a `pc_code` through an alias table and exact normalized matching only — never by similarity. |
-| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Kaun reproduces the declaration; it does not verify it. |
+| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Merailaka reproduces the declaration; it does not verify it. |
 | Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/LionStone-1/merailaka/blob/main/scripts/generate-wiki/india-index.mjs), reading the merailaka.vercel.app Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/LionStone-1/merailaka/issues/new) with the seat code and the correction._

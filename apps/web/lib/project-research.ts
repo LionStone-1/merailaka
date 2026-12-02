@@ -639,7 +639,7 @@ export function findAnswerInProjectRecord(project: CivicProject, question: strin
   const signals = project.signals.filter(item => topic.signalIds?.includes(item.id))
   const metrics = project.metrics.filter(item => topic.metricLabels?.includes(item.label))
   const records = project.records.filter(item => topic.recordIds?.includes(item.id))
-  const asksAboutKaunRecord = normalizedQuestion.includes("kaun") || normalizedQuestion.includes("existing record")
+  const asksAboutKaunRecord = normalizedQuestion.includes("merailaka") || normalizedQuestion.includes("kaun") || normalizedQuestion.includes("existing record")
   if (!asksAboutKaunRecord && [...signals, ...metrics].some(item => item.evidence === "unknown" || item.evidence === "conflicting")) {
     return null
   }

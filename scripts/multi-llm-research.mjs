@@ -48,8 +48,8 @@ async function queryModel(model) {
       headers: {
         "Authorization": `Bearer ${OPENROUTER_KEY}`,
         "Content-Type": "application/json",
-        "HTTP-Referer": "https://kaun.city",
-        "X-Title": "Kaun Civic Research",
+        "HTTP-Referer": "https://merailaka.vercel.app",
+        "X-Title": "Merailaka Civic Research",
       },
       body: JSON.stringify({
         model,

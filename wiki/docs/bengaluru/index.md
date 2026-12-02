@@ -14,7 +14,7 @@ Civic data for Bengaluru — 369 current GBA wards, the historical BBMP ward lay
 | [Work Orders (city-wide)](work-orders.md) | Live BBMP work orders with contractor, division, sanctioned amount, and current bill-stage approval status | 200 top-value, mixed IFMS + opencity |
 | [RTI Responses](rti-responses/_template.md) | RTI filings and responses archive | Template ready |
 
-On [kaun.city](https://kaun.city) itself, the Bengaluru experience includes the current 369-ward map, 1,305 contractor profiles (entity-resolved), elected reps with criminal cases and attendance, historical ward-level spending, Sakala rankings, and citizen reports.
+On [merailaka.vercel.app](https://merailaka.vercel.app) itself, the Bengaluru experience includes the current 369-ward map, 1,305 contractor profiles (entity-resolved), elected reps with criminal cases and attendance, historical ward-level spending, Sakala rankings, and citizen reports.
 
 ## Featured findings
 
@@ -29,10 +29,10 @@ On [kaun.city](https://kaun.city) itself, the Bengaluru experience includes the 
 | [KPPP](sources/kppp.md) | [kppp.karnataka.gov.in](https://kppp.karnataka.gov.in) | Tenders, procurement | API integrated, weekly refresh |
 | [blr-tenders-bids](sources/blr-tenders-bids.md) | [github.com/Vonter/blr-tenders-bids](https://github.com/Vonter/blr-tenders-bids) | Tenders since 2009 with awarded suppliers (KPPP + eProc), ODbL | Loaded weekly when republished; not on the map yet |
 | [OpenCity.in](sources/opencity.md) | [data.opencity.in](https://data.opencity.in) | Work orders, budgets, grievances | CSV integrated |
-| MyNeta | [myneta.info](https://myneta.info) | MLA affidavits, criminal cases | Integrated on kaun.city |
-| KGIS | [kgis.ksrsac.in](https://kgis.ksrsac.in) | Trees, clinics, waste centers | Integrated on kaun.city |
-| OSM | [openstreetmap.org](https://openstreetmap.org) | Amenities, signals, bus stops | Integrated on kaun.city |
-| KSPCB / CPCB | - | Water & air quality | Integrated on kaun.city |
+| MyNeta | [myneta.info](https://myneta.info) | MLA affidavits, criminal cases | Integrated on merailaka.vercel.app |
+| KGIS | [kgis.ksrsac.in](https://kgis.ksrsac.in) | Trees, clinics, waste centers | Integrated on merailaka.vercel.app |
+| OSM | [openstreetmap.org](https://openstreetmap.org) | Amenities, signals, bus stops | Integrated on merailaka.vercel.app |
+| KSPCB / CPCB | - | Water & air quality | Integrated on merailaka.vercel.app |
 | BNP B-RIGHT | [bright.nammabnp.org](https://bright.nammabnp.org) | 63,629 BBMP projects | Collaboration pending |
 | BBMP HRMS | [hrms.bbmp.gov.in](https://hrms.bbmp.gov.in) | Staffing data | Login required (RTI path) |
 
@@ -58,6 +58,6 @@ See [Contributing](../about/contributing.md) for the general guide. For Bengalur
 
 ## Links
 
-- [Bengaluru on kaun.city](https://kaun.city) — map interface
+- [Bengaluru on merailaka.vercel.app](https://merailaka.vercel.app) — map interface
 - [Open data APIs](../about/api.md) — consume Bengaluru data programmatically
 - [BNP B-RIGHT portal](https://bright.nammabnp.org) — partner project, 63,629 projects documented

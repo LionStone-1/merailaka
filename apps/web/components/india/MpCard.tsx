@@ -1,7 +1,7 @@
 /**
  * The MP card — who holds this seat, and what their own affidavit says.
  *
- * FIELD SCOPE IS COPIED FROM THE MLA CARD ON kaun.city, deliberately: declared
+ * FIELD SCOPE IS COPIED FROM THE MLA CARD ON merailaka.vercel.app, deliberately: declared
  * criminal cases, declared assets, education, party, term. Nothing extra is
  * introduced at national scale that the city surface has not already been
  * publishing about MLAs.

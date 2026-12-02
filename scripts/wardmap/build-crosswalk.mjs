@@ -1,12 +1,12 @@
 /**
- * build-crosswalk.mjs  —  Canonical Kaun Ward Crosswalk builder. READ-ONLY
+ * build-crosswalk.mjs  —  Canonical Merailaka Ward Crosswalk builder. READ-ONLY
  * w.r.t. Supabase (writes only a versioned artifact + methodology to the repo).
  *
  * THE PUBLIC GOOD
  * ---------------
  * No public source today maps BBMP's 2023 *Final* 225-ward delimitation (the
  * numbering BBMP/IFMS tags work orders with) to the KGIS/DataMeet 243-ward set
- * (what the kaun.city map and `wards` table render). Kaun derives and publishes
+ * (what the merailaka.vercel.app map and `wards` table render). Merailaka derives and publishes
  * it: deterministically, from official polygons, versioned, sourced, correctable.
  *
  * METHOD (deterministic, geometry-based — no name fuzzing)
@@ -33,7 +33,7 @@ import { dirname, resolve } from "path"
 const CROSSWALK_VERSION = "2023f-2026.05"   // bump on any curated correction
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const DATA = resolve(__dirname, "../../data/ward-crosswalk")
-// Public download copies the data.kaun.city wiki links point to. Regenerated
+// Public download copies the Merailaka data documentation wiki links point to. Regenerated
 // by this builder every run so they can never drift from the canonical file.
 const WIKI_PUB = resolve(__dirname, "../../wiki/docs/bengaluru/ward-crosswalk")
 mkdirSync(DATA, { recursive: true })
@@ -197,7 +197,7 @@ async function main() {
         "BBMP-Final-225 and DataMeet-243 are DIFFERENT delimitations. A 225 ward often spans 2+ 243 wards — this is expected, not an error.",
         "FULL area-share vector: every overlapped 243 ward is listed in `shares` (machine-readable) and `split` (compact string) — no truncation. `outside_share` is the fraction in no 243 ward; shares + outside_share sum to ~1.",
         "tier=clean: ≥70% of the 225 ward sits in one 243 ward. tier=split-primary: 50–70% (clear primary). tier=true-split: <50% (no dominant 243 ward — consumer must choose a policy; use `shares` for proportional).",
-        "Corrections: open an issue at github.com/kaun-city/kaun (label: ward-crosswalk).",
+        "Corrections: open an issue at github.com/LionStone-1/merailaka (label: ward-crosswalk).",
       ],
       rows,
     }, null, 1)
@@ -247,16 +247,16 @@ async function main() {
   console.log(`     pairs: ${pairs.length} (225→243, ≥${PAIR_MIN_SHARE} ∪ primary) covering ${distinct243} distinct 243 wards`)
 
   console.log("4/4  writing METHODOLOGY.md…")
-  writeFileSync(resolve(DATA, "METHODOLOGY.md"), `# Kaun Ward Crosswalk — BBMP-Final-2023 (225) ↔ DataMeet (243)
+  writeFileSync(resolve(DATA, "METHODOLOGY.md"), `# Merailaka Ward Crosswalk — BBMP-Final-2023 (225) ↔ DataMeet (243)
 
 **Version \`${CROSSWALK_VERSION}\` · generated ${new Date().toISOString().slice(0, 10)} · ${rows.length} wards · ${clean} clean 1:1 · ${primary} split-with-primary · ${tie} true-split**
 
 ## Why this exists
 BBMP/IFMS tag every work order, payment and tender with the **2023 *Final*
-225-ward** number. The kaun.city map, \`wards\` table and wiki render the
+225-ward** number. The merailaka.vercel.app map, \`wards\` table and wiki render the
 **KGIS/DataMeet 243-ward** set. They are *different delimitations* with
 *different numbering* — so civic spending was being shown under the wrong ward.
-No public source maps one to the other. Kaun derives and maintains it.
+No public source maps one to the other. Merailaka derives and maintains it.
 
 ## Sources (authoritative, cited)
 | Set | Source | Carries |
@@ -286,11 +286,11 @@ distribution.
 several 243 wards.
 - **clean** (${clean}) — ≥70% of the 225 ward lies in one 243 ward → safe 1:1.
 - **split-primary** (${primary}) — 50–70% in the top 243 ward; clear primary, full remainder in \`shares\`/\`split\`.
-- **true-split** (${tie}) — <50% in any single 243 ward; no dominant target. Consumers pick a policy: Kaun uses **max-overlap assignment** for display and keeps \`shares\` for proportional use.
+- **true-split** (${tie}) — <50% in any single 243 ward; no dominant target. Consumers pick a policy: Merailaka uses **max-overlap assignment** for display and keeps \`shares\` for proportional use.
 
 ## Corrections
 This is a living dataset. To report an error: open an issue at
-\`github.com/kaun-city/kaun\` with label \`ward-crosswalk\`, citing the ward
+\`github.com/LionStone-1/merailaka\` with label \`ward-crosswalk\`, citing the ward
 numbers and your source. Accepted corrections bump \`version\` and are logged
 in this file's history.
 

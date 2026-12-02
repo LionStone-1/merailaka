@@ -34,7 +34,7 @@
  *     with --prune, delete stops the source no longer lists (links cascade)
  *     refresh ward_infra_stats via public.refresh_ward_infra_stats()
  *   The same migration made ward_bus_stops (what the app, API, export and Ask
- *   Kaun read) a view over ward_infra_stats, so the refresh updates it too.
+ *   Merailaka read) a view over ward_infra_stats, so the refresh updates it too.
  *   Without --prune, stops missing from the source stop the apply before any write.
  */
 

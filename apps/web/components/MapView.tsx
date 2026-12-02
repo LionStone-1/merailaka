@@ -212,7 +212,7 @@ export default function MapView({ onPin, resizeKey = 0, panRef, reportRefresh = 
         other: "Civic issue",
       }
 
-      // Fetch both pending and approved (through kaun.city, like every browser read)
+      // Fetch both pending and approved (through merailaka.vercel.app, like every browser read)
       queryOrThrow<{ id: number; lat: number; lng: number; issue_type: string; description: string; ward_name: string; ai_person: string; ai_label: string; upvotes: number; status: string; photo_url: string | null; reported_at: string }>("ward_reports", { status: "in.(pending,approved)" }, {
         select: "id,lat,lng,issue_type,description,ward_name,ai_person,ai_label,upvotes,status,photo_url,reported_at",
         order: "reported_at.desc",

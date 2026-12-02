@@ -1,6 +1,6 @@
 ﻿---
 name: Bug Report
-about: Something broken on kaun.city
+about: Something broken on merailaka.vercel.app
 labels: bug
 ---
 

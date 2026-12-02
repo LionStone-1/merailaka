@@ -64,7 +64,7 @@ If something is wrong, fix it. Open a PR with:
 If you want to preview your changes locally or contribute code:
 
 ```bash
-git clone https://github.com/kaun-city/kaun.git
+git clone https://github.com/LionStone-1/merailaka.git
 cd kaun
 pip install mkdocs-material pymdown-extensions
 cd wiki && mkdocs serve

@@ -2,7 +2,7 @@
 
 _`6-5` · करनाल · General seat · 9 assembly segments_
 
-**[Open Karnal on kaun.city →](https://kaun.city/india/c/6-5)** for the interactive view — the seat
+**[Open Karnal on merailaka.vercel.app →](https://merailaka.vercel.app/india/c/6-5)** for the interactive view — the seat
 on the national map, the choropleth layers (declared cases, MPLADS utilization, attendance) and
 side-by-side comparison against any other seat.
 
@@ -12,7 +12,7 @@ side-by-side comparison against any other seat.
 
 | Field | Value |
 |---|---|
-| Kaun seat key | `6-5` |
+| Merailaka seat key | `6-5` |
 | State / UT | Haryana |
 | Seat number within the state | 5 |
 | Reservation | General (source: `2008-delimitation-order-table-b`) |
@@ -23,7 +23,7 @@ side-by-side comparison against any other seat.
 | Crosswalk verification | verified |
 | Boundary source | `datameet` |
 
-_Reservation is shown only when it comes from the Delimitation Order. Kaun does not repeat the
+_Reservation is shown only when it comes from the Delimitation Order. Merailaka does not repeat the
 SC/ST flags published in boundary files and roster APIs, because both were checked and both
 undercount ST seats._
 
@@ -73,7 +73,7 @@ geometry disagree the order's text is the fixed point — the published AC bound
 
 ## Declared record
 
-From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Kaun
+From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Merailaka
 reproduces the declaration, it does not verify it.
 
 | Declared | Value |
@@ -129,20 +129,20 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 ## Central projects in Haryana
 
-MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
+MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Merailaka does not guess one from a project's name.
 
 The 6 projects in Haryana furthest above sanctioned cost, as of the Sep 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
-| [Capacity Expansion of Panipat Refinery from 15 to 25 MMTPA](https://kaun.city/india/projects/701289) | Ministry of Petroleum & Natural Gas | ₹34,627 Cr | ₹36,225 Cr | +₹1,598 Cr | 27 months later | 95% |
-| [Poly Butadiene Rubber plant at Panipat](https://kaun.city/india/projects/611917) | Ministry of Petroleum & Natural Gas | ₹1,459 Cr | ₹2,531 Cr | +₹1,072 Cr | 21 months later | 92% |
-| [Indian Oil Technology Development and Deployment Centre at R&D Campus-II, Faridabad](https://kaun.city/india/projects/604853) | Ministry of Petroleum & Natural Gas | ₹2,282 Cr | ₹3,200 Cr | +₹918 Cr | 55 months later | 66% |
-| [Gohana - Sonipat PKG-2](https://kaun.city/india/projects/618580) | Ministry of Road Transport & Highways | ₹1,275 Cr | ₹1,957 Cr | +₹682 Cr | 52 months later | 98% |
-| [4L of Jind-Gohana road Package-1 from km. 0.00 to km. 40.601 of NH-352 A under NHO](https://kaun.city/india/projects/619092) | Ministry of Road Transport & Highways | ₹994 Cr | ₹1,607 Cr | +₹613 Cr | 52 months later | 100% |
-| [AIIMS Majra Rewari Haryana](https://kaun.city/india/projects/701173) | Ministry of Health & Family Welfare | ₹1,299 Cr | ₹1,646 Cr | +₹347 Cr | on original schedule | 72% |
+| [Capacity Expansion of Panipat Refinery from 15 to 25 MMTPA](https://merailaka.vercel.app/india/projects/701289) | Ministry of Petroleum & Natural Gas | ₹34,627 Cr | ₹36,225 Cr | +₹1,598 Cr | 27 months later | 95% |
+| [Poly Butadiene Rubber plant at Panipat](https://merailaka.vercel.app/india/projects/611917) | Ministry of Petroleum & Natural Gas | ₹1,459 Cr | ₹2,531 Cr | +₹1,072 Cr | 21 months later | 92% |
+| [Indian Oil Technology Development and Deployment Centre at R&D Campus-II, Faridabad](https://merailaka.vercel.app/india/projects/604853) | Ministry of Petroleum & Natural Gas | ₹2,282 Cr | ₹3,200 Cr | +₹918 Cr | 55 months later | 66% |
+| [Gohana - Sonipat PKG-2](https://merailaka.vercel.app/india/projects/618580) | Ministry of Road Transport & Highways | ₹1,275 Cr | ₹1,957 Cr | +₹682 Cr | 52 months later | 98% |
+| [4L of Jind-Gohana road Package-1 from km. 0.00 to km. 40.601 of NH-352 A under NHO](https://merailaka.vercel.app/india/projects/619092) | Ministry of Road Transport & Highways | ₹994 Cr | ₹1,607 Cr | +₹613 Cr | 52 months later | 100% |
+| [AIIMS Majra Rewari Haryana](https://merailaka.vercel.app/india/projects/701173) | Ministry of Health & Family Welfare | ₹1,299 Cr | ₹1,646 Cr | +₹347 Cr | on original schedule | 72% |
 
-[All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=6)
+[All central projects, ranked and filterable →](../projects.md) · [on merailaka.vercel.app →](https://merailaka.vercel.app/india/projects?state=6)
 
 ---
 
@@ -151,11 +151,11 @@ The 6 projects in Haryana furthest above sanctioned cost, as of the Sep 2026 rep
 | Dataset | Publisher | Notes |
 |---|---|---|
 | Seat identity and boundaries (543) | [DataMeet + shijithpk 2024 supplement](https://github.com/datameet/maps/tree/master/parliamentary-constituencies) | 2008 delimitation, with the 2022 J&K and 2023 Assam orders applied. Assam, J&K and Ladakh outlines were re-georeferenced from ECI press-note PDFs and are not survey-grade. |
-| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Kaun, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
+| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Merailaka, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
 | MP roster — 18th Lok Sabha | [sansad.in (Lok Sabha Secretariat)](https://sansad.in) | sansad.in publishes constituency names with no seat number. Names resolve to a `pc_code` through an alias table and exact normalized matching only — never by similarity. |
-| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Kaun reproduces the declaration; it does not verify it. |
+| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Merailaka reproduces the declaration; it does not verify it. |
 | Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/LionStone-1/merailaka/blob/main/scripts/generate-wiki/india-index.mjs), reading the merailaka.vercel.app Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/LionStone-1/merailaka/issues/new) with the seat code and the correction._

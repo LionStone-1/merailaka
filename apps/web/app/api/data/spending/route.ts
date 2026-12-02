@@ -115,7 +115,7 @@ export async function GET(req: Request) {
 
   return Response.json({
     ...result,
-    source: "kaun.city — BBMP work orders via opencity.in, BBMP budget",
+    source: "merailaka.vercel.app — BBMP work orders via opencity.in, BBMP budget",
     license: "Public data, MIT licensed platform",
   }, { headers: CORS_HEADERS })
 }

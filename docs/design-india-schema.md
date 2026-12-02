@@ -1,4 +1,4 @@
-# Kaun for India — schema design
+# Merailaka for India — schema design
 
 Status: **proposed, not applied.** Migration is dry-run by default and has
 never been run against production.
@@ -145,7 +145,7 @@ The column is added inside a DO block that resolves PostGIS's own schema
 extension is missing. The migration never writes to `spatial_ref_sys`.
 
 **`in_mps`** — surrogate `id` plus `UNIQUE (mpsno, house, term_label)`. The
-term scope exists because Kaun is building a historical record: if `mpsno` is
+term scope exists because Merailaka is building a historical record: if `mpsno` is
 reused when a member is re-elected, `term_label` is what keeps the 18th Lok
 Sabha row intact in 2029; if it is not reused, the column costs nothing.
 `is_minister` is set here and honoured by `in_mp_activity`.
@@ -272,7 +272,7 @@ confirmed. The DDL uses no post-PG-13 syntax.
    reconciling before either merges.
 3. **`in_mp_affidavits` publication scope.** Currently anon-readable once
    reviewed. Criminal-case detail (FIR numbers, sections, court) is public
-   record from ECI affidavits and MyNeta publishes it — but Kaun republishing
+   record from ECI affidavits and MyNeta publishes it — but Merailaka republishing
    it at national scale is an editorial call, not a technical one. Publish the
    full detail, or the count only with a link out?
 4. **Where the source files live.** The ward crosswalk committed its artifact

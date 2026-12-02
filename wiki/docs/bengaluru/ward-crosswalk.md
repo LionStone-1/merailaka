@@ -3,9 +3,9 @@
 !!! abstract "What this is"
     The **first public correspondence** between BBMP's 2023 *Final* **225-ward**
     delimitation — the numbering BBMP/IFMS tags every work order, payment and
-    tender with — and the **243-ward** KGIS/DataMeet set that the kaun.city map,
+    tender with — and the **243-ward** KGIS/DataMeet set that the merailaka.vercel.app map,
     the `wards` table and this wiki render. No government or civic source
-    publishes this mapping. Kaun derives and maintains it.
+    publishes this mapping. Merailaka derives and maintains it.
 
 ## Why it matters
 
@@ -15,7 +15,7 @@ Bengaluru has had **four** ward delimitations in a decade:
 |---|---|---|
 | 2010 (old) | 198 | KGIS `BBMP_Ward` layer; **ward spend 2018–23, Fix My Street potholes 2022, ward committee meetings 2020–22** ([crosswalk below](#bbmp-198-datameet-243)) |
 | 2023 *Final* | **225** | **BBMP/IFMS work orders, payments, KPPP tenders** |
-| KGIS/DataMeet | **243** | **kaun.city map, `wards` table, this wiki** |
+| KGIS/DataMeet | **243** | **merailaka.vercel.app map, `wards` table, this wiki** |
 | GBA (proposed) | 369 | Future — Greater Bengaluru Authority, elections pending |
 
 Civic spending is recorded against the **225** scheme but displayed against the
@@ -55,7 +55,7 @@ several 243 wards.
 
 A *split* is **expected, not an error** — 225 and 243 are genuinely different
 boundary sets. Every row carries the full area-share vector so consumers can
-choose a policy (Kaun uses **max-overlap assignment** and records the split).
+choose a policy (Merailaka uses **max-overlap assignment** and records the split).
 
 ### The 19 true-split wards
 
@@ -74,7 +74,7 @@ classified `ward_class = 'citywide'` (not attributed to any ward, so they
 neither pollute a ward nor vanish). They are queryable on their own:
 
 ```
-GET https://kaun.city/api/data/spending?type=citywide-works
+GET https://merailaka.vercel.app/api/data/spending?type=citywide-works
 ```
 
 A further **13** work orders carry an unrecognised ward number with no label;
@@ -97,7 +97,7 @@ truncation). The JSON adds a machine-readable `shares` array
 
 ## BBMP-198 → DataMeet-243 { #bbmp-198-datameet-243 }
 
-Three BBMP datasets Kaun shows are keyed on the **198-ward** map in force for the
+Three BBMP datasets Merailaka shows are keyed on the **198-ward** map in force for the
 2010 and 2015 councils: ward works spend by category (2018–23), Fix My Street
 pothole complaints (2022) and ward committee meetings (2020–22). The 198 and 243
 maps number different places — 198 #25 is Horamavu, 243 #25 is Rajeshwari
@@ -134,12 +134,12 @@ Rebuild: `node scripts/wardmap/build-bbmp198-crosswalk.mjs --generated-at <ISO t
 
 This is a **living dataset**. If you can show a mapping is wrong — citing the
 ward numbers and a source — open an issue at
-[github.com/kaun-city/kaun](https://github.com/kaun-city/kaun) with the label
+[github.com/LionStone-1/merailaka](https://github.com/LionStone-1/merailaka) with the label
 **`ward-crosswalk`**. Accepted corrections bump the `version` and are logged.
 
 ## Provenance & licence
 
-Derived by Kaun from public open data (opencity.in CC BY 4.0; DataMeet ODbL).
+Derived by Merailaka from public open data (opencity.in CC BY 4.0; DataMeet ODbL).
 Crosswalk released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/),
 consistent with the rest of this wiki. Methodology is reproducible — see
 `scripts/wardmap/build-crosswalk.mjs` in the repo.

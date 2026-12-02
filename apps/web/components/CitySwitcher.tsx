@@ -102,7 +102,7 @@ export function CitySwitcher({ activeCityId }: Props) {
           })}
           <div className="border-t border-ink/15 mt-1 pt-1">
             <a
-              href="https://github.com/kaun-city/kaun/issues/new?template=city-request.yml&labels=city-request"
+              href="https://github.com/LionStone-1/merailaka/issues/new?template=city-request.yml&labels=city-request"
               target="_blank"
               rel="noopener noreferrer"
               className="block min-h-11 px-3 py-3 text-xs text-ink/60 hover:text-accent hover:bg-ink/5"

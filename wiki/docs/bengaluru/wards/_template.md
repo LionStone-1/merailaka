@@ -35,7 +35,7 @@ Link to any RTI responses filed for this ward:
 
 ## Sources
 
-- kaun.city ward data: [kaun.city?ward=NUMBER](https://kaun.city?ward=NUMBER)
+- merailaka.vercel.app ward data: [merailaka.vercel.app?ward=NUMBER](https://merailaka.vercel.app?ward=NUMBER)
 
 ---
 *Last updated: YYYY-MM-DD by [contributor]*

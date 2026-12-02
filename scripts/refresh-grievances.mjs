@@ -76,7 +76,7 @@ async function main() {
 
     try {
       const csvRes = await fetch(res.url, {
-        headers: { "User-Agent": "Mozilla/5.0 (compatible; KaunBot/1.0; civic-transparency)" },
+        headers: { "User-Agent": "Mozilla/5.0 (compatible; MerailakaBot/1.0; civic-transparency)" },
       })
       if (!csvRes.ok) throw new Error(`HTTP ${csvRes.status}`)
 

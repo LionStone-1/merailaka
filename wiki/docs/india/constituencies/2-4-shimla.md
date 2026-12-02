@@ -2,7 +2,7 @@
 
 _`2-4` · शिमला · Reserved for SC · 17 assembly segments_
 
-**[Open Shimla on kaun.city →](https://kaun.city/india/c/2-4)** for the interactive view — the seat
+**[Open Shimla on merailaka.vercel.app →](https://merailaka.vercel.app/india/c/2-4)** for the interactive view — the seat
 on the national map, the choropleth layers (declared cases, MPLADS utilization, attendance) and
 side-by-side comparison against any other seat.
 
@@ -12,7 +12,7 @@ side-by-side comparison against any other seat.
 
 | Field | Value |
 |---|---|
-| Kaun seat key | `2-4` |
+| Merailaka seat key | `2-4` |
 | State / UT | Himachal Pradesh |
 | Seat number within the state | 4 |
 | Reservation | SC (source: `2008-delimitation-order-table-b`) |
@@ -76,7 +76,7 @@ geometry disagree the order's text is the fixed point — the published AC bound
 
 ## Declared record
 
-From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Kaun
+From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Merailaka
 reproduces the declaration, it does not verify it.
 
 | Declared | Value |
@@ -96,7 +96,7 @@ reproduces the declaration, it does not verify it.
 
 ## In Parliament
 
-Components, not a score. Kaun publishes what Parliament records and does not compose it into a
+Components, not a score. Merailaka publishes what Parliament records and does not compose it into a
 single ranking — attendance, questions and debates measure different things and a weighted
 average of them measures none of them.
 
@@ -130,20 +130,20 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 ## Central projects in Himachal Pradesh
 
-MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
+MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Merailaka does not guess one from a project's name.
 
 The 6 projects in Himachal Pradesh furthest above sanctioned cost, as of the Sep 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
-| [Luhri Stage-I Hydro Electric Project [210 MW]](https://kaun.city/india/projects/602593) | Ministry of Power | ₹1,811 Cr | ₹4,345 Cr | +₹2,535 Cr | 52 months later | 52% |
-| [Sunni Dam Hydro Electric Project [382 MW]](https://kaun.city/india/projects/611586) | Ministry of Power | ₹2,615 Cr | ₹4,555 Cr | +₹1,941 Cr | 20 months later | 35% |
-| [Dhaulasidh Hydro Electric Project [66 MW]](https://kaun.city/india/projects/602582) | Ministry of Power | ₹688 Cr | ₹1,763 Cr | +₹1,075 Cr | 16 months later | 81% |
-| [Pandoh bypass 221.305 to Takoli 242.000 of NH-21 in the state of Himachal Pradesh](https://kaun.city/india/projects/618851) | Ministry of Road Transport & Highways | ₹3,420 Cr | ₹4,466 Cr | +₹1,046 Cr | 66 months later | 96% |
-| [4L of Kathlighat to Shakral Village from Km 128.835 to Km 146.300 of NH- 5 Shimla Bypass - Pkg I](https://kaun.city/india/projects/618921) | Ministry of Road Transport & Highways | ₹1,703 Cr | ₹2,649 Cr | +₹945 Cr | 15 months later | 64% |
-| [4L of Shakral Village to Dhalli Section from Km 146.300 to Km 156.560 Shimla Bypass - Pkg II and Shimla connectivity from Km 0.000 to Km 0.725 of NH-5](https://kaun.city/india/projects/618922) | Ministry of Road Transport & Highways | ₹1,956 Cr | ₹2,881 Cr | +₹924 Cr | 9 months later | 60% |
+| [Luhri Stage-I Hydro Electric Project [210 MW]](https://merailaka.vercel.app/india/projects/602593) | Ministry of Power | ₹1,811 Cr | ₹4,345 Cr | +₹2,535 Cr | 52 months later | 52% |
+| [Sunni Dam Hydro Electric Project [382 MW]](https://merailaka.vercel.app/india/projects/611586) | Ministry of Power | ₹2,615 Cr | ₹4,555 Cr | +₹1,941 Cr | 20 months later | 35% |
+| [Dhaulasidh Hydro Electric Project [66 MW]](https://merailaka.vercel.app/india/projects/602582) | Ministry of Power | ₹688 Cr | ₹1,763 Cr | +₹1,075 Cr | 16 months later | 81% |
+| [Pandoh bypass 221.305 to Takoli 242.000 of NH-21 in the state of Himachal Pradesh](https://merailaka.vercel.app/india/projects/618851) | Ministry of Road Transport & Highways | ₹3,420 Cr | ₹4,466 Cr | +₹1,046 Cr | 66 months later | 96% |
+| [4L of Kathlighat to Shakral Village from Km 128.835 to Km 146.300 of NH- 5 Shimla Bypass - Pkg I](https://merailaka.vercel.app/india/projects/618921) | Ministry of Road Transport & Highways | ₹1,703 Cr | ₹2,649 Cr | +₹945 Cr | 15 months later | 64% |
+| [4L of Shakral Village to Dhalli Section from Km 146.300 to Km 156.560 Shimla Bypass - Pkg II and Shimla connectivity from Km 0.000 to Km 0.725 of NH-5](https://merailaka.vercel.app/india/projects/618922) | Ministry of Road Transport & Highways | ₹1,956 Cr | ₹2,881 Cr | +₹924 Cr | 9 months later | 60% |
 
-[All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=2)
+[All central projects, ranked and filterable →](../projects.md) · [on merailaka.vercel.app →](https://merailaka.vercel.app/india/projects?state=2)
 
 ---
 
@@ -152,11 +152,11 @@ The 6 projects in Himachal Pradesh furthest above sanctioned cost, as of the Sep
 | Dataset | Publisher | Notes |
 |---|---|---|
 | Seat identity and boundaries (543) | [DataMeet + shijithpk 2024 supplement](https://github.com/datameet/maps/tree/master/parliamentary-constituencies) | 2008 delimitation, with the 2022 J&K and 2023 Assam orders applied. Assam, J&K and Ladakh outlines were re-georeferenced from ECI press-note PDFs and are not survey-grade. |
-| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Kaun, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
+| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Merailaka, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
 | MP roster — 18th Lok Sabha | [sansad.in (Lok Sabha Secretariat)](https://sansad.in) | sansad.in publishes constituency names with no seat number. Names resolve to a `pc_code` through an alias table and exact normalized matching only — never by similarity. |
-| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Kaun reproduces the declaration; it does not verify it. |
+| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Merailaka reproduces the declaration; it does not verify it. |
 | Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/LionStone-1/merailaka/blob/main/scripts/generate-wiki/india-index.mjs), reading the merailaka.vercel.app Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/LionStone-1/merailaka/issues/new) with the seat code and the correction._

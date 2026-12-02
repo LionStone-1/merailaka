@@ -187,7 +187,7 @@ async function main() {
     try {
       const res = await fetch(feed.url, {
         headers: {
-          "User-Agent": "kaun-civic/1.0 (civic-transparency-project)",
+          "User-Agent": "merailaka-civic/1.0 (civic-transparency-project)",
           "Accept": "application/rss+xml, application/xml, text/xml",
         },
       })

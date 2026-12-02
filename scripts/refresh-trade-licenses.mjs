@@ -34,7 +34,7 @@ async function main() {
     console.log(`  ${acName}...`)
 
     try {
-      const r = await fetch(res.url, { headers: { "User-Agent": "KaunBot/1.0" } })
+      const r = await fetch(res.url, { headers: { "User-Agent": "MerailakaBot/1.0" } })
       if (!r.ok) throw new Error(`HTTP ${r.status}`)
       const text = await r.text()
       const lines = text.split("\n").slice(1).filter(l => l.trim().length > 5)

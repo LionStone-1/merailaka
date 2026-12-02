@@ -60,7 +60,7 @@ test("no browser code builds a supabase.co request of its own", () => {
 
 async function withBrowser(fetchImpl, run) {
   const saved = { window: globalThis.window, fetch: globalThis.fetch }
-  globalThis.window = { location: { origin: "https://kaun.city" } }
+  globalThis.window = { location: { origin: "https://merailaka.vercel.app" } }
   globalThis.fetch = fetchImpl
   try {
     return await run()
@@ -76,7 +76,7 @@ const supabase = await import("../apps/web/lib/supabase.ts")
 if (previousAnonKey === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 else process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = previousAnonKey
 
-test("in the browser every read goes to kaun.city, with the anon headers and a timeout", async () => {
+test("in the browser every read goes to merailaka.vercel.app, with the anon headers and a timeout", async () => {
   const calls = []
   await withBrowser(async (url, init) => {
     calls.push({ url, init })
@@ -85,8 +85,8 @@ test("in the browser every read goes to kaun.city, with the anon headers and a t
     await supabase.queryOrThrow("wards", { ward_no: "eq.1" }, { select: "ward_no", limit: 1 })
     await supabase.rpcOrThrow("ward_profile", { p_ward_no: 1 })
   })
-  assert.equal(calls[0].url, "https://kaun.city/api/db/rest/v1/wards?select=ward_no&limit=1&ward_no=eq.1")
-  assert.equal(calls[1].url, "https://kaun.city/api/db/rest/v1/rpc/ward_profile")
+  assert.equal(calls[0].url, "https://merailaka.vercel.app/api/db/rest/v1/wards?select=ward_no&limit=1&ward_no=eq.1")
+  assert.equal(calls[1].url, "https://merailaka.vercel.app/api/db/rest/v1/rpc/ward_profile")
   assert.equal(calls[1].init.method, "POST")
   assert.equal(calls[1].init.body, JSON.stringify({ p_ward_no: 1 }))
   for (const { init } of calls) {

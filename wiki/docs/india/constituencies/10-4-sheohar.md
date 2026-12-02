@@ -2,7 +2,7 @@
 
 _`10-4` · शिवहर · General seat · 6 assembly segments_
 
-**[Open Sheohar on kaun.city →](https://kaun.city/india/c/10-4)** for the interactive view — the seat
+**[Open Sheohar on merailaka.vercel.app →](https://merailaka.vercel.app/india/c/10-4)** for the interactive view — the seat
 on the national map, the choropleth layers (declared cases, MPLADS utilization, attendance) and
 side-by-side comparison against any other seat.
 
@@ -12,7 +12,7 @@ side-by-side comparison against any other seat.
 
 | Field | Value |
 |---|---|
-| Kaun seat key | `10-4` |
+| Merailaka seat key | `10-4` |
 | State / UT | Bihar |
 | Seat number within the state | 4 |
 | Reservation | General (source: `2008-delimitation-order-table-b`) |
@@ -23,7 +23,7 @@ side-by-side comparison against any other seat.
 | Crosswalk verification | verified |
 | Boundary source | `datameet` |
 
-_Reservation is shown only when it comes from the Delimitation Order. Kaun does not repeat the
+_Reservation is shown only when it comes from the Delimitation Order. Merailaka does not repeat the
 SC/ST flags published in boundary files and roster APIs, because both were checked and both
 undercount ST seats._
 
@@ -70,7 +70,7 @@ geometry disagree the order's text is the fixed point — the published AC bound
 
 ## Declared record
 
-From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Kaun
+From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Merailaka
 reproduces the declaration, it does not verify it.
 
 | Declared | Value |
@@ -90,7 +90,7 @@ reproduces the declaration, it does not verify it.
 
 ## In Parliament
 
-Components, not a score. Kaun publishes what Parliament records and does not compose it into a
+Components, not a score. Merailaka publishes what Parliament records and does not compose it into a
 single ranking — attendance, questions and debates measure different things and a weighted
 average of them measures none of them.
 
@@ -123,20 +123,20 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 ## Central projects in Bihar
 
-MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
+MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Merailaka does not guess one from a project's name.
 
 The 6 projects in Bihar furthest above sanctioned cost, as of the Sep 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
-| [Hajipur-Sagauli via Vaishali 148.3 km](https://kaun.city/india/projects/705366) | Ministry of Railways | ₹2,067 Cr | ₹3,991 Cr | +₹1,924 Cr | 87 months later | 74% |
-| [Barauni Refinery Capacity Expansion from 6.0 to 9.0 MMTPA](https://kaun.city/india/projects/701324) | Ministry of Petroleum & Natural Gas | ₹14,810 Cr | ₹16,724 Cr | +₹1,914 Cr | 44 months later | 93% |
-| [Fatuah-Islampur incl. material modification for extension of new line from Neora to Daniawan Daniawan to Biharsharif Biharsharif to Barbigha Barbigha to Sheikhpura](https://kaun.city/india/projects/705373) | Ministry of Railways | ₹1,473 Cr | ₹3,259 Cr | +₹1,786 Cr | 29 months later | 95% |
-| [Araria-Supaul 92 km](https://kaun.city/india/projects/705368) | Ministry of Railways | ₹1,605 Cr | ₹2,621 Cr | +₹1,016 Cr | 34 months later | 40% |
-| [Bakhtiyarpur-Rajauli Pkg-III from km. 101.630 to km.152.520](https://kaun.city/india/projects/618862) | Ministry of Road Transport & Highways | ₹2,156 Cr | ₹3,047 Cr | +₹890 Cr | 28 months later | 99% |
-| [Khagaria-Kusheshwarsthan 44 km](https://kaun.city/india/projects/705364) | Ministry of Railways | ₹614 Cr | ₹1,384 Cr | +₹770 Cr | 95 months later | 51% |
+| [Hajipur-Sagauli via Vaishali 148.3 km](https://merailaka.vercel.app/india/projects/705366) | Ministry of Railways | ₹2,067 Cr | ₹3,991 Cr | +₹1,924 Cr | 87 months later | 74% |
+| [Barauni Refinery Capacity Expansion from 6.0 to 9.0 MMTPA](https://merailaka.vercel.app/india/projects/701324) | Ministry of Petroleum & Natural Gas | ₹14,810 Cr | ₹16,724 Cr | +₹1,914 Cr | 44 months later | 93% |
+| [Fatuah-Islampur incl. material modification for extension of new line from Neora to Daniawan Daniawan to Biharsharif Biharsharif to Barbigha Barbigha to Sheikhpura](https://merailaka.vercel.app/india/projects/705373) | Ministry of Railways | ₹1,473 Cr | ₹3,259 Cr | +₹1,786 Cr | 29 months later | 95% |
+| [Araria-Supaul 92 km](https://merailaka.vercel.app/india/projects/705368) | Ministry of Railways | ₹1,605 Cr | ₹2,621 Cr | +₹1,016 Cr | 34 months later | 40% |
+| [Bakhtiyarpur-Rajauli Pkg-III from km. 101.630 to km.152.520](https://merailaka.vercel.app/india/projects/618862) | Ministry of Road Transport & Highways | ₹2,156 Cr | ₹3,047 Cr | +₹890 Cr | 28 months later | 99% |
+| [Khagaria-Kusheshwarsthan 44 km](https://merailaka.vercel.app/india/projects/705364) | Ministry of Railways | ₹614 Cr | ₹1,384 Cr | +₹770 Cr | 95 months later | 51% |
 
-[All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=10)
+[All central projects, ranked and filterable →](../projects.md) · [on merailaka.vercel.app →](https://merailaka.vercel.app/india/projects?state=10)
 
 ---
 
@@ -145,11 +145,11 @@ The 6 projects in Bihar furthest above sanctioned cost, as of the Sep 2026 repor
 | Dataset | Publisher | Notes |
 |---|---|---|
 | Seat identity and boundaries (543) | [DataMeet + shijithpk 2024 supplement](https://github.com/datameet/maps/tree/master/parliamentary-constituencies) | 2008 delimitation, with the 2022 J&K and 2023 Assam orders applied. Assam, J&K and Ladakh outlines were re-georeferenced from ECI press-note PDFs and are not survey-grade. |
-| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Kaun, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
+| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Merailaka, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
 | MP roster — 18th Lok Sabha | [sansad.in (Lok Sabha Secretariat)](https://sansad.in) | sansad.in publishes constituency names with no seat number. Names resolve to a `pc_code` through an alias table and exact normalized matching only — never by similarity. |
-| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Kaun reproduces the declaration; it does not verify it. |
+| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Merailaka reproduces the declaration; it does not verify it. |
 | Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/LionStone-1/merailaka/blob/main/scripts/generate-wiki/india-index.mjs), reading the merailaka.vercel.app Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/LionStone-1/merailaka/issues/new) with the seat code and the correction._

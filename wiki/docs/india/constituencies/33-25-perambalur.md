@@ -2,7 +2,7 @@
 
 _`33-25` · पैरम्बलूर · General seat · 6 assembly segments_
 
-**[Open Perambalur on kaun.city →](https://kaun.city/india/c/33-25)** for the interactive view — the seat
+**[Open Perambalur on merailaka.vercel.app →](https://merailaka.vercel.app/india/c/33-25)** for the interactive view — the seat
 on the national map, the choropleth layers (declared cases, MPLADS utilization, attendance) and
 side-by-side comparison against any other seat.
 
@@ -12,7 +12,7 @@ side-by-side comparison against any other seat.
 
 | Field | Value |
 |---|---|
-| Kaun seat key | `33-25` |
+| Merailaka seat key | `33-25` |
 | State / UT | Tamil Nadu |
 | Seat number within the state | 25 |
 | Reservation | General (source: `2008-delimitation-order-table-b`) |
@@ -23,7 +23,7 @@ side-by-side comparison against any other seat.
 | Crosswalk verification | verified |
 | Boundary source | `datameet` |
 
-_Reservation is shown only when it comes from the Delimitation Order. Kaun does not repeat the
+_Reservation is shown only when it comes from the Delimitation Order. Merailaka does not repeat the
 SC/ST flags published in boundary files and roster APIs, because both were checked and both
 undercount ST seats._
 
@@ -70,7 +70,7 @@ geometry disagree the order's text is the fixed point — the published AC bound
 
 ## Declared record
 
-From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Kaun
+From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Merailaka
 reproduces the declaration, it does not verify it.
 
 | Declared | Value |
@@ -90,7 +90,7 @@ reproduces the declaration, it does not verify it.
 
 ## In Parliament
 
-Components, not a score. Kaun publishes what Parliament records and does not compose it into a
+Components, not a score. Merailaka publishes what Parliament records and does not compose it into a
 single ranking — attendance, questions and debates measure different things and a weighted
 average of them measures none of them.
 
@@ -123,20 +123,20 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 ## Central projects in Tamil Nadu
 
-MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
+MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Merailaka does not guess one from a project's name.
 
 The 6 projects in Tamil Nadu furthest above sanctioned cost, as of the Sep 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
-| [CBR 9 MMTPA Project](https://kaun.city/india/projects/604795) | Ministry of Petroleum & Natural Gas | ₹31,580 Cr | ₹36,354 Cr | +₹4,774 Cr | 40 months later | 10% |
-| [Mayiladuturai-Tiruvarur-Karaikkudi & Tiruturaipundi-Agastiyampalli, incl restoration of Needamangalam-Mannargudi line and Mannargudi-Pattukottai, with new material modification of Thanjavur-Pattukottai 47.2 km](https://kaun.city/india/projects/400274) | Ministry of Railways | ₹1,384 Cr | ₹3,118 Cr | +₹1,734 Cr | 133 months later | 78% |
-| [Madurai-Tuticorin via Aruppukkottai 143.5 km](https://kaun.city/india/projects/705489) | Ministry of Railways | ₹601 Cr | ₹2,053 Cr | +₹1,452 Cr | 114 months later | 14% |
-| [ALL India Institute of Medical Sciences-AIIMS Madurai](https://kaun.city/india/projects/701168) | Ministry of Health & Family Welfare | ₹1,264 Cr | ₹2,022 Cr | +₹758 Cr | 50 months later | 60% |
-| [Mahabalipuram - Pondicherry Pkg-II [Mugaiyur to Marakkanam]](https://kaun.city/india/projects/619130) | Ministry of Road Transport & Highways | ₹1,116 Cr | ₹1,464 Cr | +₹348 Cr | 15 months later | 53% |
-| [Balance works of four lane from km 43.950 Thiruvallur Bypass to km 61.470 Veppampattu Bypass passing through Thannerkulam, Thozur and Sevapet Bypass 17.520 kms of Tirupathi- Tiruttani- Chennai section of NH 205](https://kaun.city/india/projects/619222) | Ministry of Road Transport & Highways | ₹468 Cr | ₹700 Cr | +₹232 Cr | 25 months later | 98% |
+| [CBR 9 MMTPA Project](https://merailaka.vercel.app/india/projects/604795) | Ministry of Petroleum & Natural Gas | ₹31,580 Cr | ₹36,354 Cr | +₹4,774 Cr | 40 months later | 10% |
+| [Mayiladuturai-Tiruvarur-Karaikkudi & Tiruturaipundi-Agastiyampalli, incl restoration of Needamangalam-Mannargudi line and Mannargudi-Pattukottai, with new material modification of Thanjavur-Pattukottai 47.2 km](https://merailaka.vercel.app/india/projects/400274) | Ministry of Railways | ₹1,384 Cr | ₹3,118 Cr | +₹1,734 Cr | 133 months later | 78% |
+| [Madurai-Tuticorin via Aruppukkottai 143.5 km](https://merailaka.vercel.app/india/projects/705489) | Ministry of Railways | ₹601 Cr | ₹2,053 Cr | +₹1,452 Cr | 114 months later | 14% |
+| [ALL India Institute of Medical Sciences-AIIMS Madurai](https://merailaka.vercel.app/india/projects/701168) | Ministry of Health & Family Welfare | ₹1,264 Cr | ₹2,022 Cr | +₹758 Cr | 50 months later | 60% |
+| [Mahabalipuram - Pondicherry Pkg-II [Mugaiyur to Marakkanam]](https://merailaka.vercel.app/india/projects/619130) | Ministry of Road Transport & Highways | ₹1,116 Cr | ₹1,464 Cr | +₹348 Cr | 15 months later | 53% |
+| [Balance works of four lane from km 43.950 Thiruvallur Bypass to km 61.470 Veppampattu Bypass passing through Thannerkulam, Thozur and Sevapet Bypass 17.520 kms of Tirupathi- Tiruttani- Chennai section of NH 205](https://merailaka.vercel.app/india/projects/619222) | Ministry of Road Transport & Highways | ₹468 Cr | ₹700 Cr | +₹232 Cr | 25 months later | 98% |
 
-[All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=33)
+[All central projects, ranked and filterable →](../projects.md) · [on merailaka.vercel.app →](https://merailaka.vercel.app/india/projects?state=33)
 
 ---
 
@@ -145,11 +145,11 @@ The 6 projects in Tamil Nadu furthest above sanctioned cost, as of the Sep 2026 
 | Dataset | Publisher | Notes |
 |---|---|---|
 | Seat identity and boundaries (543) | [DataMeet + shijithpk 2024 supplement](https://github.com/datameet/maps/tree/master/parliamentary-constituencies) | 2008 delimitation, with the 2022 J&K and 2023 Assam orders applied. Assam, J&K and Ladakh outlines were re-georeferenced from ECI press-note PDFs and are not survey-grade. |
-| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Kaun, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
+| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Merailaka, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
 | MP roster — 18th Lok Sabha | [sansad.in (Lok Sabha Secretariat)](https://sansad.in) | sansad.in publishes constituency names with no seat number. Names resolve to a `pc_code` through an alias table and exact normalized matching only — never by similarity. |
-| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Kaun reproduces the declaration; it does not verify it. |
+| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Merailaka reproduces the declaration; it does not verify it. |
 | Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/LionStone-1/merailaka/blob/main/scripts/generate-wiki/india-index.mjs), reading the merailaka.vercel.app Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/LionStone-1/merailaka/issues/new) with the seat code and the correction._

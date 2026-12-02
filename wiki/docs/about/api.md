@@ -4,7 +4,7 @@ Public JSON APIs for consuming civic data. Free, open, CORS-enabled, no auth req
 
 All endpoints cache for 1 hour (`Cache-Control: public, max-age=3600`). All return JSON with source attribution.
 
-**Base URL:** `https://kaun.city/api/data`
+**Base URL:** `https://merailaka.vercel.app/api/data`
 
 ## Endpoints
 
@@ -12,7 +12,7 @@ All endpoints cache for 1 hour (`Cache-Control: public, max-age=3600`). All retu
 
 Historical Bengaluru 243-ward records with ward-level detail on request. This endpoint remains stable for existing consumers; its ward number is not a current GBA identity.
 
-The current 369-ward GBA boundary and its corporation-aware identifiers are available as GeoJSON at [`/bengaluru-gba-369.geojson`](https://kaun.city/bengaluru-gba-369.geojson). A current ward is identified by the pair `corporation_id` + `ward_no`, because ward numbers restart in each corporation.
+The current 369-ward GBA boundary and its corporation-aware identifiers are available as GeoJSON at [`/bengaluru-gba-369.geojson`](https://merailaka.vercel.app/bengaluru-gba-369.geojson). A current ward is identified by the pair `corporation_id` + `ward_no`, because ward numbers restart in each corporation.
 
 | Parameter | Description |
 |---|---|
@@ -23,8 +23,8 @@ The current 369-ward GBA boundary and its corporation-aware identifiers are avai
 `spending` and `potholes` are recorded on BBMP's 198-ward map (2010 delimitation), whose numbers name different places. They are allocated to the requested 243 ward by area overlap using the [BBMP-198 → DataMeet-243 crosswalk](../bengaluru/ward-crosswalk.md#bbmp-198-datameet-243) and carry an `estimate` object: `method`, `crosswalk_version`, `crosswalk` and `bbmp198_wards` (each source ward with the `bbmp198_share` of it allocated here). Before 2026-09 these fields were looked up by ward number and showed another place's figures.
 
 **Examples:**
-- All wards: [`/api/data/wards`](https://kaun.city/api/data/wards)
-- Ward 42 detail: [`/api/data/wards?ward=42`](https://kaun.city/api/data/wards?ward=42)
+- All wards: [`/api/data/wards`](https://merailaka.vercel.app/api/data/wards)
+- Ward 42 detail: [`/api/data/wards?ward=42`](https://merailaka.vercel.app/api/data/wards?ward=42)
 
 ### `GET /api/data/contractors`
 
@@ -37,9 +37,9 @@ The current 369-ward GBA boundary and its corporation-aware identifiers are avai
 | `limit` | Max results (default 100, max 500) |
 
 **Examples:**
-- Top contractors: [`/api/data/contractors?limit=10`](https://kaun.city/api/data/contractors?limit=10)
-- Flagged only: [`/api/data/contractors?flagged=true`](https://kaun.city/api/data/contractors?flagged=true)
-- Ward 42: [`/api/data/contractors?ward=42`](https://kaun.city/api/data/contractors?ward=42)
+- Top contractors: [`/api/data/contractors?limit=10`](https://merailaka.vercel.app/api/data/contractors?limit=10)
+- Flagged only: [`/api/data/contractors?flagged=true`](https://merailaka.vercel.app/api/data/contractors?flagged=true)
+- Ward 42: [`/api/data/contractors?ward=42`](https://merailaka.vercel.app/api/data/contractors?ward=42)
 
 ### `GET /api/data/reps`
 
@@ -51,8 +51,8 @@ MLA and corporator data with criminal cases, assets, attendance, LAD fund utiliz
 | `role` | Filter by role: MLA, MP, CORPORATOR |
 
 **Examples:**
-- All MLAs: [`/api/data/reps?role=MLA`](https://kaun.city/api/data/reps?role=MLA)
-- Yelahanka: [`/api/data/reps?constituency=Yelahanka`](https://kaun.city/api/data/reps?constituency=Yelahanka)
+- All MLAs: [`/api/data/reps?role=MLA`](https://merailaka.vercel.app/api/data/reps?role=MLA)
+- Yelahanka: [`/api/data/reps?constituency=Yelahanka`](https://merailaka.vercel.app/api/data/reps?constituency=Yelahanka)
 
 ### `GET /api/data/spending`
 
@@ -66,8 +66,8 @@ BBMP budget, work orders, ward-level spending by category, and property tax coll
 `ward_spending` for a `ward` is an area-overlap estimate from BBMP's 198-ward records, with the same `estimate` object as `/api/data/wards`; its `ward_no` and `ward_name` are the requested 243 ward.
 
 **Examples:**
-- City budget: [`/api/data/spending?type=budget`](https://kaun.city/api/data/spending?type=budget)
-- Work orders: [`/api/data/spending?ward=42&type=work-orders`](https://kaun.city/api/data/spending?ward=42&type=work-orders)
+- City budget: [`/api/data/spending?type=budget`](https://merailaka.vercel.app/api/data/spending?type=budget)
+- Work orders: [`/api/data/spending?ward=42&type=work-orders`](https://merailaka.vercel.app/api/data/spending?ward=42&type=work-orders)
 
 ### `GET /api/export`
 
@@ -80,7 +80,7 @@ Full ward-level dataset as downloadable CSV. Demographics, infrastructure, spend
 `all` and `ward-spending` have one row per historical 243 ward; their spending and pothole columns are allocated from BBMP's 198-ward records by area overlap (noted in the CSV footer). `ward-spending-bbmp198` is the unallocated source table, with `bbmp198_ward_no` / `bbmp198_ward_name` columns; never join those numbers to 243 or GBA ward numbers.
 
 **Example:**
-- [`/api/export?type=all`](https://kaun.city/api/export?type=all) — downloads CSV
+- [`/api/export?type=all`](https://merailaka.vercel.app/api/export?type=all) — downloads CSV
 
 ## Response format
 
@@ -90,7 +90,7 @@ All endpoints return JSON in this shape:
 {
   "data": [...],
   "count": 243,
-  "source": "kaun.city - public records aggregated from BBMP, opencity.in, OSM, CPCB",
+  "source": "merailaka.vercel.app - public records aggregated from BBMP, opencity.in, OSM, CPCB",
   "license": "Public data, MIT licensed platform"
 }
 ```
@@ -115,15 +115,15 @@ You can call these APIs from any frontend, no proxy needed.
 
 When using this data, please:
 
-1. **Cite the source** — include a link back to kaun.city or data.kaun.city
+1. **Cite the source** — include a link back to merailaka.vercel.app or Merailaka data documentation
 2. **Preserve source tags** — the `source` field in each response documents the original data provenance
 3. **Respect licenses** — data is from public records; wiki content is CC BY-SA 4.0
 
 ## Interactive data catalog
 
-The [data catalog on kaun.city](https://kaun.city/data) has "try it" links and full source attribution tables.
+The [data catalog on merailaka.vercel.app](https://merailaka.vercel.app/data) has "try it" links and full source attribution tables.
 
 ## Questions
 
-- Missing data? [Open an issue](https://github.com/kaun-city/kaun/issues/new)
+- Missing data? [Open an issue](https://github.com/LionStone-1/merailaka/issues/new)
 - Building on top of this? We'd love to hear — add yourself to the [Partners](partners.md) page via PR

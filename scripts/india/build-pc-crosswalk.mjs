@@ -1,5 +1,5 @@
 /**
- * build-pc-crosswalk.mjs — Canonical Kaun India PC Crosswalk builder.
+ * build-pc-crosswalk.mjs — Canonical Merailaka India PC Crosswalk builder.
  * Pure file artifact: no Supabase, no network at run time, no database access.
  *
  * THE PUBLIC GOOD
@@ -10,7 +10,7 @@
  * *Delimitation of Parliamentary and Assembly Constituencies Order, 2008* — but
  * only as a 571-page two-column PDF. Every open geodata copy that claims to
  * carry the mapping is wrong: DataMeet's AC shapefile ships a `PC_NO` attribute
- * that puts up to 60 ACs in a single PC. Kaun parses the Order itself, verifies
+ * that puts up to 60 ACs in a single PC. Merailaka parses the Order itself, verifies
  * it against independent geometry, and publishes the result: deterministic,
  * sourced, versioned, correctable.
  *
@@ -1288,7 +1288,7 @@ async function main() {
       "SC/ST reservation is taken from the Order, NOT from any geodata or roster field — every one of those checked was wrong.",
       "`districts_order` is authoritative (the Order's own district headings, as on the Order's stated reference dates). `district_shares` is a spatial share vector against 2011 Census districts and is INFORMATIONAL — India has split many districts since 2011.",
       "`ac_agreement` compares the Order against DataMeet AC polygons. Disagreement usually means the AC shapefile is pre-2008-delimitation for that state (DataMeet flags J&K, Jharkhand, Assam, Manipur, Nagaland and Arunachal Pradesh itself), not that the Order was misparsed.",
-      "Corrections: open an issue at github.com/kaun-city/kaun (label: pc-crosswalk).",
+      "Corrections: open an issue at github.com/LionStone-1/merailaka (label: pc-crosswalk).",
     ],
     rows: rows.map(r => {
       const { district_shares_json, ...rest } = r
@@ -1354,7 +1354,7 @@ function methodology(x) {
   const disTable = Object.entries(byStateDis).sort((a, b) => b[1] - a[1])
     .map(([s, n]) => `| ${s} | ${n} |`).join("\n")
   const flagged = rows.filter(r => r.delimitation_note)
-  return `# Kaun India PC Crosswalk — Lok Sabha 543 ↔ Assembly Constituencies ↔ Districts
+  return `# Merailaka India PC Crosswalk — Lok Sabha 543 ↔ Assembly Constituencies ↔ Districts
 
 **Version \`${CROSSWALK_VERSION}\` · generated ${generated.slice(0, 10)} · ${rows.length} parliamentary constituencies · ${acTotal} constituent-AC links · ${Object.entries(resTally).map(([k, v]) => `${v} ${k}`).join(" / ")}**
 
@@ -1371,7 +1371,7 @@ assigns up to **60 ACs to a single PC**, and its own README warns the boundaries
 for six states are pre-delimitation. Reservation status (SC/ST) is wrong in
 every source we checked, including the official Lok Sabha member API.
 
-So Kaun parses the orders themselves, verifies them against independent geometry, and
+So Merailaka parses the orders themselves, verifies them against independent geometry, and
 publishes the result: deterministic, sourced, versioned, correctable — the same
 playbook as the [Bengaluru ward crosswalk](../ward-crosswalk/METHODOLOGY.md).
 
@@ -1408,7 +1408,7 @@ therefore
     pc_code = <st_code>-<pc_no>       e.g. 29-24  = Karnataka 24-Bangalore North
     ac_code = <st_code>-<ac_no>       e.g. 29-158 = Karnataka AC 158-Hebbal
 
-shared with the Kaun India schema. \`st_code\` is the state code **the DataMeet
+shared with the Merailaka India schema. \`st_code\` is the state code **the DataMeet
 geo files carry**, read off each seat's matched DataMeet record so both sides of
 the join derive the key from the same published value. Three notes on it:
 
@@ -1635,7 +1635,7 @@ ${warn.length ? `### Builder warnings this run\n\n${warn.map(w => `- ${w}`).join
 ## Corrections
 
 This is a living dataset. To report an error open an issue at
-\`github.com/kaun-city/kaun\` with label **\`pc-crosswalk\`**, citing the PC and AC
+\`github.com/LionStone-1/merailaka\` with label **\`pc-crosswalk\`**, citing the PC and AC
 numbers and your source (ideally a gazette or ECI notification). Accepted
 corrections bump \`version\` and are logged in this file's history.
 

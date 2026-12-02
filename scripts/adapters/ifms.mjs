@@ -28,7 +28,7 @@ async function dbQuery(sql) {
   return query(sql)
 }
 
-// Kaun ward crosswalk: IFMS tags rows with the BBMP-Final-225 ward number;
+// Merailaka ward crosswalk: IFMS tags rows with the BBMP-Final-225 ward number;
 // the map/`wards`/wiki render DataMeet-243. We classify every ingested row up
 // front so it lands on the right ward (and city-wide buckets stay city-wide)
 // without waiting for a backfill. Single source of truth: the committed
@@ -72,7 +72,7 @@ const HOME_URL = `${IFMS_BASE}/?l=1`
 const DATA_URL = `${IFMS_BASE}/vss00CvStatusData.php`
 
 const HEADERS_BASE = {
-  "User-Agent": "Mozilla/5.0 (compatible; KaunBot/1.0; civic-transparency)",
+  "User-Agent": "Mozilla/5.0 (compatible; MerailakaBot/1.0; civic-transparency)",
   "Accept": "application/json, text/javascript, */*; q=0.01",
   "Referer": HOME_URL,
   "X-Requested-With": "XMLHttpRequest",

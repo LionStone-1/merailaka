@@ -1,5 +1,5 @@
 /**
- * migrate-india-schema.mjs  —  the "Kaun for India" national layer schema.
+ * migrate-india-schema.mjs  —  the "Merailaka for India" national layer schema.
  *
  * ADDITIVE ONLY, IDEMPOTENT, REVERSIBLE. Creates eight new `in_*` tables and
  * one view. Touches NO existing table, column, row, policy or grant — the
@@ -100,7 +100,7 @@ const PUBLIC_READ_TABLES = TABLES.filter(t => t !== "in_mp_affidavits")
 
 const SQL = `
 -- ===========================================================================
--- Kaun for India — national layer schema. Additive, idempotent, reversible.
+-- Merailaka for India — national layer schema. Additive, idempotent, reversible.
 -- Creates new in_* tables only; never alters an existing object.
 -- ===========================================================================
 BEGIN;
@@ -204,7 +204,7 @@ CREATE INDEX IF NOT EXISTS in_pc_source_aliases_pc_idx
 -- ---------------------------------------------------------------------------
 -- 3. in_mps — the roster. mpsno (sansad.in) is the canonical MP id; the
 --    surrogate id exists because a re-elected member may reuse mpsno across
---    terms and Kaun keeps the historical record. Rajya Sabha rows carry no
+--    terms and Merailaka keeps the historical record. Rajya Sabha rows carry no
 --    pc_code (state-level house).
 -- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS public.in_mps (

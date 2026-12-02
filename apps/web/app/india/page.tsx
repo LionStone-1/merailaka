@@ -10,7 +10,7 @@ import { PC_GEOJSON_URL } from "@/lib/india/constants"
  * themselves are a static asset the client streams — 543 multipolygons have no
  * business in an HTML payload.
  *
- * PRERENDERED, NOT PER-REQUEST. This is the front door of kaun.city and every
+ * PRERENDERED, NOT PER-REQUEST. This is the front door of merailaka.vercel.app and every
  * visitor gets byte-identical HTML: the same 543 seats, the same roster, no
  * query parameters, nothing personal. It used to be force-dynamic, which meant
  * a Vercel function and a Supabase round trip for the roster before the first

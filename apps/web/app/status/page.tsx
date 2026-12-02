@@ -287,7 +287,7 @@ export default function StatusPage() {
                 <p className="text-ink/70 text-xs mt-3 pt-3 border-t border-ink/10 leading-relaxed">
                   First public BBMP-official ↔ KGIS ward correspondence, derived deterministically by
                   spatial overlap. Methodology &amp; corrections:{" "}
-                  <a href="https://data.kaun.city/bengaluru/ward-crosswalk/" target="_blank" rel="noopener noreferrer" className="font-mono text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">data.kaun.city/bengaluru/ward-crosswalk</a>
+                  <a href="https://github.com/LionStone-1/merailaka/blob/main/wiki/docs/bengaluru/ward-crosswalk.md" target="_blank" rel="noopener noreferrer" className="font-mono text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">Ward crosswalk documentation</a>
                 </p>
               </div>
             </section>
@@ -506,7 +506,7 @@ export default function StatusPage() {
                 Auto-refreshes every 30s · Last checked {lastRefresh.toLocaleTimeString()}
               </p>
               <p className="text-ink/60 text-xs">
-                kaun.city · open source civic accountability
+                merailaka.vercel.app · open source civic accountability
               </p>
             </div>
           </>

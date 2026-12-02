@@ -2,7 +2,7 @@ name: Migrate India Schema
 
 # One-off. Manual only. Defaults to dry-run so a careless click previews
 # (read-only) instead of writing. Creates the eight new in_* tables + the
-# central-project diff view for the "Kaun for India" national layer.
+# central-project diff view for the "Merailaka for India" national layer.
 #
 # ADDITIVE ONLY — no existing table, column, row, policy or grant is touched,
 # and the script is idempotent, so a re-run after a partial failure is safe.

@@ -1,8 +1,8 @@
 name: Refresh Sakala Performance
 
 # Sakala (sakala.kar.nic.in) refuses GitHub Actions runners with "Host not in
-# allowlist" 403s. On 2026-09-17 it answered Kaun's Vercel functions in Mumbai,
-# so this job sends its requests through Kaun's India egress relay
+# allowlist" 403s. On 2026-09-17 it answered Merailaka's Vercel functions in Mumbai,
+# so this job sends its requests through Merailaka's India egress relay
 # (apps/web/lib/egress.mjs) and runs monthly again.
 #
 # Fallback if the relay is ever refused too: run
@@ -37,7 +37,7 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           SUPABASE_MANAGEMENT_TOKEN: ${{ secrets.SUPABASE_MANAGEMENT_TOKEN }}
-          KAUN_EGRESS_URL: https://kaun.city/api/egress
+          KAUN_EGRESS_URL: https://merailaka.vercel.app/api/egress
           KAUN_EGRESS_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
           ARGS=""

@@ -11,14 +11,14 @@
  *   SUPABASE_URL, SUPABASE_SERVICE_KEY   (or KAUN_LOCAL_PG for local testing)
  *
  * v1 SCOPE: Lok Sabha 2024 WINNERS only. Losing candidates' affidavits are on
- * the same pages if they are ever wanted; nothing on kaun.city shows them, and
+ * the same pages if they are ever wanted; nothing on merailaka.vercel.app shows them, and
  * scraping ~8,000 extra pages for data no surface renders is not a polite use
  * of a volunteer-run site.
  *
  * Static per election (LS2024 does not change until LS2029 apart from bypolls),
  * so this is manual-dispatch, never a cron.
  *
- * FIELD SCOPE mirrors what kaun.city already shows for MLAs — criminal cases
+ * FIELD SCOPE mirrors what merailaka.vercel.app already shows for MLAs — criminal cases
  * (WardCard's headline trigger and the map-layer choropleth), age, profession,
  * education, and declared net worth over time (the "Net-worth growth (term)"
  * row on ward wiki pages). in_mp_affidavits stores money in whole rupees as
@@ -53,7 +53,7 @@
  *     mark every clean candidate as unknown. This parser writes an explicit 0
  *     when the page parsed cleanly; in_mp_affidavits_cases_explicit enforces it.
  *   - robots.txt only disallows ?printer=true / ?print=true. Nothing here
- *     touches those; requests are 2.5s apart, cached on disk, Kaun-identified.
+ *     touches those; requests are 2.5s apart, cached on disk, Merailaka-identified.
  *   - The whole state→constituency map is on ONE page (myneta.info/LokSabha2024/),
  *     so discovery costs a single request rather than 36.
  */

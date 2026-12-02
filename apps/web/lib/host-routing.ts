@@ -9,18 +9,18 @@
  *             Lives at / and reads its city from ?city=<id>.
  *
  * Until now the root domain served CITY and there were no subdomains. The plan
- * is for kaun.city to become NATIONAL and each city to move to its own
- * subdomain (bengaluru.kaun.city, hyderabad.kaun.city, …).
+ * is for merailaka.vercel.app to become NATIONAL and each city to move to its own
+ * subdomain (bengaluru.merailaka.vercel.app, hyderabad.merailaka.vercel.app, …).
  *
  * THE CUTOVER MECHANISM IS A SINGLE ENV VAR.
  * -------------------------------------------
  * With NEXT_PUBLIC_INDIA_ROOT unset (or "0") this module changes NOTHING that a
- * visitor to kaun.city can see. The root keeps serving Bengaluru exactly as it
- * does today; the India surface is reachable at kaun.city/india/* and nowhere
+ * visitor to merailaka.vercel.app can see. The root keeps serving Bengaluru exactly as it
+ * does today; the India surface is reachable at merailaka.vercel.app/india/* and nowhere
  * else. So merging this PR is safe before any DNS record exists.
  *
  * Ordinarily, setting NEXT_PUBLIC_INDIA_ROOT=1 flips the root to the India layer and starts
- * permanently redirecting the city UI's entry URLs to bengaluru.kaun.city.
+ * permanently redirecting the city UI's entry URLs to bengaluru.merailaka.vercel.app.
  * Bharat flips it AFTER the subdomain resolves — see the PR body's rollout
  * section. Flipping it early would 308 real traffic at a host that does not
  * exist yet, which is why the order matters and why the flag exists at all.
@@ -32,7 +32,7 @@
  * /api/* on ANY host, ever. Those routes are load-bearing outside the browser:
  * the weekly wiki generator, the cron workflows that authenticate with
  * CRON_SECRET, and the stable file exports the BNP partnership pulls all call
- * kaun.city/api/... . They are passed through before any other rule runs, and
+ * merailaka.vercel.app/api/... . They are passed through before any other rule runs, and
  * tests/host-routing.test.mjs asserts that for every mode and every host.
  *
  * Pure functions only — no next/server import — so the node:test suite can
@@ -56,7 +56,7 @@ export const LEGACY_CITY_ID = "bengaluru"
 export const LEGACY_CITY_LABEL = "Bengaluru"
 
 /**
- * Temporary public-surface decision: keep kaun.city on Bengaluru while the
+ * Temporary public-surface decision: keep merailaka.vercel.app on Bengaluru while the
  * current GBA ward migration settles. This intentionally overrides the old
  * production cutover flag; replace the return value with the old env check to
  * restore India-root control after the validation period.
@@ -69,7 +69,7 @@ export function indiaRootEnabled(): boolean {
  * The open-data wiki. A separate MkDocs deploy on its own host, so it is the one
  * surface whose URL is the same absolute string in every mode.
  */
-export const DATA_SURFACE_URL = "https://data.kaun.city"
+export const DATA_SURFACE_URL = "https://github.com/LionStone-1/merailaka/blob/main/wiki/docs/index.md"
 
 /**
  * The domain to assume when there is no request Host header to read.
@@ -91,7 +91,7 @@ export const DATA_SURFACE_URL = "https://data.kaun.city"
  * bengaluru.localhost:3000; the per-request pages (the tracker, the city UI)
  * still read the real host and stay dev-correct.
  */
-export const PRODUCTION_ROOT_DOMAIN = "kaun.city"
+export const PRODUCTION_ROOT_DOMAIN = "merailaka.vercel.app"
 
 /**
  * Root-domain paths that belong to the CITY surface, not the national one.
@@ -133,7 +133,7 @@ export type SurfaceDecision =
   | { action: "redirect"; url: string; status: 308 }
 
 export interface HostContext {
-  /** Request Host header, e.g. "bengaluru.kaun.city" or "localhost:3000". */
+  /** Request Host header, e.g. "bengaluru.merailaka.vercel.app" or "localhost:3000". */
   host: string
   pathname: string
   /** Raw query string including "?" , or "". */
@@ -160,7 +160,7 @@ function portSuffix(host: string): string {
 
 /**
  * The city whose subdomain this is, or null.
- * Matches bengaluru.kaun.city and bengaluru.localhost:3000 alike — browsers
+ * Matches bengaluru.merailaka.vercel.app and bengaluru.localhost:3000 alike — browsers
  * resolve *.localhost to the loopback address, so a developer can hit the city
  * surface locally without editing /etc/hosts.
  */
@@ -174,14 +174,14 @@ export function cityFromHost(host: string): string | null {
  * The domain the city subdomains hang off, derived from the current host so
  * production, preview and localhost all build correct absolute URLs.
  *
- *   kaun.city                -> kaun.city
- *   www.kaun.city            -> kaun.city
- *   bengaluru.kaun.city      -> kaun.city
+ *   merailaka.vercel.app                -> merailaka.vercel.app
+ *   www.merailaka.vercel.app            -> merailaka.vercel.app
+ *   bengaluru.merailaka.vercel.app      -> merailaka.vercel.app
  *   bengaluru.localhost:3000 -> localhost:3000
- *   "" (prerendered)         -> kaun.city
+ *   "" (prerendered)         -> merailaka.vercel.app
  *
  * Stripping a city label matters: a "go to the national layer" link rendered on
- * bengaluru.kaun.city has to point at kaun.city, not at bengaluru.kaun.city.
+ * bengaluru.merailaka.vercel.app has to point at merailaka.vercel.app, not at bengaluru.merailaka.vercel.app.
  */
 export function rootDomain(host: string): string {
   // No Host header: an ISR-rendered page. See PRODUCTION_ROOT_DOMAIN.
@@ -346,7 +346,7 @@ export function surfaceLinks(
   return [
     { id: "india", label: "India", ...india },
     { id: "city", label: LEGACY_CITY_LABEL, ...city },
-    // The Data (data.kaun.city) chip is hidden for now — Bharat's call at the
+    // The Data (Merailaka data documentation) chip is hidden for now — Bharat's call at the
     // 2026-07-26 cutover: two chips until the wiki surface has its moment.
     // The wiki keeps linking INTO the app; restore by re-adding the entry.
     // { id: "data", label: "Data", href: DATA_SURFACE_URL, external: true },

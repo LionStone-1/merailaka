@@ -4,7 +4,7 @@
 // Env:   SUPABASE_URL, SUPABASE_SERVICE_KEY, SUPABASE_MANAGEMENT_TOKEN
 //
 // sakala.kar.nic.in refuses GitHub Actions runners ("Host not in allowlist").
-// The scheduled workflow sends its requests through Kaun's India egress relay
+// The scheduled workflow sends its requests through Merailaka's India egress relay
 // (scripts/lib/egress.mjs), which Sakala answers. Two other modes remain:
 //
 //   --fetch-only --out=<path>   Scrape + parse only, write rows to a JSON
@@ -53,7 +53,7 @@ async function main() {
     const cookieStr0 = Object.entries(cookies).map(([k, v]) => `${k}=${v}`).join("; ")
     const r0 = await egressFetch(hopUrl, {
       headers: {
-        "User-Agent": "Mozilla/5.0 (compatible; KaunBot/1.0)",
+        "User-Agent": "Mozilla/5.0 (compatible; MerailakaBot/1.0)",
         ...(cookieStr0 ? { Cookie: cookieStr0 } : {}),
       },
       redirect: "manual",

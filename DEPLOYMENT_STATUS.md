@@ -1,4 +1,4 @@
-# Independent Kaun deployment status
+# Independent Merailaka deployment status
 
 Updated 1 December 2026.
 
@@ -7,7 +7,7 @@ Updated 1 December 2026.
 | Resource | Location |
 | --- | --- |
 | Public application | [merailaka.vercel.app](https://merailaka.vercel.app) |
-| Private source repository | [LionStone-1/kaun](https://github.com/LionStone-1/kaun) |
+| Private source repository | [LionStone-1/merailaka](https://github.com/LionStone-1/merailaka) |
 | Vercel project | [cotra-ders-projects/kaun](https://vercel.com/cotra-ders-projects/kaun) |
 | Supabase Free, Mumbai | [uhfiiwbjaqgtdbffpkyu](https://supabase.com/dashboard/project/uhfiiwbjaqgtdbffpkyu) |
 | Upstream source | [8c9a98eb00abcce8faaf14cbf69e24c6e6e0ceda](https://github.com/kaun-city/kaun/commit/8c9a98eb00abcce8faaf14cbf69e24c6e6e0ceda) |
@@ -34,7 +34,7 @@ All 21 migrations applied, including the schema baseline, PostGIS 3.3.7, functio
 
 The national loader left four roster rows without a verified constituency match. It reported that the PRS supplemental CSV lacked an expected column. Budget estimates are historical and do not represent actual disbursements. The KPPP import is a bounded snapshot of published notices with portal attribution. Historical award, contractor and work-order coverage is incomplete.
 
-OpenCity’s work-order download returned HTTP 403. IFMS established a session and then returned HTTP 500 for its public ward list. For production-only historical records, obtain a privacy-filtered export or source manifest from the [Kaun maintainers](https://github.com/kaun-city/kaun/issues). Request public work orders, derived contractor profiles, ward statistics, representative performance and office records with dataset redistribution terms and source URLs. Exclude citizen submissions, precise private report coordinates, votes, analytics and internal credentials. The [upstream data commons](https://data.kaun.city/) and `docs/data-sources.md` describe the original sources.
+OpenCity’s work-order download returned HTTP 403. IFMS established a session and then returned HTTP 500 for its public ward list. For production-only historical records, obtain a privacy-filtered export or source manifest from the [Merailaka maintainers](https://github.com/LionStone-1/merailaka/issues). Request public work orders, derived contractor profiles, ward statistics, representative performance and office records with dataset redistribution terms and source URLs. Exclude citizen submissions, precise private report coordinates, votes, analytics and internal credentials. The [upstream data commons](https://github.com/LionStone-1/merailaka/blob/main/wiki/docs/index.md) and `docs/data-sources.md` describe the original sources.
 
 ## Verification
 
@@ -44,7 +44,7 @@ OpenCity’s work-order download returned HTTP 403. IFMS established a session a
 | Civic APIs | Ward, spending and contractor APIs returned 200 on the database-backed deployment. Contractor coverage still depends on historical source ingestion. |
 | Spatial lookup | A deployed pin resolved to Tilak Nagara and its overlapping legacy ward, Byrasandra. |
 | Reporting and permissions | Redis is connected. Invalid submissions return 400 and unauthenticated admin requests return 401. Pending photos have a private bucket and approved photos have a public bucket. Three isolated route tests passed for successful submission, malformed identity rejection and migration compatibility. Invalid deployed submissions return 400. A production synthetic write was declined by automatic approval review, leaving actual production photo moderation unverified. |
-| AI | Ask Kaun uses the owned free Groq account and read-only civic tools. The deployed assistant returned Jayanagar East, ward 11, South. This matched the spatial database record. Other OpenAI-dependent automation and live research have no paid key. |
+| AI | Ask Merailaka uses the owned free Groq account and read-only civic tools. The deployed assistant returned Jayanagar East, ward 11, South. This matched the spatial database record. Other OpenAI-dependent automation and live research have no paid key. |
 | Local checks | 884 Node tests passed and four were skipped. Type checking and the Vercel production build passed. Web lint reported no errors. The production dependency audit reported zero advisories. The release GitHub Actions CI passed. |
 
 ## Maintenance
@@ -59,9 +59,9 @@ OpenCity’s work-order download returned HTTP 403. IFMS established a session a
 
 The current deployment uses Vercel Hobby, Supabase Free, Upstash Free and a Groq free-tier key. Estimated baseline is US$0/month within applicable quotas. Vercel Pro and Supabase Pro together would start at about US$45/month before overages. No paid plan was enabled during setup. [Vercel pricing](https://vercel.com/pricing) [Supabase pricing](https://supabase.com/pricing) [Upstash pricing](https://upstash.com/pricing/redis) [Groq limits](https://console.groq.com/docs/rate-limits)
 
-## CivicLens branding update
+## Merailaka branding
 
-The independently operated application is named CivicLens. Visible app labels and metadata use this name, with the upstream source attribution and MIT license retained. RTI drafting uses the configured Groq provider. Existing Vercel and GitHub resource addresses remain the maintenance destinations listed above.
+The independently operated application is named Merailaka. Visible app labels and metadata use this name, with the upstream source attribution and MIT license retained. RTI drafting uses the configured Groq provider. Existing Vercel and GitHub resource addresses remain the maintenance destinations listed above.
 
 The historical awards snapshot imported atomically and its committed counts were independently verified. Its weekly refresh uses the original adapter, a verified TLS connection, a PostgreSQL advisory lock, snapshot freshness and size checks, and encrypted repository credentials. Award records retain the upstream ODbL attribution. Historical BBMP work-order and derived contractor-profile data still require an available authorized source.
 

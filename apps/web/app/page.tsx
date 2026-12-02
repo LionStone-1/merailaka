@@ -131,7 +131,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
 export default async function Page() {
   // The surface switcher needs to know which host served this page: on
-  // bengaluru.kaun.city the link to the national layer is an absolute URL back
+  // bengaluru.merailaka.vercel.app the link to the national layer is an absolute URL back
   // to the root domain. This route is already dynamic (generateMetadata reads
   // searchParams), so reading a header costs nothing.
   const host = (await headers()).get("host") ?? ""

@@ -76,12 +76,12 @@ const ENDPOINTS = [
 const DATA_SOURCES = [
   { name: "BBMP Work Orders", records: "7,136", period: "2024-25", source: "opencity.in", url: "https://data.opencity.in" },
   { name: "Contractor Profiles", records: "1,305", period: "2024-25", source: "Entity-resolved from work orders", url: null },
-  { name: "Tenders and Awarded Suppliers", records: "131,551 tenders", period: "2009 – Aug 2026", source: "Vonter/blr-tenders-bids (ODbL 1.0)", url: "https://data.kaun.city/bengaluru/sources/blr-tenders-bids/" },
+  { name: "Tenders and Awarded Suppliers", records: "131,551 tenders", period: "2009 – Aug 2026", source: "Vonter/blr-tenders-bids (ODbL 1.0)", url: "https://github.com/LionStone-1/merailaka/blob/main/wiki/docs/bengaluru/sources/blr-tenders-bids.md" },
   { name: "Elected Representatives", records: "28 ACs", period: "2023 election", source: "MyNeta / EC affidavits", url: "https://myneta.info" },
   { name: "Rep Report Cards", records: "28 MLAs", period: "2018-23 term", source: "CIVIC Bengaluru via opencity.in", url: "https://opencity.in" },
   { name: "Current Ward Boundaries", records: "369 wards / 5 corporations", period: "Final, Dec 2025", source: "OpenCity (GBA delimitation)", url: "https://data.opencity.in/dataset/gba-wards-delimitation-2025" },
   { name: "Historical Data Boundaries", records: "243 wards", period: "2022 delimitation", source: "DataMeet", url: "https://github.com/datameet" },
-  { name: "Ward Crosswalk (225↔243)", records: "225 wards", period: "v2023f-2026.05", source: "Merailaka-derived (opencity KML + datameet)", url: "https://data.kaun.city/bengaluru/ward-crosswalk/" },
+  { name: "Ward Crosswalk (225↔243)", records: "225 wards", period: "v2023f-2026.05", source: "Merailaka-derived (opencity KML + datameet)", url: "https://github.com/LionStone-1/merailaka/blob/main/wiki/docs/bengaluru/ward-crosswalk.md" },
   { name: "Traffic Signals", records: "Per ward", period: "2026", source: "OpenStreetMap Overpass API", url: "https://openstreetmap.org" },
   { name: "Bus Stops + Routes", records: "Per ward", period: "2026", source: "BMTC via opencity.in", url: "https://data.opencity.in" },
   { name: "Ward Spending", records: "198 wards", period: "2018-2023", source: "BBMP work orders categorised", url: "https://data.opencity.in/dataset/bbmp-work-orders-categorised-2018-2023" },
@@ -111,7 +111,7 @@ export default function DataCatalog() {
             journalism, research, and public interest. All data from public records.
           </p>
           <div className="flex flex-wrap items-center gap-x-3 mt-2 text-xs">
-            <a href="https://github.com/kaun-city/kaun" target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center ${TEXT_LINK}`}>GitHub</a>
+            <a href="https://github.com/LionStone-1/merailaka" target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center ${TEXT_LINK}`}>GitHub</a>
             <span aria-hidden="true" className="text-ink/60">·</span>
             <a href="/status" className="inline-flex min-h-11 items-center text-ink/75 underline decoration-ink/30 underline-offset-2 hover:text-ink hover:decoration-ink">System Status</a>
             <span aria-hidden="true" className="text-ink/60">·</span>
@@ -177,9 +177,9 @@ export default function DataCatalog() {
               renders the final 369 GBA wards; this crosswalk remains the documented bridge for older records.
             </p>
             <div className="flex flex-wrap gap-2 mt-3">
-              <a href="https://data.kaun.city/bengaluru/ward-crosswalk/bbmp2023_225_to_datameet_243.csv" target="_blank" rel="noopener noreferrer" className={LINK_CHIP}>CSV</a>
-              <a href="https://data.kaun.city/bengaluru/ward-crosswalk/bbmp2023_225_to_datameet_243.json" target="_blank" rel="noopener noreferrer" className={LINK_CHIP}>JSON</a>
-              <a href="https://data.kaun.city/bengaluru/ward-crosswalk/" target="_blank" rel="noopener noreferrer" className={LINK_CHIP}>Methodology</a>
+              <a href="https://github.com/LionStone-1/merailaka/blob/main/wiki/docs/bengaluru/ward-crosswalk/bbmp2023_225_to_datameet_243.csv" target="_blank" rel="noopener noreferrer" className={LINK_CHIP}>CSV</a>
+              <a href="https://github.com/LionStone-1/merailaka/blob/main/wiki/docs/bengaluru/ward-crosswalk/bbmp2023_225_to_datameet_243.json" target="_blank" rel="noopener noreferrer" className={LINK_CHIP}>JSON</a>
+              <a href="https://github.com/LionStone-1/merailaka/blob/main/wiki/docs/bengaluru/ward-crosswalk.md" target="_blank" rel="noopener noreferrer" className={LINK_CHIP}>Methodology</a>
             </div>
           </div>
         </section>
@@ -224,10 +224,10 @@ fetch("${SITE_URL}/api/data/wards?ward=42")
 
         <div className="border-t border-ink/15 pt-4 text-center space-y-1">
           <p className="text-ink/60 text-xs">
-            All data is from public records. kaun.city aggregates and serves — we don&apos;t generate the underlying data.
+            All data is from public records. merailaka.vercel.app aggregates and serves — we don&apos;t generate the underlying data.
           </p>
           <p className="text-ink/60 text-xs">
-            kaun.city · open source civic accountability · MIT license
+            merailaka.vercel.app · open source civic accountability · MIT license
           </p>
         </div>
       </div>

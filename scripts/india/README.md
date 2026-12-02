@@ -1,6 +1,6 @@
 # scripts/india — national layer pipelines
 
-Adapters for the "Kaun for India" tables (`in_*`). Schema and rationale:
+Adapters for the "Merailaka for India" tables (`in_*`). Schema and rationale:
 [docs/design-india-schema.md](../../docs/design-india-schema.md).
 
 Every loader is **dry-run by default**. Run one with no flags and it extracts,
@@ -85,7 +85,7 @@ artifact and degrades gracefully (loud warning, no write) if it is absent.
 | `pc-code.mjs` | the canonical `pc_code` key and conservative name normalization |
 | `pc-reference.mjs` | the 543-seat reference (database, else the crosswalk artifact), state-name folding, and the one sanctioned `resolve()` |
 | `sink.mjs` | the write path: dry-run / local-Postgres / Supabase, idempotent upserts, duplicate collapsing, review files |
-| `http.mjs` | polite fetch — Kaun UA, per-host delay, bounded retries, on-disk cache |
+| `http.mjs` | polite fetch — Merailaka UA, per-host delay, bounded retries, on-disk cache |
 | `xlsx.mjs` | a dependency-free .xlsx reader for the Zenodo bulk export |
 | `cli.mjs` | flag parsing and the `--apply` gate |
 

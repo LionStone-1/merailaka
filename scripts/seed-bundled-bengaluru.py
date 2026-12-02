@@ -1,4 +1,4 @@
-"""Emit idempotent SQL for the sourced Bengaluru records bundled with Kaun."""
+"""Emit idempotent SQL for the sourced Bengaluru records bundled with Merailaka."""
 import csv
 import json
 import re
@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 DATA = Path(__file__).resolve().parents[1] / "data"
-SOURCE = "https://github.com/kaun-city/kaun/blob/8c9a98eb00abcce8faaf14cbf69e24c6e6e0ceda/data/"
+SOURCE = "https://github.com/LionStone-1/merailaka/blob/8c9a98eb00abcce8faaf14cbf69e24c6e6e0ceda/data/"
 
 
 def sql_literal(value):

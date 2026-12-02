@@ -9,7 +9,7 @@
  *     who won the November 2024 by-election;
  *   - Nanded (27-16): Vasantrao Chavan's affidavit linked to his son Ravindra,
  *     who won the by-election after his death.
- * kaun.city's MP card showed their declared assets, cases and education as
+ * merailaka.vercel.app's MP card showed their declared assets, cases and education as
  * the sitting member's.
  *
  * So mp_id now names the member who FILED the affidavit, and every surface

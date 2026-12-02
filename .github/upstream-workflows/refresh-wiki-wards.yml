@@ -57,7 +57,7 @@ jobs:
             wiki/docs/bengaluru/work-orders.md | xargs)
           gh pr create \
             --title "wiki: auto-refresh ward pages ($(date -u +%Y-%m-%d))" \
-            --body "Scheduled refresh by \`refresh-wiki-wards\` workflow. Pulls from the kaun.city public APIs; pushes only if content actually changed. $STATS."
+            --body "Scheduled refresh by \`refresh-wiki-wards\` workflow. Pulls from the merailaka.vercel.app public APIs; pushes only if content actually changed. $STATS."
 
           # Two identities on purpose. The PR is opened by GITHUB_TOKEN, so its
           # author is github-actions[bot]; KAUN_BOT_TOKEN (a PAT owned by the org

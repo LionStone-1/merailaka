@@ -364,7 +364,7 @@ interface NewsItem {
 async function fetchRSS(url: string, sourceName: string, limit = 15): Promise<NewsItem[] | null> {
   try {
     const res = await fetch(url, {
-      headers: { "User-Agent": "kaun-city/1.0 (https://kaun.city; civic accountability)" },
+      headers: { "User-Agent": "merailaka/1.0 (https://merailaka.vercel.app; civic accountability)" },
       signal: AbortSignal.timeout(8000),
     })
     if (!res.ok) return null

@@ -1,4 +1,4 @@
-# Adding a City to Kaun
+# Adding a City to Merailaka
 
 You don't need to write code to add a city. You need:
 1. Ward/zone boundary GeoJSON
@@ -72,7 +72,7 @@ cities/
 
 PR title: `feat: add [City Name]`
 
-We'll review, ask questions if needed, and merge. The city will appear on kaun.city once live data is confirmed.
+We'll review, ask questions if needed, and merge. The city will appear on merailaka.vercel.app once live data is confirmed.
 
 ---
 

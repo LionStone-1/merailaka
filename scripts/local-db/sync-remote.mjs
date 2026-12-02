@@ -1,9 +1,9 @@
 /**
- * Create/update Kaun's local Supabase clone from the hosted PostgreSQL DB.
+ * Create/update Merailaka's local Supabase clone from the hosted PostgreSQL DB.
  *
  * Required: KAUN_REMOTE_DB_URL (a percent-encoded Supabase connection string).
  * Data is written under supabase/.local/ and is deliberately git-ignored.
- * The schema baseline is created once, before Kaun's incremental migrations.
+ * The schema baseline is created once, before Merailaka's incremental migrations.
  */
 import { mkdirSync } from "node:fs"
 import {

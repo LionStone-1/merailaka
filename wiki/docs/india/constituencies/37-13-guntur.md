@@ -2,7 +2,7 @@
 
 _`37-13` · गुंटूर · General seat · 7 assembly segments_
 
-**[Open Guntur on kaun.city →](https://kaun.city/india/c/37-13)** for the interactive view — the seat
+**[Open Guntur on merailaka.vercel.app →](https://merailaka.vercel.app/india/c/37-13)** for the interactive view — the seat
 on the national map, the choropleth layers (declared cases, MPLADS utilization, attendance) and
 side-by-side comparison against any other seat.
 
@@ -12,7 +12,7 @@ side-by-side comparison against any other seat.
 
 | Field | Value |
 |---|---|
-| Kaun seat key | `37-13` |
+| Merailaka seat key | `37-13` |
 | State / UT | Andhra Pradesh |
 | Seat number within the state | 13 |
 | Reservation | General (source: `2008-delimitation-order-table-b`) |
@@ -23,7 +23,7 @@ side-by-side comparison against any other seat.
 | Crosswalk verification | mostly-verified |
 | Boundary source | `datameet` |
 
-_Reservation is shown only when it comes from the Delimitation Order. Kaun does not repeat the
+_Reservation is shown only when it comes from the Delimitation Order. Merailaka does not repeat the
 SC/ST flags published in boundary files and roster APIs, because both were checked and both
 undercount ST seats._
 
@@ -71,7 +71,7 @@ geometry disagree the order's text is the fixed point — the published AC bound
 
 ## Declared record
 
-From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Kaun
+From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Merailaka
 reproduces the declaration, it does not verify it.
 
 | Declared | Value |
@@ -132,20 +132,20 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 ## Central projects in Andhra Pradesh
 
-MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
+MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Merailaka does not guess one from a project's name.
 
 The 6 projects in Andhra Pradesh furthest above sanctioned cost, as of the Sep 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
-| [Polavaram Irrigation Project](https://kaun.city/india/projects/701415) | Department of Water Resources, River Development & GR | ₹10,151 Cr | ₹55,549 Cr | +₹45,398 Cr | 62 months later | 86% |
-| [Nadikude-Srikalahasti 308.7 km](https://kaun.city/india/projects/400298) | Ministry of Railways | ₹2,312 Cr | ₹5,906 Cr | +₹3,594 Cr | 10 months later | 42% |
-| [Guntakal - Guntur 401.47 km](https://kaun.city/india/projects/705633) | Ministry of Railways | ₹3,733 Cr | ₹4,771 Cr | +₹1,038 Cr | 12 months later | 94% |
-| [Sardar Gouthu Latchanna Thotapalli Barrage Project](https://kaun.city/india/projects/400100) | Department of Water Resources, River Development & GR | ₹353 Cr | ₹1,023 Cr | +₹670 Cr | 96 months later | 96% |
-| [Renigunta - Poyya - Naidupeta km 124.60 to km 183.4 of NH 71](https://kaun.city/india/projects/618700) | Ministry of Road Transport & Highways | ₹1,863 Cr | ₹2,510 Cr | +₹647 Cr | 33 months later | 99% |
-| [6L of Anandapuram Pendurthi Anakapalli Section from km. 681.000 to km. 731.780 of NH-16](https://kaun.city/india/projects/618579) | Ministry of Road Transport & Highways | ₹2,527 Cr | ₹2,957 Cr | +₹430 Cr | 64 months later | 100% |
+| [Polavaram Irrigation Project](https://merailaka.vercel.app/india/projects/701415) | Department of Water Resources, River Development & GR | ₹10,151 Cr | ₹55,549 Cr | +₹45,398 Cr | 62 months later | 86% |
+| [Nadikude-Srikalahasti 308.7 km](https://merailaka.vercel.app/india/projects/400298) | Ministry of Railways | ₹2,312 Cr | ₹5,906 Cr | +₹3,594 Cr | 10 months later | 42% |
+| [Guntakal - Guntur 401.47 km](https://merailaka.vercel.app/india/projects/705633) | Ministry of Railways | ₹3,733 Cr | ₹4,771 Cr | +₹1,038 Cr | 12 months later | 94% |
+| [Sardar Gouthu Latchanna Thotapalli Barrage Project](https://merailaka.vercel.app/india/projects/400100) | Department of Water Resources, River Development & GR | ₹353 Cr | ₹1,023 Cr | +₹670 Cr | 96 months later | 96% |
+| [Renigunta - Poyya - Naidupeta km 124.60 to km 183.4 of NH 71](https://merailaka.vercel.app/india/projects/618700) | Ministry of Road Transport & Highways | ₹1,863 Cr | ₹2,510 Cr | +₹647 Cr | 33 months later | 99% |
+| [6L of Anandapuram Pendurthi Anakapalli Section from km. 681.000 to km. 731.780 of NH-16](https://merailaka.vercel.app/india/projects/618579) | Ministry of Road Transport & Highways | ₹2,527 Cr | ₹2,957 Cr | +₹430 Cr | 64 months later | 100% |
 
-[All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=37)
+[All central projects, ranked and filterable →](../projects.md) · [on merailaka.vercel.app →](https://merailaka.vercel.app/india/projects?state=37)
 
 ---
 
@@ -154,11 +154,11 @@ The 6 projects in Andhra Pradesh furthest above sanctioned cost, as of the Sep 2
 | Dataset | Publisher | Notes |
 |---|---|---|
 | Seat identity and boundaries (543) | [DataMeet + shijithpk 2024 supplement](https://github.com/datameet/maps/tree/master/parliamentary-constituencies) | 2008 delimitation, with the 2022 J&K and 2023 Assam orders applied. Assam, J&K and Ladakh outlines were re-georeferenced from ECI press-note PDFs and are not survey-grade. |
-| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Kaun, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
+| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Merailaka, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
 | MP roster — 18th Lok Sabha | [sansad.in (Lok Sabha Secretariat)](https://sansad.in) | sansad.in publishes constituency names with no seat number. Names resolve to a `pc_code` through an alias table and exact normalized matching only — never by similarity. |
-| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Kaun reproduces the declaration; it does not verify it. |
+| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Merailaka reproduces the declaration; it does not verify it. |
 | Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/LionStone-1/merailaka/blob/main/scripts/generate-wiki/india-index.mjs), reading the merailaka.vercel.app Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/LionStone-1/merailaka/issues/new) with the seat code and the correction._

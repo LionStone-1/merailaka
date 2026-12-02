@@ -170,9 +170,9 @@ function seat(overrides = {}) {
 
 test("every seat page links to its live counterpart, near the top", () => {
   const md = seat()
-  assert.match(md, /https:\/\/kaun\.city\/india\/c\/29-25/)
+  assert.match(md, /https:\/\/merailaka\.vercel\.app\/india\/c\/29-25/)
   // "near the top" is load-bearing: it is how a wiki reader reaches the app.
-  const lineNo = md.split("\n").findIndex(l => l.includes("kaun.city/india/c/29-25"))
+  const lineNo = md.split("\n").findIndex(l => l.includes("merailaka.vercel.app/india/c/29-25"))
   assert.ok(lineNo >= 0 && lineNo < 8, `live link should be in the first few lines, was line ${lineNo}`)
 })
 
@@ -253,10 +253,10 @@ test("an empty projects table renders a deliberate pending state, not a broken p
     changesMissing: false, stateNameByCode: new Map(),
   })
   assert.match(md, /First monthly load pending/)
-  assert.match(md, /Kaun holds no MoSPI Flash Report data yet/)
+  assert.match(md, /Merailaka holds no MoSPI Flash Report data yet/)
   // it must not print an empty ranking table
   assert.doesNotMatch(md, /\| # \| Project \|/)
-  assert.match(md, /kaun\.city\/india\/projects/)
+  assert.match(md, /merailaka\.vercel\.app\/india\/projects/)
 })
 
 test("without the staleness view the page falls back and says which question it is answering", () => {
@@ -326,10 +326,10 @@ test("the index states what is loaded rather than leaving blanks to be guessed a
   })
   assert.match(md, /What is loaded right now/)
   assert.match(md, /not loaded yet/)
-  assert.match(md, /https:\/\/kaun\.city\/india/)
+  assert.match(md, /https:\/\/merailaka\.vercel\.app\/india/)
   // every seat row links to both the wiki page and the live page
   assert.match(md, /\[Bangalore Central\]\(29-25-bangalore-central\.md\)/)
-  assert.match(md, /https:\/\/kaun\.city\/india\/c\/29-25/)
+  assert.match(md, /https:\/\/merailaka\.vercel\.app\/india\/c\/29-25/)
 })
 
 test("the index distinguishes a vacant seat from an unmatched one", () => {

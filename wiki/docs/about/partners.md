@@ -12,9 +12,9 @@ BNP is a civic political party in Bengaluru that has been systematically documen
 - **KRIDL 4(g) investigation** — documented the Rs 4,700 Cr exemption route used to bypass normal tendering. [Finding](../bengaluru/findings/kridl-4g-exemption.md)
 - **Pointer to primary sources** — surfaced the 4 government portals that feed the commons (BBMP IFMS, KPPP, BBMP HRMS, KarnatakaTenders)
 
-**Srikanth Narasimhan** from BNP initiated the collaboration after seeing kaun.city on LinkedIn. The vision that emerged from that conversation: instead of each civic tool scraping data into its own silo, build a shared open commons that everyone can contribute to and consume from.
+**Srikanth Narasimhan** from BNP initiated the collaboration after seeing merailaka.vercel.app on LinkedIn. The vision that emerged from that conversation: instead of each civic tool scraping data into its own silo, build a shared open commons that everyone can contribute to and consume from.
 
-### [kaun.city](https://kaun.city)
+### [merailaka.vercel.app](https://merailaka.vercel.app)
 
 The map-first citizen interface. Contributions to the commons:
 
@@ -58,5 +58,5 @@ See [Contributing](contributing.md) for how.
 
 ## Contact
 
-- GitHub issues: [kaun-city/kaun/issues](https://github.com/kaun-city/kaun/issues)
-- For partnership inquiries: open an issue or reach out via [kaun.city](https://kaun.city)
+- GitHub issues: [LionStone-1/merailaka/issues](https://github.com/LionStone-1/merailaka/issues)
+- For partnership inquiries: open an issue or reach out via [merailaka.vercel.app](https://merailaka.vercel.app)

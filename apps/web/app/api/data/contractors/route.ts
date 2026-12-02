@@ -45,7 +45,7 @@ export async function GET(req: Request) {
   return Response.json({
     data: data ?? [],
     count: data?.length ?? 0,
-    source: "kaun.city — BBMP work orders via opencity.in",
+    source: "merailaka.vercel.app — BBMP work orders via opencity.in",
     license: "Public data, MIT licensed platform",
     updated: new Date().toISOString(),
   }, { headers: CORS_HEADERS })

@@ -111,7 +111,7 @@ function normalizeRow(raw, wardNo, fy) {
 async function fetchCsv(url, label) {
   console.log(`  Fetching ${label}...`)
   const res = await fetch(url, {
-    headers: { "User-Agent": "kaun-civic/1.0 (civic-transparency-project)" },
+    headers: { "User-Agent": "merailaka-civic/1.0 (civic-transparency-project)" },
   })
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${label}`)
   const text = await res.text()
@@ -127,7 +127,7 @@ async function fetchHistoricalWards() {
   try {
     const pkgRes = await fetch(
       `${SOURCES.ckan_api}/package_show?id=${SOURCES.historical_package}`,
-      { headers: { "User-Agent": "kaun-civic/1.0 (civic-transparency-project)" } }
+      { headers: { "User-Agent": "merailaka-civic/1.0 (civic-transparency-project)" } }
     )
     if (!pkgRes.ok) throw new Error(`CKAN ${pkgRes.status}`)
     const pkg = await pkgRes.json()

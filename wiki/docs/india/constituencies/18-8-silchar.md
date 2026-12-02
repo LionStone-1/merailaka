@@ -2,7 +2,7 @@
 
 _`18-8` · सिल्चर · Reserved for SC · 7 assembly segments_
 
-**[Open Silchar on kaun.city →](https://kaun.city/india/c/18-8)** for the interactive view — the seat
+**[Open Silchar on merailaka.vercel.app →](https://merailaka.vercel.app/india/c/18-8)** for the interactive view — the seat
 on the national map, the choropleth layers (declared cases, MPLADS utilization, attendance) and
 side-by-side comparison against any other seat.
 
@@ -12,7 +12,7 @@ side-by-side comparison against any other seat.
 
 | Field | Value |
 |---|---|
-| Kaun seat key | `18-8` |
+| Merailaka seat key | `18-8` |
 | State / UT | Assam |
 | Seat number within the state | 8 |
 | Reservation | SC (source: `2008-delimitation-order-table-b`) |
@@ -67,7 +67,7 @@ geometry disagree the order's text is the fixed point — the published AC bound
 
 ## Declared record
 
-From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Kaun
+From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Merailaka
 reproduces the declaration, it does not verify it.
 
 | Declared | Value |
@@ -87,7 +87,7 @@ reproduces the declaration, it does not verify it.
 
 ## In Parliament
 
-Components, not a score. Kaun publishes what Parliament records and does not compose it into a
+Components, not a score. Merailaka publishes what Parliament records and does not compose it into a
 single ranking — attendance, questions and debates measure different things and a weighted
 average of them measures none of them.
 
@@ -121,20 +121,20 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 ## Central projects in Assam
 
-MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
+MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Merailaka does not guess one from a project's name.
 
 The 6 projects in Assam furthest above sanctioned cost, as of the Sep 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
-| [Numaligarh Refinery Expansion Project](https://kaun.city/india/projects/604791) | Ministry of Petroleum & Natural Gas | ₹12,366 Cr | ₹25,313 Cr | +₹12,947 Cr | 32 months later | 88% |
-| [Guwahati Airport New Integrated Terminal Building Construction Project](https://kaun.city/india/projects/706724) | Ministry of Civil Aviation | ₹1,712 Cr | ₹2,889 Cr | +₹1,177 Cr | 15 months later | 100% |
-| [New Bongaigaon - Goalpara - Guwahati Kamakhya 176 km](https://kaun.city/india/projects/705572) | Ministry of Railways | ₹4,060 Cr | ₹4,984 Cr | +₹924 Cr | on original schedule | 91% |
-| [Balance work of 4L of NarimbangloJatinga Junction- Harangajoroad section from Km 0.000 to Km 49.230 of NH-27](https://kaun.city/india/projects/619089) | Ministry of Road Transport & Highways | ₹1,910 Cr | ₹2,746 Cr | +₹836 Cr | 9 months later | 98% |
-| [Guwahati-Dibrugarh via Tinsukia & Simaluguri-Dibrugarh 656 rkm](https://kaun.city/india/projects/706922) | Ministry of Railways | ₹890 Cr | ₹1,420 Cr | +₹530 Cr | 45 months later | 75% |
-| [Construction of Balance Work of 4-Laning of the Section from Jhanji to Demow of NH- 37 Old from Km 514.800 to Km 534.800 20.000 Km, under SARDP- NE under EPC Mode in the state of Assam Pkg-III Road Works](https://kaun.city/india/projects/619060) | Ministry of Road Transport & Highways | ₹345 Cr | ₹620 Cr | +₹275 Cr | 14 months later | 75% |
+| [Numaligarh Refinery Expansion Project](https://merailaka.vercel.app/india/projects/604791) | Ministry of Petroleum & Natural Gas | ₹12,366 Cr | ₹25,313 Cr | +₹12,947 Cr | 32 months later | 88% |
+| [Guwahati Airport New Integrated Terminal Building Construction Project](https://merailaka.vercel.app/india/projects/706724) | Ministry of Civil Aviation | ₹1,712 Cr | ₹2,889 Cr | +₹1,177 Cr | 15 months later | 100% |
+| [New Bongaigaon - Goalpara - Guwahati Kamakhya 176 km](https://merailaka.vercel.app/india/projects/705572) | Ministry of Railways | ₹4,060 Cr | ₹4,984 Cr | +₹924 Cr | on original schedule | 91% |
+| [Balance work of 4L of NarimbangloJatinga Junction- Harangajoroad section from Km 0.000 to Km 49.230 of NH-27](https://merailaka.vercel.app/india/projects/619089) | Ministry of Road Transport & Highways | ₹1,910 Cr | ₹2,746 Cr | +₹836 Cr | 9 months later | 98% |
+| [Guwahati-Dibrugarh via Tinsukia & Simaluguri-Dibrugarh 656 rkm](https://merailaka.vercel.app/india/projects/706922) | Ministry of Railways | ₹890 Cr | ₹1,420 Cr | +₹530 Cr | 45 months later | 75% |
+| [Construction of Balance Work of 4-Laning of the Section from Jhanji to Demow of NH- 37 Old from Km 514.800 to Km 534.800 20.000 Km, under SARDP- NE under EPC Mode in the state of Assam Pkg-III Road Works](https://merailaka.vercel.app/india/projects/619060) | Ministry of Road Transport & Highways | ₹345 Cr | ₹620 Cr | +₹275 Cr | 14 months later | 75% |
 
-[All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=18)
+[All central projects, ranked and filterable →](../projects.md) · [on merailaka.vercel.app →](https://merailaka.vercel.app/india/projects?state=18)
 
 ---
 
@@ -143,11 +143,11 @@ The 6 projects in Assam furthest above sanctioned cost, as of the Sep 2026 repor
 | Dataset | Publisher | Notes |
 |---|---|---|
 | Seat identity and boundaries (543) | [DataMeet + shijithpk 2024 supplement](https://github.com/datameet/maps/tree/master/parliamentary-constituencies) | 2008 delimitation, with the 2022 J&K and 2023 Assam orders applied. Assam, J&K and Ladakh outlines were re-georeferenced from ECI press-note PDFs and are not survey-grade. |
-| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Kaun, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
+| Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Merailaka, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
 | MP roster — 18th Lok Sabha | [sansad.in (Lok Sabha Secretariat)](https://sansad.in) | sansad.in publishes constituency names with no seat number. Names resolve to a `pc_code` through an alias table and exact normalized matching only — never by similarity. |
-| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Kaun reproduces the declaration; it does not verify it. |
+| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Merailaka reproduces the declaration; it does not verify it. |
 | Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/LionStone-1/merailaka/blob/main/scripts/generate-wiki/india-index.mjs), reading the merailaka.vercel.app Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/LionStone-1/merailaka/issues/new) with the seat code and the correction._

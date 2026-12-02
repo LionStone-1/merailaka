@@ -58,7 +58,7 @@ export async function GET(req: Request) {
   return Response.json({
     data: merged,
     count: merged.length,
-    source: "kaun.city — Election Commission affidavits via MyNeta, CIVIC Bengaluru via opencity.in",
+    source: "merailaka.vercel.app — Election Commission affidavits via MyNeta, CIVIC Bengaluru via opencity.in",
     license: "Public data, MIT licensed platform",
   }, { headers: CORS_HEADERS })
 }

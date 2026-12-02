@@ -10,7 +10,7 @@
 
 **Record reviewed:** 16 September 2026
 
-[Open the interactive project record on Kaun](https://bengaluru.kaun.city/bengaluru/projects/namma-metro-phase-2a-orr)
+[Open the interactive project record on Merailaka](https://bengaluru.merailaka.vercel.app/bengaluru/projects/namma-metro-phase-2a-orr)
 
 ## Summary
 
@@ -70,7 +70,7 @@ These are appropriate subjects for a records-based RTI request to the responsibl
 
 ## Affected current wards
 
-Wards within 40 m of the line as mapped in OpenStreetMap (checked 17 September 2026). Kaun derived this list; the agency does not publish one.
+Wards within 40 m of the line as mapped in OpenStreetMap (checked 17 September 2026). Merailaka derived this list; the agency does not publish one.
 
 - Kasturi Nagar · Central Ward 12
 - Krishnaiahnapalya · Central Ward 13
@@ -129,4 +129,4 @@ Wards within 40 m of the line as mapped in OpenStreetMap (checked 17 September 2
 [hindu-2026-08-23]: https://www.thehindu.com/news/cities/bangalore/blue-line-to-open-in-phases-from-mid-2027-full-stretch-by-march-2028-says-kbg/article71378865.ece
 
 ---
-*Compiled from public sources on 16 September 2026 and maintained as an append-only Kaun civic project record. Absence from this record means "not found in the sources reviewed", not proof that a document does not exist.*
+*Compiled from public sources on 16 September 2026 and maintained as an append-only Merailaka civic project record. Absence from this record means "not found in the sources reviewed", not proof that a document does not exist.*

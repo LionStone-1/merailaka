@@ -958,7 +958,7 @@ test("a real Zenodo workbook reads back with its header and rows", { skip: !zeno
   })
 
 function zenodoSample() {
-  const p = "/Users/nivyaajit/Documents/Kaun/india-recon/mp-records/samples/zenodo/Sansad_details.xlsx"
+  const p = "/Users/nivyaajit/Documents/Merailaka/india-recon/mp-records/samples/zenodo/Sansad_details.xlsx"
   return existsSync(p) ? p : false
 }
 

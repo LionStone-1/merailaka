@@ -40,7 +40,7 @@ if (health.telegram?.configured) {
     health = await call("/api/health")
     let ifms = "unknown"
     try {
-      const runsResponse = await fetch("https://api.github.com/repos/kaun-city/kaun/actions/workflows/264226545/runs?per_page=1&branch=master&status=completed", {
+      const runsResponse = await fetch("https://api.github.com/repos/LionStone-1/merailaka/actions/workflows/264226545/runs?per_page=1&branch=master&status=completed", {
         headers: { accept: "application/vnd.github+json", ...(process.env.GH_TOKEN ? { authorization: `Bearer ${process.env.GH_TOKEN}` } : {}) },
         signal: AbortSignal.timeout(10000),
       })

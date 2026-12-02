@@ -9,7 +9,7 @@ import { indexBbmp198Crosswalk, type Bbmp198CrosswalkArtifact, type Bbmp198Estim
 
 export const BBMP198_INDEX = indexBbmp198Crosswalk(bbmp198CrosswalkJson as Bbmp198CrosswalkArtifact)
 
-export const WARD_CROSSWALK_PAGE = "https://data.kaun.city/bengaluru/ward-crosswalk/"
+export const WARD_CROSSWALK_PAGE = "https://github.com/LionStone-1/merailaka/blob/main/wiki/docs/bengaluru/ward-crosswalk.md"
 
 /** Provenance attached to every public figure allocated from 198-ward records. */
 export function bbmp198EstimateProvenance(estimate: Bbmp198Estimate<string>) {

@@ -2,7 +2,7 @@
  * The share card for one Lok Sabha seat.
  *
  * WHY THIS ROUTE EXISTS. A constituency URL is the thing people forward. Until
- * now kaun.city/c/29-25 unfurled as a bare link on WhatsApp and LinkedIn — no
+ * now merailaka.vercel.app/c/29-25 unfurled as a bare link on WhatsApp and LinkedIn — no
  * image, no seat name, nothing that says a real record is on the other side.
  * This gives every one of the 543 seats a card built from the same rows the
  * page renders.

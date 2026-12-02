@@ -30,7 +30,7 @@ const BUILD_REF = process.env.VERCEL_GIT_COMMIT_REF ?? process.env.GITHUB_REF_NA
 const BUILD_TIME = new Date().toISOString()
 
 /**
- * Browser reads and writes reach Supabase through kaun.city (see DB_PROXY_PATH
+ * Browser reads and writes reach Supabase through merailaka.vercel.app (see DB_PROXY_PATH
  * in lib/supabase-config.ts): some Indian networks cannot connect to
  * *.supabase.co. A rewrite to an external origin is proxied by Vercel's edge,
  * so no function runs and methods, bodies and the apikey/Authorization/Prefer

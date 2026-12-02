@@ -1,6 +1,6 @@
 # Local Supabase database
 
-Kaun can run against a private local duplicate of its hosted Supabase database.
+Merailaka can run against a private local duplicate of its hosted Supabase database.
 This is the preferred place to apply and test migrations before production.
 The local stack preserves PostgreSQL, PostGIS, PostgREST, RPC functions, grants,
 and row-level security; a plain PostgreSQL container is not an equivalent test.
@@ -117,7 +117,7 @@ SQL. On Windows PowerShell use `$env:PGPASSWORD = '…'` and
 
 ## Switching back to hosted Supabase
 
-Run `npm run db:use-hosted` and restart Next.js. Kaun's existing hosted public
+Run `npm run db:use-hosted` and restart Next.js. Merailaka's existing hosted public
 defaults will be used.
 
 The workflow follows Supabase's documented local-development model: schema in

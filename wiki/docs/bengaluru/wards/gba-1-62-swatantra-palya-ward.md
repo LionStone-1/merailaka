@@ -2,7 +2,7 @@
 
 _Current GBA 369-ward delimitation · **Gandhinagara** assembly constituency_
 
-**[Open this ward on kaun.city →](https://bengaluru.kaun.city/?gba_corporation=1&gba_ward=62)**
+**[Open this ward on merailaka.vercel.app →](https://bengaluru.merailaka.vercel.app/?gba_corporation=1&gba_ward=62)**
 
 ## Current ward identity
 
