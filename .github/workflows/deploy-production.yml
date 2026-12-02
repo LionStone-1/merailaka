@@ -1,9 +1,7 @@
 name: Deploy production
 
 on:
-  workflow_run:
-    workflows: [Tests]
-    types: [completed]
+  push:
     branches: [main]
   workflow_dispatch:
 
@@ -16,11 +14,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: >-
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
-      (github.event.workflow_run.event == 'push' &&
-       github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.head_repository.full_name == github.repository)
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -29,7 +23,6 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v5
         with:
@@ -44,6 +37,17 @@ jobs:
           fi
       - name: Install Vercel CLI
         run: npm install --global vercel@68.0.0
+      - name: Run unit tests
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+      - name: Check web application
+        working-directory: apps/web
+        run: |
+          npm ci --no-audit --no-fund
+          npm run lint
+          npm run typecheck
+          npm audit --omit=dev --audit-level=high
       - name: Export tracked application source
         id: source
         run: |
