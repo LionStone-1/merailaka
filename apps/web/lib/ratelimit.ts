@@ -35,6 +35,16 @@ export function makeReportLimiter() {
   })
 }
 
+/** Cap anonymous page and pin writes independently of user-facing actions. */
+export function makeAnalyticsLimiter() {
+  return new Ratelimit({
+    redis: makeRedis(),
+    limiter: Ratelimit.slidingWindow(60, "1 m"),
+    analytics: false,
+    prefix: "kaun:analytics",
+  })
+}
+
 /** Project research proposals: 10 per IP per hour, separate from issue reports */
 export function makeResearchSubmissionLimiter() {
   return new Ratelimit({

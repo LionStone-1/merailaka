@@ -15,12 +15,6 @@ interface RecentReport {
   reported_at: string
 }
 
-interface RecentQuestion {
-  ward_name: string
-  question: string
-  created_at: string
-}
-
 interface RecentSignal {
   ward_no: number
   issue_type: string
@@ -98,7 +92,6 @@ interface HealthResult {
     top_wards_7d: { ward_name: string; count: number }[]
   }
   recent_reports: RecentReport[]
-  recent_questions: RecentQuestion[]
   recent_signals: RecentSignal[]
   recent_community_facts: RecentFact[]
 }
@@ -135,7 +128,6 @@ export async function GET() {
       top_wards_7d: [],
     },
     recent_reports: [],
-    recent_questions: [],
     recent_signals: [],
     recent_community_facts: [],
   }
@@ -244,19 +236,12 @@ export async function GET() {
     }
 
     // Recent activity feeds
-    const [reports, questions, signals, facts] = await Promise.all([
+    const [reports, signals, facts] = await Promise.all([
       supabase.from("ward_reports")
         .select("ward_name,issue_type,status,reported_at")
         .order("reported_at", { ascending: false })
         .limit(15)
         .then((r: { data: RecentReport[] | null }) => r.data ?? []),
-      supabase.from("ask_kaun_logs")
-        .select("ward_name,question,asked_at")
-        .order("asked_at", { ascending: false })
-        .limit(15)
-        .then((r: { data: Array<{ ward_name: string; question: string; asked_at: string }> | null }) =>
-          (r.data ?? []).map(q => ({ ward_name: q.ward_name, question: q.question, created_at: q.asked_at }))
-        ),
       supabase.from("civic_signals")
         .select("ward_no,issue_type,title,source,signal_at")
         .order("signal_at", { ascending: false })
@@ -270,7 +255,6 @@ export async function GET() {
         .then((r: { data: RecentFact[] | null }) => r.data ?? []),
     ])
     result.recent_reports = reports
-    result.recent_questions = questions
     result.recent_signals = signals
     result.recent_community_facts = facts
 

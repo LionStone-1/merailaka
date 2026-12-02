@@ -59,7 +59,6 @@ interface HealthData {
     top_wards_7d: { ward_name: string; count: number }[]
   }
   recent_reports: { ward_name: string | null; issue_type: string | null; status: string | null; reported_at: string }[]
-  recent_questions: { ward_name: string; question: string; created_at: string }[]
   recent_signals: { ward_no: number; issue_type: string; title: string; source: string; signal_at: string }[]
   recent_community_facts: { ward_no: number | null; category: string; subject: string; field: string; value: string; created_at: string }[]
 }
@@ -131,7 +130,7 @@ export default function StatusPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [lastRefresh, setLastRefresh] = useState<Date>(new Date())
-  const [activeTab, setActiveTab] = useState<"reports" | "questions" | "signals" | "facts">("reports")
+  const [activeTab, setActiveTab] = useState<"reports" | "signals" | "facts">("reports")
 
   const refresh = useCallback(async () => {
     setLoading(true)
@@ -156,7 +155,6 @@ export default function StatusPage() {
 
   const activityTabs = [
     { id: "reports" as const, label: "Reports", count: data?.recent_reports.length ?? 0 },
-    { id: "questions" as const, label: "Ask Merailaka", count: data?.recent_questions.length ?? 0 },
     { id: "signals" as const, label: "Signals", count: data?.recent_signals.length ?? 0 },
     { id: "facts" as const, label: "Community", count: data?.recent_community_facts.length ?? 0 },
   ]
@@ -398,21 +396,6 @@ export default function StatusPage() {
                     </div>
                   )) : (
                     <div className="px-4 py-8 text-center"><p className="text-ink/60 text-sm">No recent reports</p></div>
-                  )
-                )}
-
-                {/* Ask Merailaka Questions */}
-                {activeTab === "questions" && (
-                  data.recent_questions.length > 0 ? data.recent_questions.map((q, i) => (
-                    <div key={i} className="px-4 py-3">
-                      <div className="flex items-center justify-between gap-3">
-                        <p className="text-ink/70 text-xs font-medium">{q.ward_name}</p>
-                        <span className="text-ink/60 text-xs font-mono shrink-0">{timeAgo(q.created_at)}</span>
-                      </div>
-                      <p className="text-ink/85 text-sm mt-0.5 line-clamp-2">{q.question}</p>
-                    </div>
-                  )) : (
-                    <div className="px-4 py-8 text-center"><p className="text-ink/60 text-sm">No recent questions</p></div>
                   )
                 )}
 
