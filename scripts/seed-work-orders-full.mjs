@@ -348,7 +348,6 @@ async function buildContractorProfiles() {
     first_seen: p.first_seen,
     last_seen: p.last_seen,
     is_govt_entity: p.is_govt_entity || false,
-    blacklist_flags: [],
     city_id: "bengaluru",
     updated_at: new Date().toISOString(),
   }))

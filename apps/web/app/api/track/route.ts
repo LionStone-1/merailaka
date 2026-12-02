@@ -1,21 +1,18 @@
 import { createClient } from "@supabase/supabase-js"
+import { readAnalyticsBody } from "@/lib/analytics-event"
+import { enforceRateLimit, makeAnalyticsLimiter } from "@/lib/ratelimit"
 
 export const runtime = "nodejs"
 
-/**
- * Lightweight event tracking endpoint.
- * Logs pin drops, tab views, and other user actions to Supabase
- * for the status dashboard.
- *
- * POST /api/track
- * Body: { event: "pin_drop", ward_no?: 42, ward_name?: "Koramangala", meta?: {} }
- */
+/** Non-blocking page and pin metrics for the public status dashboard. */
 export async function POST(req: Request) {
-  try {
-    const body = await req.json()
-    const event = body.event as string
-    if (!event) return Response.json({ ok: false }, { status: 400 })
+  const limited = await enforceRateLimit(makeAnalyticsLimiter, req, "Activity tracking")
+  if (limited) return limited
 
+  const payload = await readAnalyticsBody(req.body)
+  if ("status" in payload) return Response.json({ ok: false }, { status: payload.status })
+
+  try {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL
     const key = process.env.SUPABASE_SERVICE_ROLE_KEY
     if (!url || !key) {
@@ -23,14 +20,13 @@ export async function POST(req: Request) {
       return Response.json({ ok: false }, { status: 503 })
     }
     const supabase = createClient(url, key)
-
+    const event = payload.event
     const { error } = await supabase.from("analytics_events").insert({
-      event,
-      ward_no: body.ward_no ?? null,
-      ward_name: body.ward_name ?? null,
-      meta: body.meta ?? null,
+      event: event.event,
+      ward_no: event.event === "pin_drop" ? event.ward_no : null,
+      ward_name: event.event === "pin_drop" ? event.ward_name : null,
+      meta: event.event === "pin_drop" ? event.meta : null,
     })
-
     if (error) {
       console.error("Tracking insert failed", error.code)
       return Response.json({ ok: false }, { status: 503 })

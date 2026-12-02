@@ -11,6 +11,7 @@ import { fetchProjectStates, fetchTrackerPage } from "@/lib/india/api"
 import { trackerPageNumber, type TrackerSort } from "@/lib/india/tracker"
 import { formatCrore, formatMonth } from "@/lib/india/format"
 import { SOURCE_MOSPI } from "@/lib/india/constants"
+import { DataRequestError } from "@/lib/supabase"
 
 export const dynamic = "force-dynamic"
 
@@ -29,12 +30,6 @@ export default async function ProjectsPage({ searchParams }: Props) {
   const state = typeof sp.state === "string" && /^\d+$/.test(sp.state) ? Number(sp.state) : null
   const query = typeof sp.q === "string" ? sp.q.trim() : ""
   const requestedPage = trackerPageNumber(typeof sp.page === "string" ? sp.page : undefined)
-  const [result, states] = await Promise.all([fetchTrackerPage(state, sort, query, requestedPage), fetchProjectStates()])
-  const { rows, reportMonth, changedCount, identityCount, inReportCount, resultCount, page, pages, offset } = result
-  const stateName = states.find(s => s.st_code === state)?.name
-  const month = reportMonth ? formatMonth(reportMonth) : "latest"
-  const changed = rows.flatMap(({ current }) => current && (current.cost_revised || current.schedule_changed) ? [current] : [])
-  const totalOverrun = rows.reduce((sum, r) => sum + (r.current?.cost_overrun_cr ?? 0), 0)
   function pageHref(n: number) {
     const params = new URLSearchParams()
     if (query) params.set("q", query)
@@ -43,6 +38,36 @@ export default async function ProjectsPage({ searchParams }: Props) {
     params.set("page", String(n))
     return `?${params}`
   }
+
+  const data = await Promise.all([
+    fetchTrackerPage(state, sort, query, requestedPage),
+    fetchProjectStates(true),
+  ]).catch((error: unknown) => {
+    if (!(error instanceof DataRequestError)) throw error
+    console.warn("Central project tracker unavailable:", error.message)
+    return null
+  })
+
+  if (!data) {
+    const retryHref = pageHref(requestedPage)
+    return (
+      <div className="signal-page h-full overflow-y-auto">
+        <PageHeader surface="india" host={host} nav={indiaSectionNav("projects")} width="4xl" />
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 py-6">
+          <h1 className="text-ink font-bold text-2xl">Tracker unavailable</h1>
+          <p className="text-ink/75 text-sm mt-2">We couldn’t load the central project records. Please try again.</p>
+          <a href={retryHref} className="min-h-11 inline-flex items-center underline">Try again</a>
+        </section>
+      </div>
+    )
+  }
+
+  const [result, states] = data
+  const { rows, reportMonth, changedCount, identityCount, inReportCount, resultCount, page, pages, offset } = result
+  const stateName = states.find(s => s.st_code === state)?.name
+  const month = reportMonth ? formatMonth(reportMonth) : "latest"
+  const changed = rows.flatMap(({ current }) => current && (current.cost_revised || current.schedule_changed) ? [current] : [])
+  const totalOverrun = rows.reduce((sum, r) => sum + (r.current?.cost_overrun_cr ?? 0), 0)
 
   return (
     <div className="signal-page h-full overflow-y-auto">
