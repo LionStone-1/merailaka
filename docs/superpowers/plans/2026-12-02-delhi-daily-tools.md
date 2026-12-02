@@ -9,4 +9,4 @@
 
 **Verification:** 65 focused tests pass, targeted lint and the production build pass, and the full suite has the same 11 failures as baseline. At 390px in Orca, simulated Delhi coordinates selected New Delhi without changing the URL, simulated Bengaluru coordinates showed the no-match state, and six attributed headlines rendered.
 
-**Still open:** Live alert ingestion, nearest-amenity lookup, and licensed municipal ward boundaries. The Local Guide and official notices currently open verified source pages; they do not claim real-time or ward-level coverage. Agency-aware complaint follow-up was completed separately in [Delhi City Task 2](2026-12-02-delhi-city.md#task-2-delhi-authority-routing-and-complaint-follow-up).
+**Follow-on work:** [Delhi source-gated parity](2026-12-02-delhi-source-gated-parity.md) covers NDMA alerts and nearby amenities. Licensed municipal ward boundaries are still open. Agency-aware complaint follow-up was completed separately in [Delhi City Task 2](2026-12-02-delhi-city.md#task-2-delhi-authority-routing-and-complaint-follow-up).

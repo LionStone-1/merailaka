@@ -1,4 +1,4 @@
-# Delhi ward data
+# Delhi data sources
 
 ## Source review
 
@@ -33,6 +33,24 @@ Reviewed public pages on **2 December 2026**. No complaints were filed and no lo
 | Delhi Jal Board | Water leaks and sewer issues on DJB-managed systems. | [Grievance mechanism](https://delhijalboard.delhi.gov.in/jalboard/grievance-redressal-mechanism) covers water leaks and sewer blockages; [DJB contact](https://delhijalboard.delhi.gov.in/jalboard/contact-us) lists **1916** and official complaint options. |
 
 “Not sure” does not default to a municipal body. A confirmed PWD or DJB asset can route even if its municipal area is unknown. Delhi and Bengaluru retain separate browser storage keys. Older MCD entries keep their MCD actions; all new follow-up links depend only on the agency stored with the reference. The draft, landmark and reference are not added to outgoing links or submitted by Merailaka.
+
+## Alerts and nearby places
+
+- **Disaster alerts:** [NDMA SACHET](https://sachet.ndma.gov.in/CapFeed) provides a public-domain [Delhi RSS feed](https://sachet.ndma.gov.in/cap_public_website/rss/rss_delhi.xml). Its RSS dates are publication dates, not expiry dates; the linked CAP records provide effective, onset and expiry times. On 2 December 2026 the sampled feed and CAP record returned HTTP 200, but the latest sampled items were old. Merailaka reads recent items server-side, shows only public, actual alerts with valid times, and does not resolve cancellation or replacement chains. No displayed notices is not an all-clear. [CAQM GRAP orders](https://caqm.nic.in/landingpage/pages/grap/grap-orders), AQI, Metro, traffic and DJB remain official links, not inferred status feeds.
+- **Nearby places:** [Wikidata structured data (CC0)](https://www.wikidata.org/wiki/Wikidata:Licensing). The 2 December 2026 snapshot contains 260 metro-station entries and 60 hospital entries, restricted to the fixed Delhi-area box in [amenities.rq](amenities.rq). The box includes some neighboring NCR areas and is not a jurisdiction boundary. English labels, source item IDs and coordinates only; records may be missing, stale, planned or misclassified. Spot checks found Rajiv Chowk and AIIMS New Delhi in the expected areas. Distances are straight-line estimates to indexed locations, not entrances or routing. The client uses a static snapshot and does not send or store the device location.
+
+Refresh the amenity snapshot from the repository root with Node 24:
+
+```sh
+curl --fail --silent --show-error --get \
+  -H 'Accept: application/sparql-results+json' \
+  -A 'Merailaka/1.0 (Delhi Local Guide; https://github.com/lionstone-1/merailaka)' \
+  --data-urlencode 'query@data/delhi/amenities.rq' \
+  'https://query.wikidata.org/sparql' -o delhi-amenity-results.json
+node scripts/build-delhi-amenities.mjs delhi-amenity-results.json YYYY-MM-DD > delhi-amenities-next.json
+```
+
+Review counts, spot-check changed records, then replace `apps/web/lib/delhi-amenities-snapshot.json` with the reviewed output. Use the date the source was retrieved. Do not commit the raw response.
 
 ## What unlocks interactive ward lookup
 

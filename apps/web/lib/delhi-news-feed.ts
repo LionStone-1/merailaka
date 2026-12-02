@@ -19,6 +19,8 @@ function field(block: string, name: string) {
     .trim()
 }
 
+export { field as readFeedField }
+
 export function parseDelhiNews(xml: string, now = Date.now()): Headline[] {
   const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].flatMap(([, block]) => {
     const url = field(block, "link")

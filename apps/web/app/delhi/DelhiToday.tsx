@@ -1,9 +1,11 @@
 import { Suspense } from "react"
 import { DELHI_NEWS_FEED, DELHI_NEWS_URL, parseDelhiNews } from "@/lib/delhi-news-feed"
+import { DelhiAlerts } from "./DelhiAlerts"
+import { DelhiNearby } from "./DelhiNearby"
 
 const UPDATES = [
   ["Air quality · वायु गुणवत्ता", "Station readings from CPCB", "https://airquality.cpcb.gov.in/AQI_India/"],
-  ["GRAP restrictions", "Read current orders from CAQM", "https://caqm.nic.in/"],
+  ["GRAP restrictions", "Read current orders from CAQM", "https://caqm.nic.in/landingpage/pages/grap/grap-orders"],
   ["Metro updates · मेट्रो", "Check Delhi Metro service notices", "https://www.delhimetrorail.com/"],
   ["Traffic · यातायात", "Check Delhi Traffic Police advisories", "https://traffic.delhipolice.gov.in/"],
   ["Water supply · जल आपूर्ति", "Check Delhi Jal Board notices", "https://delhijalboard.delhi.gov.in/jalboard/press-release"],
@@ -71,7 +73,10 @@ export function DelhiToday() {
         <h2 id="delhi-today-heading" className="text-2xl font-semibold">Delhi Today <span lang="hi" className="text-lg font-normal">दिल्ली आज</span></h2>
         <a href="#delhi-local-guide" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline">Jump to the Local Guide ↓</a>
         <h3 className="text-lg font-semibold">Official updates</h3>
-        <p className="text-sm text-ink/75">These links open the issuing agencies’ websites. Merailaka doesn’t monitor live restrictions or service outages yet.</p>
+        <Suspense fallback={<p role="status" className="text-sm">Checking NDMA SACHET for Delhi alerts…</p>}>
+          <DelhiAlerts />
+        </Suspense>
+        <p className="text-sm text-ink/75">For restrictions or service outages, check the issuing agencies directly. Merailaka does not infer current GRAP stages or outages.</p>
         <SourceList links={UPDATES} />
         <h3 className="text-lg font-semibold">Delhi civic news</h3>
         <p className="text-sm text-ink/75">Headlines from the last seven days, not official advisories.</p>
@@ -81,6 +86,7 @@ export function DelhiToday() {
       </section>
       <section id="delhi-local-guide" aria-labelledby="delhi-local-guide-heading" className="space-y-3 border-t border-ink/20 pt-4">
         <h2 id="delhi-local-guide-heading" className="text-2xl font-semibold">Delhi Local Guide</h2>
+        <DelhiNearby />
         <p className="text-sm text-ink/75">Official directories for getting around and finding services. These links don’t use your device location.</p>
         <SourceList links={GUIDE} />
       </section>
