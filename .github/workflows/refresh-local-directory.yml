@@ -1,0 +1,67 @@
+name: Refresh Bengaluru local directory
+
+on:
+  schedule:
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+    inputs:
+      approved_id:
+        description: Record ID for a reviewed phone change (optional)
+        type: string
+      approved_phone:
+        description: Exact proposed phone from the refresh summary (optional)
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-local-directory
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'LionStone-1/merailaka' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      DATA_REF: refs/heads/local-directory-data
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Validate refresh behavior
+        run: node --test tests/local-directory-refresh.test.mjs
+      - name: Check official sources
+        env:
+          DIRECTORY_APPROVED_ID: ${{ inputs.approved_id }}
+          DIRECTORY_APPROVED_PHONE: ${{ inputs.approved_phone }}
+        run: |
+          previous=$(git ls-remote origin "$DATA_REF")
+          if [[ -n "$previous" ]]; then
+            git fetch --depth=1 origin "$DATA_REF"
+            git show FETCH_HEAD:directory.json > "$RUNNER_TEMP/previous.json"
+            git rev-parse FETCH_HEAD > "$RUNNER_TEMP/directory-parent"
+            node scripts/refresh-local-directory.mjs "$RUNNER_TEMP/directory.json" "$RUNNER_TEMP/previous.json"
+          else
+            node scripts/refresh-local-directory.mjs "$RUNNER_TEMP/directory.json"
+          fi
+      - name: Publish validated snapshot to data branch
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          if [[ -f "$RUNNER_TEMP/previous.json" ]] && cmp -s "$RUNNER_TEMP/previous.json" "$RUNNER_TEMP/directory.json"; then
+            exit 0
+          fi
+          parents=()
+          if [[ -f "$RUNNER_TEMP/directory-parent" ]]; then
+            parents=(-p "$(cat "$RUNNER_TEMP/directory-parent")")
+          fi
+          blob=$(git hash-object -w "$RUNNER_TEMP/directory.json")
+          tree=$(printf '100644 blob %s\tdirectory.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Refresh Bengaluru directory")
+          git push origin "$commit:$DATA_REF"
