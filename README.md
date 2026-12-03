@@ -6,6 +6,8 @@ Mera Elaka is a civic data and accountability platform. Search or select a Benga
 
 [Try Mera Elaka](https://merailaka.vercel.app) · [Report a problem](https://github.com/LionStone-1/merailaka/issues) · [Contribute](CONTRIBUTING.md)
 
+For the startup vision and Bengaluru–Delhi pilot, see the [one-page brief](docs/mera-elaka-one-pager.md), [investor pitch brief](docs/mera-elaka-investor-pitch.md), [business and operating plan](docs/india-business-plan.md), and [market evidence](docs/india-market-evidence.md). The [Gwalior pitch pack](pitch/README.md) includes the final deck, presenter script, survey questions, and demo backup.
+
 ## Explore Bengaluru wards
 
 Open the Bengaluru map and search for a ward or select a place. A ward record opens beside the map, with its corporation, ward number and representative information.
