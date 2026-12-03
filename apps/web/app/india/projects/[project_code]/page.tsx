@@ -157,7 +157,7 @@ export default async function ProjectPage({ params }: Props) {
           title="Over time"
           note={`${history.length} monthly report${history.length === 1 ? "" : "s"} · ${costRevisions} cost revision${costRevisions === 1 ? "" : "s"}, ${scheduleRevisions} schedule change${scheduleRevisions === 1 ? "" : "s"}`}
         >
-          <ProjectTimeline history={history} />
+          <ProjectTimeline history={history} citations={detail.citations} />
         </Section>
 
         <SourcesFooter

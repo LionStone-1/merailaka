@@ -64,6 +64,7 @@ export interface SectionNav {
 const SURFACE_HOME: Record<Exclude<SurfaceId, "data">, { href: () => string; label: string }> = {
   india: { href: () => indiaHref("/"), label: "India" },
   city: { href: () => "/", label: "Bengaluru" },
+  delhi: { href: () => "/delhi", label: "Delhi" },
 }
 
 export type IndiaSection = "map" | "seat" | "projects" | "project"
@@ -98,6 +99,7 @@ const FOCUS_INSET = "focus-visible:outline focus-visible:outline-2 focus-visible
 
 export function PageHeader({
   surface,
+  activeSurface = surface,
   host = "",
   variant = "page",
   context,
@@ -107,6 +109,8 @@ export function PageHeader({
   width = "4xl",
 }: {
   surface: Exclude<SurfaceId, "data">
+  /** Shared pages can opt out of highlighting a surface. */
+  activeSurface?: SurfaceId | null
   /** Request Host header, threaded from the page so switcher links are host-aware. */
   host?: string
   variant?: "page" | "overlay"
@@ -136,7 +140,7 @@ export function PageHeader({
         <span className="hidden text-sm font-normal text-ink/70 sm:inline">{context ?? home.label}</span>
       </Link>
 
-      <SurfaceSwitcher current={surface} host={host} variant={overlay ? "overlay" : "inline"} />
+      <SurfaceSwitcher current={activeSurface} host={host} variant={overlay ? "overlay" : "inline"} />
 
       {nav && (
         <nav

@@ -342,6 +342,7 @@ export default function MapView({ onPin, resizeKey = 0, panRef, reportRefresh = 
                   ${wardName ? `<div style="color:${tint(INK, 0.6)};font-size:11px;margin-bottom:3px">${wardName}</div>` : ""}
                   ${aiPerson ? `<div style="color:${ACCENT};font-size:11px;margin-bottom:3px">${aiPerson}</div>` : ""}
                   ${summaryText ? `<div style="font-size:11px;color:${tint(INK, 0.75)};line-height:1.4">${summaryText}</div>` : ""}
+                  <a href="?report=${reportId}" style="display:block;padding:8px 0;text-decoration:underline">Permalink to report #${reportId}</a>
                 </div>
               `)
               reportLayerRef.current.addLayer(dot)

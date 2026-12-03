@@ -96,6 +96,38 @@ export type SavedComplaint = {
 
 export const COMPLAINT_STORAGE_KEY = "merailaka.civic-complaints.v1"
 
+export type CivicCity = "bengaluru" | "delhi"
+
+type CivicCityOptions = {
+  label: string
+  storageKey: string
+  wardLookupUrl?: string
+  wardMapUrl?: string
+  wardViewerUrl?: string
+}
+
+const cities: Record<CivicCity, CivicCityOptions> = {
+  bengaluru: {
+    label: "Bengaluru",
+    storageKey: COMPLAINT_STORAGE_KEY,
+  },
+  delhi: {
+    label: "Delhi",
+    storageKey: "merailaka.civic-complaints.delhi.v1",
+    wardLookupUrl: "https://mcdonline.nic.in/portal/zones",
+    wardMapUrl: "https://sec.delhi.gov.in/sec/delimitation-order-2022",
+    wardViewerUrl: "https://webmap.mcd.gov.in/",
+  },
+}
+
+export function resolveCivicCity(value: string | null): CivicCity {
+  return value === "delhi" ? "delhi" : "bengaluru"
+}
+
+export function civicCityOptions(city: CivicCity): CivicCityOptions {
+  return cities[city]
+}
+
 export function isFollowUpDate(value: string) {
   return /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) &&
     new Date(value).toISOString().slice(0, 10) === value

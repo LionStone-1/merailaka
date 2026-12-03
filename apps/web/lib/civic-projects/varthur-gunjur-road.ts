@@ -12,6 +12,7 @@ export const varthurGunjurRoad: CivicProject = {
   statusNote: "Work began in 2019. The latest publicly reported target is December 2026.",
   ownerAgency: "Karnataka Road Development Corporation Limited (KRDCL)",
   ownerAgencyShort: "KRDCL",
+  targetSourceId: "toi-2026-08",
   nextTarget: "Dec 2026",
   targetThrough: "2026-12-31",
   wardSignalNote: "KRDCL · ₹482–488 Cr reported · 14 properties pending",

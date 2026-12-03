@@ -1,0 +1,43 @@
+name: Civic pilot preview
+
+on:
+  push:
+    branches: [codex/civic-usefulness]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: civic-pilot-preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERCEL_ORG_ID: team_E8X2fhFY9YbYWAUY3XtS0SRS
+      VERCEL_PROJECT_ID: prj_AKejMEGNMlKpWxpOkSB1I3ZCiyH9
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Install Vercel CLI
+        run: npm install --global vercel@68.0.0
+      - name: Export tracked source
+        run: |
+          mkdir -p "$RUNNER_TEMP/civic-pilot"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/civic-pilot"
+      - name: Build and deploy preview
+        working-directory: ${{ runner.temp }}/civic-pilot
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TELEMETRY_DISABLED: '1'
+        run: |
+          vercel pull --yes --environment=preview --token="$VERCEL_TOKEN"
+          vercel build --token="$VERCEL_TOKEN"
+          preview_url=$(vercel deploy --prebuilt --token="$VERCEL_TOKEN")
+          printf '### Civic pilot preview\n\n%s\n\nCommit `%s`\n' "$preview_url" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"

@@ -70,6 +70,7 @@ export interface CivicProject {
   ownerAgencyShort: string
   /** Latest publicly reported completion target, as displayed. */
   nextTarget: string
+  targetSourceId?: string
   /** Last calendar day of a bounded published target window, if known. */
   targetThrough?: string
   /** One-line evidence summary shown on ward cards that link to the record. */

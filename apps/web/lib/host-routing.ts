@@ -286,10 +286,10 @@ export function indiaHref(path: string, indiaRoot = indiaRootEnabled()): string 
 }
 
 /**
- * The three surfaces a visitor can switch between, in a fixed order.
+ * The app surfaces in the shared navigation.
  * `data` is the MkDocs wiki, which is a separate deploy entirely.
  */
-export type SurfaceId = "india" | "city" | "data"
+export type SurfaceId = "india" | "city" | "delhi" | "data"
 
 export interface SurfaceLink {
   id: SurfaceId
@@ -304,8 +304,8 @@ export interface SurfaceLink {
  * Where each surface lives, as seen from `host` in the current mode.
  *
  * This is the whole cross-surface link matrix in one pure function, because the
- * switcher renders on both surfaces and the two must never disagree about where
- * the third one is. components/shared/SurfaceSwitcher.tsx is the only caller.
+ * switcher renders on every surface and they must agree on each destination.
+ * Delhi uses /delhi on the current host in either cutover mode.
  *
  * THE RULE THAT MAKES THIS MERGEABLE TODAY
  * ----------------------------------------
@@ -346,9 +346,7 @@ export function surfaceLinks(
   return [
     { id: "india", label: "India", ...india },
     { id: "city", label: LEGACY_CITY_LABEL, ...city },
-    // The Data (Mera Elaka data documentation) chip is hidden for now — Bharat's call at the
-    // 2026-07-26 cutover: two chips until the wiki surface has its moment.
-    // The wiki keeps linking INTO the app; restore by re-adding the entry.
-    // { id: "data", label: "Data", href: DATA_SURFACE_URL, external: true },
+    { id: "delhi", label: "Delhi", href: "/delhi", external: false },
+    // The wiki links into the app, but is not an entry in this switcher.
   ]
 }
