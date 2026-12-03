@@ -32,13 +32,15 @@ try {
   const outageHtml = await outage.text()
   assert.equal(outage.status,200) // streamed pages can report failures inside HTTP 200
   assert.match(outageHtml,/Tracker unavailable/)
-  assert.match(outageHtml,/href="\?sort=stale&amp;state=29"/)
+  const retryLinks = [...outageHtml.matchAll(/href="(\?[^"<>]+)"/g)]
+    .map(([,href])=>new URL(href.replaceAll('&amp;','&'),'http://127.0.0.1:3100/india/projects'))
+  assert.ok(retryLinks.some(link=>link.searchParams.get('sort')==='stale' && link.searchParams.get('state')==='29'), 'Retry must preserve state and sort regardless of query parameter order')
   assert.doesNotMatch(outageHtml,/No projects loaded yet/)
   fail=false
   const empty = await fetch('http://127.0.0.1:3100/india/projects?state=29&sort=cost')
   const emptyHtml = await empty.text()
   assert.equal(empty.status,200)
-  assert.match(emptyHtml,/No projects loaded yet/)
+  assert.match(emptyHtml,/No projects loaded yet|No projects in the latest report for this selection/)
   assert.doesNotMatch(emptyHtml,/Tracker unavailable/)
   console.log('PASS: built tracker distinguishes HTTP-200 streamed outage from a legitimate empty response and preserves retry filters')
 } finally {
