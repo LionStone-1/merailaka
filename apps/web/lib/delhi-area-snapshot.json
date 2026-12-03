@@ -1,0 +1,869 @@
+{
+  "areas": {
+    "7-1": {
+      "sourceDate": "2026-11-29",
+      "mp": {
+        "name": "Praveen Khandelwal",
+        "party": "Bharatiya Janata Party (BJP)",
+        "term": "LS18",
+        "profileUrl": "https://sansad.in/ls/members/biography/5661"
+      },
+      "assembly": [
+        {
+          "number": 4,
+          "name": "Adarsh Nagar",
+          "reserved": "GEN"
+        },
+        {
+          "number": 14,
+          "name": "Shalimar Bagh",
+          "reserved": "GEN"
+        },
+        {
+          "number": 15,
+          "name": "Shakur Basti",
+          "reserved": "GEN"
+        },
+        {
+          "number": 16,
+          "name": "Tri Nagar",
+          "reserved": "GEN"
+        },
+        {
+          "number": 17,
+          "name": "Wazirpur",
+          "reserved": "GEN"
+        },
+        {
+          "number": 18,
+          "name": "Model Town",
+          "reserved": "GEN"
+        },
+        {
+          "number": 19,
+          "name": "Sadar Bazar",
+          "reserved": "GEN"
+        },
+        {
+          "number": 20,
+          "name": "Chandni Chowk",
+          "reserved": "GEN"
+        },
+        {
+          "number": 21,
+          "name": "Matia Mahal",
+          "reserved": "GEN"
+        },
+        {
+          "number": 22,
+          "name": "Ballimaran",
+          "reserved": "GEN"
+        }
+      ],
+      "declared": {
+        "election": "LokSabha2024",
+        "cases": "none declared",
+        "assets": "₹11.70 Cr",
+        "education": "Graduate Professional — LLB from Delhi University 1986, B.A From Ramjas College Delhi, in 1983",
+        "source": "https://myneta.info/LokSabha2024/candidate.php?candidate_id=7896"
+      },
+      "activity": {
+        "excluded": false,
+        "rows": [
+          [
+            "Term to date (First Term)",
+            "—",
+            "—",
+            "99.3%",
+            "40",
+            "4",
+            "0",
+            "—"
+          ],
+          [
+            "20/07/2026 to 13/08/2026",
+            "19",
+            "19",
+            "100.0%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026",
+            "30",
+            "31",
+            "100.0%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "01/12/2025 to 19/12/2025",
+            "15",
+            "15",
+            "100.0%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ]
+        ]
+      },
+      "funds": null
+    },
+    "7-2": {
+      "sourceDate": "2026-11-29",
+      "mp": {
+        "name": "Manoj Tiwari",
+        "party": "Bharatiya Janata Party (BJP)",
+        "term": "LS18",
+        "profileUrl": "https://sansad.in/ls/members/biography/4606"
+      },
+      "assembly": [
+        {
+          "number": 2,
+          "name": "Burari",
+          "reserved": "GEN"
+        },
+        {
+          "number": 3,
+          "name": "Timarpur",
+          "reserved": "GEN"
+        },
+        {
+          "number": 63,
+          "name": "Seemapuri",
+          "reserved": "SC"
+        },
+        {
+          "number": 64,
+          "name": "Rohtas Nagar",
+          "reserved": "GEN"
+        },
+        {
+          "number": 65,
+          "name": "Seelam Pur",
+          "reserved": "GEN"
+        },
+        {
+          "number": 66,
+          "name": "Ghonda",
+          "reserved": "GEN"
+        },
+        {
+          "number": 67,
+          "name": "Babarpur",
+          "reserved": "GEN"
+        },
+        {
+          "number": 68,
+          "name": "Gokalpur",
+          "reserved": "SC"
+        },
+        {
+          "number": 69,
+          "name": "Mustafabad",
+          "reserved": "GEN"
+        },
+        {
+          "number": 70,
+          "name": "Karawal Nagar",
+          "reserved": "GEN"
+        }
+      ],
+      "declared": {
+        "election": "LokSabha2024",
+        "cases": "2",
+        "assets": "₹32.82 Cr",
+        "education": "Post Graduate — M.P.Ed. from Banaras Hindu University, Varansi U.P.",
+        "source": "https://myneta.info/LokSabha2024/candidate.php?candidate_id=7903"
+      },
+      "activity": {
+        "excluded": false,
+        "rows": [
+          [
+            "Term to date (Third Term)",
+            "—",
+            "—",
+            "90.3%",
+            "276",
+            "21",
+            "3",
+            "—"
+          ],
+          [
+            "20/07/2026 to 13/08/2026",
+            "19",
+            "17",
+            "89.5%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026",
+            "30",
+            "27",
+            "90.0%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026",
+            "30",
+            "27",
+            "90.0%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ]
+        ]
+      },
+      "funds": {
+        "allocated": "₹22.58 Cr",
+        "spent": "₹2.97 Cr",
+        "utilization": "13.2%",
+        "asOf": "2026-11-06"
+      }
+    },
+    "7-3": {
+      "sourceDate": "2026-11-29",
+      "mp": {
+        "name": "Harsh Malhotra",
+        "party": "Bharatiya Janata Party (BJP)",
+        "term": "LS18",
+        "profileUrl": "https://sansad.in/ls/members/biography/5563"
+      },
+      "assembly": [
+        {
+          "number": 41,
+          "name": "Jangpura",
+          "reserved": "GEN"
+        },
+        {
+          "number": 54,
+          "name": "Okhla",
+          "reserved": "GEN"
+        },
+        {
+          "number": 55,
+          "name": "Trilokpuri",
+          "reserved": "SC"
+        },
+        {
+          "number": 56,
+          "name": "Kondli",
+          "reserved": "SC"
+        },
+        {
+          "number": 57,
+          "name": "Patparganj",
+          "reserved": "GEN"
+        },
+        {
+          "number": 58,
+          "name": "Laxmi Nagar",
+          "reserved": "GEN"
+        },
+        {
+          "number": 59,
+          "name": "Vishwas Nagar",
+          "reserved": "GEN"
+        },
+        {
+          "number": 60,
+          "name": "Krishna Nagar",
+          "reserved": "GEN"
+        },
+        {
+          "number": 61,
+          "name": "Gandhi Nagar",
+          "reserved": "GEN"
+        },
+        {
+          "number": 62,
+          "name": "Shahdara",
+          "reserved": "GEN"
+        }
+      ],
+      "declared": {
+        "election": "LokSabha2024",
+        "cases": "none declared",
+        "assets": "₹4.08 Cr",
+        "education": "Graduate Professional — LLB from Delhi University in 1987",
+        "source": "https://myneta.info/LokSabha2024/candidate.php?candidate_id=7899"
+      },
+      "activity": {
+        "excluded": true,
+        "rows": [
+          [
+            "20/07/2026 to 13/08/2026",
+            "19",
+            "0",
+            "0.0%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026",
+            "30",
+            "0",
+            "0.0%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026",
+            "30",
+            "0",
+            "0.0%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ]
+        ]
+      },
+      "funds": {
+        "allocated": "₹14.71 Cr",
+        "spent": "₹3.78 Cr",
+        "utilization": "25.7%",
+        "asOf": "2026-11-06"
+      }
+    },
+    "7-4": {
+      "sourceDate": "2026-11-29",
+      "mp": {
+        "name": "Bansuri Swaraj",
+        "party": "Bharatiya Janata Party (BJP)",
+        "term": "LS18",
+        "profileUrl": "https://sansad.in/ls/members/biography/5588"
+      },
+      "assembly": [
+        {
+          "number": 23,
+          "name": "Karol Bagh",
+          "reserved": "SC"
+        },
+        {
+          "number": 24,
+          "name": "Patel Nagar",
+          "reserved": "SC"
+        },
+        {
+          "number": 25,
+          "name": "Moti Nagar",
+          "reserved": "GEN"
+        },
+        {
+          "number": 38,
+          "name": "Delhi Cantt",
+          "reserved": "GEN"
+        },
+        {
+          "number": 39,
+          "name": "Rajinder Nagar",
+          "reserved": "GEN"
+        },
+        {
+          "number": 40,
+          "name": "New Delhi",
+          "reserved": "GEN"
+        },
+        {
+          "number": 42,
+          "name": "Kasturba Nagar",
+          "reserved": "GEN"
+        },
+        {
+          "number": 43,
+          "name": "Malviya Nagar",
+          "reserved": "GEN"
+        },
+        {
+          "number": 44,
+          "name": "R.K. Puram",
+          "reserved": "GEN"
+        },
+        {
+          "number": 50,
+          "name": "Greater Kailash",
+          "reserved": "GEN"
+        }
+      ],
+      "declared": {
+        "election": "LokSabha2024",
+        "cases": "none declared",
+        "assets": "₹19.29 Cr",
+        "education": "Post Graduate — Master of Studies (M.St.) from St. Catherines College, University of Oxford, UK in 2009, 2007-Barrister-at-Law Honorable Inns of Inner Temple, London U.K.",
+        "source": "https://myneta.info/LokSabha2024/candidate.php?candidate_id=7901"
+      },
+      "activity": {
+        "excluded": false,
+        "rows": [
+          [
+            "Term to date (First Term)",
+            "—",
+            "—",
+            "94.8%",
+            "41",
+            "17",
+            "0",
+            "—"
+          ],
+          [
+            "20/07/2026 to 13/08/2026",
+            "19",
+            "19",
+            "100.0%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026",
+            "30",
+            "29",
+            "96.7%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "01/12/2025 to 19/12/2025",
+            "15",
+            "14",
+            "93.3%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ]
+        ]
+      },
+      "funds": {
+        "allocated": "₹15.43 Cr",
+        "spent": "₹3.05 Cr",
+        "utilization": "19.8%",
+        "asOf": "2026-11-06"
+      }
+    },
+    "7-5": {
+      "sourceDate": "2026-11-29",
+      "mp": {
+        "name": "Yogender Chandolia",
+        "party": "Bharatiya Janata Party (BJP)",
+        "term": "LS18",
+        "profileUrl": "https://sansad.in/ls/members/biography/5587"
+      },
+      "assembly": [
+        {
+          "number": 1,
+          "name": "Nerela",
+          "reserved": "GEN"
+        },
+        {
+          "number": 5,
+          "name": "Badli",
+          "reserved": "GEN"
+        },
+        {
+          "number": 6,
+          "name": "Rithala",
+          "reserved": "GEN"
+        },
+        {
+          "number": 7,
+          "name": "Bawana",
+          "reserved": "SC"
+        },
+        {
+          "number": 8,
+          "name": "Mundka",
+          "reserved": "GEN"
+        },
+        {
+          "number": 9,
+          "name": "Kirari",
+          "reserved": "GEN"
+        },
+        {
+          "number": 10,
+          "name": "Sultan Pur Majra",
+          "reserved": "SC"
+        },
+        {
+          "number": 11,
+          "name": "Nangloi Jat",
+          "reserved": "GEN"
+        },
+        {
+          "number": 12,
+          "name": "Mangol Puri",
+          "reserved": "SC"
+        },
+        {
+          "number": 13,
+          "name": "Rohini",
+          "reserved": "GEN"
+        }
+      ],
+      "declared": {
+        "election": "LokSabha2024",
+        "cases": "2",
+        "assets": "₹2.76 Cr",
+        "education": "Graduate — BA (Pol. Science and History) from Swami Vivekanand Subharti University UP Meerut 2022",
+        "source": "https://myneta.info/LokSabha2024/candidate.php?candidate_id=7905"
+      },
+      "activity": {
+        "excluded": false,
+        "rows": [
+          [
+            "Term to date (First Term)",
+            "—",
+            "—",
+            "96.8%",
+            "271",
+            "28",
+            "0",
+            "—"
+          ],
+          [
+            "20/07/2026 to 13/08/2026",
+            "19",
+            "19",
+            "100.0%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026",
+            "30",
+            "31",
+            "100.0%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "01/12/2025 to 19/12/2025",
+            "15",
+            "15",
+            "100.0%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ]
+        ]
+      },
+      "funds": {
+        "allocated": "₹14.79 Cr",
+        "spent": "₹1.65 Cr",
+        "utilization": "11.2%",
+        "asOf": "2026-11-06"
+      }
+    },
+    "7-6": {
+      "sourceDate": "2026-11-29",
+      "mp": {
+        "name": "Kamaljeet Sehrawat",
+        "party": "Bharatiya Janata Party (BJP)",
+        "term": "LS18",
+        "profileUrl": "https://sansad.in/ls/members/biography/5565"
+      },
+      "assembly": [
+        {
+          "number": 26,
+          "name": "Madipur",
+          "reserved": "SC"
+        },
+        {
+          "number": 27,
+          "name": "Rajouri Garden",
+          "reserved": "GEN"
+        },
+        {
+          "number": 28,
+          "name": "Hari Nagar",
+          "reserved": "GEN"
+        },
+        {
+          "number": 29,
+          "name": "Tilak Nagar",
+          "reserved": "GEN"
+        },
+        {
+          "number": 30,
+          "name": "Janakpuri",
+          "reserved": "GEN"
+        },
+        {
+          "number": 31,
+          "name": "Vikaspuri",
+          "reserved": "GEN"
+        },
+        {
+          "number": 32,
+          "name": "Uttam Nagar",
+          "reserved": "GEN"
+        },
+        {
+          "number": 33,
+          "name": "Dwarka",
+          "reserved": "GEN"
+        },
+        {
+          "number": 34,
+          "name": "Matiala",
+          "reserved": "GEN"
+        },
+        {
+          "number": 35,
+          "name": "Najafgarh",
+          "reserved": "GEN"
+        }
+      ],
+      "declared": {
+        "election": "LokSabha2024",
+        "cases": "none declared",
+        "assets": "₹14.74 Cr",
+        "education": "Post Graduate — M.Com From Himachal Pradesh University, Shimla 1995",
+        "source": "https://myneta.info/LokSabha2024/candidate.php?candidate_id=7909"
+      },
+      "activity": {
+        "excluded": false,
+        "rows": [
+          [
+            "Term to date (First Term)",
+            "—",
+            "—",
+            "96.1%",
+            "235",
+            "21",
+            "0",
+            "—"
+          ],
+          [
+            "20/07/2026 to 13/08/2026",
+            "19",
+            "19",
+            "100.0%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026",
+            "30",
+            "31",
+            "100.0%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "01/12/2025 to 19/12/2025",
+            "15",
+            "15",
+            "100.0%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ]
+        ]
+      },
+      "funds": {
+        "allocated": "₹14.70 Cr",
+        "spent": "₹1.88 Cr",
+        "utilization": "12.8%",
+        "asOf": "2026-11-06"
+      }
+    },
+    "7-7": {
+      "sourceDate": "2026-11-29",
+      "mp": {
+        "name": "Ramvir Singh Bidhuri",
+        "party": "Bharatiya Janata Party (BJP)",
+        "term": "LS18",
+        "profileUrl": "https://sansad.in/ls/members/biography/5543"
+      },
+      "assembly": [
+        {
+          "number": 36,
+          "name": "Bijwasan",
+          "reserved": "GEN"
+        },
+        {
+          "number": 37,
+          "name": "Palam",
+          "reserved": "GEN"
+        },
+        {
+          "number": 45,
+          "name": "Mehrauli",
+          "reserved": "GEN"
+        },
+        {
+          "number": 46,
+          "name": "Chhatarpur",
+          "reserved": "GEN"
+        },
+        {
+          "number": 47,
+          "name": "Deoli",
+          "reserved": "SC"
+        },
+        {
+          "number": 48,
+          "name": "Ambedkar Nagar",
+          "reserved": "SC"
+        },
+        {
+          "number": 49,
+          "name": "Sangam Vihar",
+          "reserved": "GEN"
+        },
+        {
+          "number": 51,
+          "name": "Kalkaji",
+          "reserved": "GEN"
+        },
+        {
+          "number": 52,
+          "name": "Tughlakabad",
+          "reserved": "GEN"
+        },
+        {
+          "number": 53,
+          "name": "Badarpur",
+          "reserved": "GEN"
+        }
+      ],
+      "declared": {
+        "election": "LokSabha2024",
+        "cases": "1",
+        "assets": "₹52.64 Cr",
+        "education": "Graduate — B.A. from Deshbandu Gupta Collage, Delhi University In 1973",
+        "source": "https://myneta.info/LokSabha2024/candidate.php?candidate_id=7907"
+      },
+      "activity": {
+        "excluded": false,
+        "rows": [
+          [
+            "Term to date (First Term)",
+            "—",
+            "—",
+            "100.0%",
+            "169",
+            "30",
+            "0",
+            "—"
+          ],
+          [
+            "20/07/2026 to 13/08/2026",
+            "19",
+            "19",
+            "100.0%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026",
+            "30",
+            "31",
+            "100.0%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "01/12/2025 to 19/12/2025",
+            "15",
+            "15",
+            "100.0%",
+            "—",
+            "—",
+            "—",
+            "—"
+          ]
+        ]
+      },
+      "funds": {
+        "allocated": "₹14.76 Cr",
+        "spent": "₹4.19 Cr",
+        "utilization": "28.4%",
+        "asOf": "2026-11-06"
+      }
+    }
+  },
+  "projects": {
+    "report": "Sep 2026",
+    "rows": [
+      {
+        "title": "Dwarka Expressway from Km -0.600 to Km 5.300 - Pkg-I Shivmurti Chowk-RuB near Dwarka Sector 21",
+        "projectCode": "619202",
+        "ministry": "Ministry of Road Transport & Highways",
+        "cost": "₹3,930 Cr",
+        "progress": "99%"
+      },
+      {
+        "title": "Anand Vihar-Tilak Bridge - 3rd & 4th line 9.77 km",
+        "projectCode": "705583",
+        "ministry": "Ministry of Railways",
+        "cost": "₹702 Cr",
+        "progress": "23%"
+      },
+      {
+        "title": "Transmission system for evacuation of Power from REZ in Rajasthan [20 GW] under phase-III Part-D Phase-II",
+        "projectCode": "615336",
+        "ministry": "Ministry of Power",
+        "cost": "₹284 Cr",
+        "progress": "57%"
+      },
+      {
+        "title": "Delhi University Eastern Campus at Surajmal Vihar",
+        "projectCode": "616886",
+        "ministry": "Department of Higher Education",
+        "cost": "₹373 Cr",
+        "progress": "16%"
+      },
+      {
+        "title": "Delhi Metro Rail Phase-IV [2 Corridors]",
+        "projectCode": "617207",
+        "ministry": "Ministry of Housing & Urban Affairs",
+        "cost": "₹8,400 Cr",
+        "progress": "5%"
+      },
+      {
+        "title": "Northern Railway- Major upgradation of stations Bijwasan Railway Station through RLDA PB1176/NR/2022-23 Part of Umbrella Work 2021-22 - Item No.2/Supl/Dec 2021",
+        "projectCode": "617379",
+        "ministry": "Ministry of Railways",
+        "cost": "₹446 Cr",
+        "progress": "67%"
+      }
+    ]
+  }
+}

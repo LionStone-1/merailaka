@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import snapshot from "@/lib/delhi-amenities-snapshot.json"
 import { nearestDelhiAmenities, type DelhiAmenity } from "@/lib/delhi-amenities"
 import { locationProblemCopy, requestDeviceLocation } from "@/lib/ward-location"
 
@@ -9,17 +8,18 @@ const categories = [
   { kind: "metro", label: "Metro stations" },
   { kind: "hospital", label: "Hospitals" },
 ] as const
-const places = snapshot.places as DelhiAmenity[]
 const distance = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 1, style: "unit", unit: "kilometer" })
 
-export function DelhiNearby() {
+export function DelhiNearby({ places, retrievedOn }: { places: DelhiAmenity[]; retrievedOn: string }) {
   const [finding, setFinding] = useState(false)
   const [message, setMessage] = useState("")
-  const [nearby, setNearby] = useState<ReturnType<typeof nearestDelhiAmenities>>(null)
+  const [position, setPosition] = useState<{ lat: number; lng: number } | null>(null)
+  // Keep the fix only in this mounted component so a refreshed index can be re-ranked locally.
+  const nearby = position ? nearestDelhiAmenities(places, position.lat, position.lng) : null
 
   async function findNearby() {
     setFinding(true)
-    setNearby(null)
+    setPosition(null)
     setMessage("Finding nearby places…")
     try {
       const fix = await requestDeviceLocation(navigator)
@@ -28,7 +28,7 @@ export function DelhiNearby() {
         return
       }
       const ranked = nearestDelhiAmenities(places, fix.lat, fix.lng)
-      setNearby(ranked)
+      if (ranked) setPosition(fix)
       setMessage(ranked ? "Nearby results checked." : "This location is outside the Delhi-area index. Try the directories below.")
     } finally {
       setFinding(false)
@@ -62,7 +62,7 @@ export function DelhiNearby() {
           ))}
         </div>
       )}
-      <p className="text-xs text-ink/75">Source: <a className="text-accent underline" href="https://www.wikidata.org/wiki/Wikidata:Licensing" referrerPolicy="no-referrer">Wikidata (CC0)</a>, retrieved <time dateTime={snapshot.retrievedOn}>{snapshot.retrievedOn}</time>.</p>
+      <p className="text-xs text-ink/75">Source: <a className="text-accent underline" href="https://www.wikidata.org/wiki/Wikidata:Licensing" referrerPolicy="no-referrer">Wikidata (CC0)</a>, retrieved <time dateTime={retrievedOn}>{retrievedOn}</time>.</p>
     </section>
   )
 }

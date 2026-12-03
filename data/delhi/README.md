@@ -37,20 +37,29 @@ Reviewed public pages on **2 December 2026**. No complaints were filed and no lo
 ## Alerts and nearby places
 
 - **Disaster alerts:** [NDMA SACHET](https://sachet.ndma.gov.in/CapFeed) provides a public-domain [Delhi RSS feed](https://sachet.ndma.gov.in/cap_public_website/rss/rss_delhi.xml). Its RSS dates are publication dates, not expiry dates; the linked CAP records provide effective, onset and expiry times. On 2 December 2026 the sampled feed and CAP record returned HTTP 200, but the latest sampled items were old. Merailaka reads recent items server-side, shows only public, actual alerts with valid times, and does not resolve cancellation or replacement chains. No displayed notices is not an all-clear. [CAQM GRAP orders](https://caqm.nic.in/landingpage/pages/grap/grap-orders), AQI, Metro, traffic and DJB remain official links, not inferred status feeds.
-- **Nearby places:** [Wikidata structured data (CC0)](https://www.wikidata.org/wiki/Wikidata:Licensing). The 2 December 2026 snapshot contains 260 metro-station entries and 60 hospital entries, restricted to the fixed Delhi-area box in [amenities.rq](amenities.rq). The box includes some neighboring NCR areas and is not a jurisdiction boundary. English labels, source item IDs and coordinates only; records may be missing, stale, planned or misclassified. Spot checks found Rajiv Chowk and AIIMS New Delhi in the expected areas. Distances are straight-line estimates to indexed locations, not entrances or routing. The client uses a static snapshot and does not send or store the device location.
+- **Nearby places:** [Wikidata structured data (CC0)](https://www.wikidata.org/wiki/Wikidata:Licensing). The 2 December 2026 snapshot contains 260 metro-station entries and 60 hospital entries, restricted to the fixed Delhi-area box in the [shared query](../../apps/web/lib/delhi-amenities-source.ts). The box includes some neighboring NCR areas and is not a jurisdiction boundary. English labels, source item IDs and coordinates only; records may be missing, stale, planned or misclassified. Spot checks found Rajiv Chowk and AIIMS New Delhi in the expected areas. Distances are straight-line estimates to indexed locations, not entrances or routing. Merailaka rechecks the fixed Wikidata query weekly and uses the dated snapshot when it cannot. The client ranks data locally; it does not send the device location or save it to persistent storage.
 
 Refresh the amenity snapshot from the repository root with Node 24:
 
 ```sh
+node scripts/build-delhi-amenities.mjs --query > delhi-amenities.rq
 curl --fail --silent --show-error --get \
   -H 'Accept: application/sparql-results+json' \
   -A 'Merailaka/1.0 (Delhi Local Guide; https://github.com/lionstone-1/merailaka)' \
-  --data-urlencode 'query@data/delhi/amenities.rq' \
+  --data-urlencode 'query@delhi-amenities.rq' \
   'https://query.wikidata.org/sparql' -o delhi-amenity-results.json
 node scripts/build-delhi-amenities.mjs delhi-amenity-results.json YYYY-MM-DD > delhi-amenities-next.json
 ```
 
 Review counts, spot-check changed records, then replace `apps/web/lib/delhi-amenities-snapshot.json` with the reviewed output. Use the date the source was retrieved. Do not commit the raw response.
+
+## Constituency details and update cadence
+
+The seven Delhi Lok Sabha areas use the [ECI seat-to-Assembly crosswalk](../pc-crosswalk/METHODOLOGY.md). The app renders each area’s Merailaka India profile in place: roster, matched election affidavit, parliamentary activity and official eSAKSHI MPLADS aggregates. MoSPI projects stay under All Delhi because the source reports them by state. Metro and hospital records are linked to an area only where their public point matches exactly one of the checked-in Lok Sabha polygons; the area is not a municipal jurisdiction.
+
+`node scripts/build-delhi-area-snapshot.mjs > apps/web/lib/delhi-area-snapshot.json` derives the displayed fallback from the checked-in India wiki and Assembly crosswalk. It preserves publication/report dates and leaves out unofficial MPLADS rows. Regenerate after a verified wiki/crosswalk update; the fallback is not a live roster.
+
+The visible, online Delhi tab re-requests data every five minutes without adding the selected area to the request. Independent server caches are eligible for refresh after five minutes (SACHET), 15 minutes (headlines), one hour (reading the India tables), and seven days (the fixed Wikidata query). This is request-driven checking, not a guarantee that the upstream publisher or India ingestion job has produced new data. Successful cached results keep their original check time on upstream failure; the UI flags old data and never displays a cached alert past its expiry.
 
 ## What unlocks interactive ward lookup
 

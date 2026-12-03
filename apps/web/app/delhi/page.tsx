@@ -1,11 +1,15 @@
 import type { Metadata } from "next"
 import { headers } from "next/headers"
 import Link from "next/link"
+import { Suspense } from "react"
 import { PageHeader } from "@/components/shared/PageHeader"
 import { civicCityOptions } from "@/lib/civic-help"
 import { delhiContacts } from "@/lib/delhi-civic"
 import { DelhiMap } from "./DelhiMap"
 import { DelhiToday } from "./DelhiToday"
+import { DelhiAreaDetails } from "./DelhiAreaDetails"
+import { DelhiProjects } from "./DelhiProjects"
+import { DelhiScope, DelhiScopedContent } from "./DelhiScope"
 
 export const metadata: Metadata = {
   title: "Delhi map and civic services | Merailaka",
@@ -14,25 +18,47 @@ export const metadata: Metadata = {
 
 export default async function DelhiPage() {
   const host = (await headers()).get("host") ?? ""
-  const { wardLookupUrl, wardMapUrl, wardViewerUrl } = civicCityOptions("delhi")
-
   return (
     <div className="fixed inset-0 overflow-y-auto bg-paper-canvas text-ink">
       <main>
+        <div className="border-b border-ink/20 bg-paper">
+          <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
+            <Link href="/civic-help?city=delhi" className="inline-flex min-h-11 shrink-0 items-center bg-ink px-4 py-2 text-sm font-semibold text-paper hover:bg-ink/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              Get civic help
+            </Link>
+            <p className="text-sm text-ink/75">Find the official channel for a civic issue or follow up on a complaint.</p>
+          </div>
+        </div>
+        <DelhiScope>
         <section aria-labelledby="delhi-map-title" className="relative isolate h-dvh min-h-[34rem] bg-paper-muted">
           <div className="pointer-events-none absolute inset-x-3.5 top-3.5 z-[1010]">
             <PageHeader surface="delhi" host={host} variant="overlay" />
           </div>
           <DelhiMap />
         </section>
-        <div className="mx-auto max-w-4xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
+        <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+          <DelhiScopedContent city={<DelhiAll />} area={<DelhiAreaDetails />} />
+        </div>
+        </DelhiScope>
+      </main>
+    </div>
+  )
+}
+
+function DelhiAll() {
+  const { wardLookupUrl, wardMapUrl, wardViewerUrl } = civicCityOptions("delhi")
+  return (
+    <>
           <DelhiToday />
+          <Suspense fallback={<p role="status" className="text-sm">Checking Delhi central projects…</p>}>
+            <DelhiProjects />
+          </Suspense>
           <section id="delhi-civic-services" aria-labelledby="delhi-civic-help" className="space-y-4 border border-ink/20 bg-paper p-4 sm:p-6">
             <h2 id="delhi-civic-help" className="text-2xl font-semibold">Get help with a civic complaint</h2>
             <p>Find official channels for MCD, NDMC and Delhi Cantonment, or for PWD and Delhi Jal Board if you know they maintain the asset. Save an official reference on this device for follow-up.</p>
             <div className="flex flex-wrap gap-3">
               <Link href="/civic-help?city=delhi" className="inline-flex min-h-11 items-center bg-ink px-4 py-2 text-sm font-semibold text-paper hover:bg-ink/85">
-                Open Delhi Civic Help
+                Get civic help
               </Link>
               {wardLookupUrl && <a href={wardLookupUrl} className="inline-flex min-h-11 items-center border border-ink/40 px-4 py-2 text-sm font-semibold hover:bg-paper-muted">Find your MCD ward or zone</a>}
             </div>
@@ -57,8 +83,6 @@ export default async function DelhiPage() {
             </div>
             <p className="text-sm text-ink/70">Merailaka doesn’t yet offer its own interactive Delhi ward lookup or representative directory.</p>
           </section>
-        </div>
-      </main>
-    </div>
+    </>
   )
 }

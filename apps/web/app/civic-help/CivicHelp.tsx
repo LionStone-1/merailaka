@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { useSearchParams } from "next/navigation"
+import { BackLink, PageHeader } from "@/components/shared/PageHeader"
 import wardIdentity from "@/lib/gba-ward-identity.json"
 import { bengaluru } from "@/lib/cities/bengaluru"
 import { complaintFollowUpDraft, karnatakaGrievances } from "@/lib/complaint-follow-up"
@@ -16,6 +17,15 @@ const input = "min-h-11 w-full rounded-none border border-ink/30 bg-paper px-3 p
 const action = "inline-flex min-h-11 items-center border border-ink/40 bg-paper px-3 py-2 text-sm font-semibold hover:bg-paper-muted"
 const panel = "space-y-4 border border-ink/20 bg-paper p-4 sm:p-6"
 const wardKey = (ward: CivicWard) => `${ward.corporation_id}:${ward.ward_no}`
+
+export function CivicHelpHeader() {
+  const isDelhi = resolveCivicCity(useSearchParams().get("city")) === "delhi"
+  const mapLabel = isDelhi ? "Delhi map" : "Bengaluru map"
+  return (
+    <PageHeader surface={isDelhi ? "delhi" : "city"} activeSurface={null} context="Civic Help"
+      back={<BackLink href={isDelhi ? "/delhi" : "/"} label={mapLabel} ariaLabel={`Back to the ${mapLabel}`} />} width="4xl" />
+  )
+}
 
 export function CivicHelp() {
   const params = useSearchParams()

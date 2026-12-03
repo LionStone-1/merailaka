@@ -1,7 +1,7 @@
 export type DelhiAmenity = { id: string; name: string; kind: "metro" | "hospital"; lat: number; lng: number }
 type NearbyPlace = DelhiAmenity & { distanceKm: number }
 
-// Match the documented fixed area in data/delhi/amenities.rq. This is not a legal boundary.
+// Match the fixed box in delhi-amenities-source.ts. This is not a legal boundary.
 export function inDelhiAmenityCoverage(lat: number, lng: number) {
   return lat >= 28.39 && lat <= 28.89 && lng >= 76.83 && lng <= 77.43
 }

@@ -21,6 +21,13 @@ function field(block: string, name: string) {
 
 export { field as readFeedField }
 
+export function currentDelhiHeadlines(items: readonly Headline[], now = Date.now()): Headline[] {
+  return items.filter(item => {
+    const published = Date.parse(item.published)
+    return published <= now && published >= now - WEEK
+  })
+}
+
 export function parseDelhiNews(xml: string, now = Date.now()): Headline[] {
   const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].flatMap(([, block]) => {
     const url = field(block, "link")

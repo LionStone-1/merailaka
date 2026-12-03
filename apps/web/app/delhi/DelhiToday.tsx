@@ -1,7 +1,10 @@
 import { Suspense } from "react"
-import { DELHI_NEWS_FEED, DELHI_NEWS_URL, parseDelhiNews } from "@/lib/delhi-news-feed"
+import { currentDelhiHeadlines, DELHI_NEWS_URL } from "@/lib/delhi-news-feed"
+import { DELHI_NEWS_SECONDS, isDelhiDataStale } from "@/lib/delhi-explorer"
+import { readDelhiHeadlines } from "@/lib/delhi-live-server"
 import { DelhiAlerts } from "./DelhiAlerts"
-import { DelhiNearby } from "./DelhiNearby"
+import { DelhiFreshness } from "./DelhiFreshness"
+import { DelhiNearbyData } from "./DelhiPlaces"
 
 const UPDATES = [
   ["Air quality · वायु गुणवत्ता", "Station readings from CPCB", "https://airquality.cpcb.gov.in/AQI_India/"],
@@ -37,19 +40,12 @@ function SourceList({ links }: { links: readonly (readonly [string, string, stri
 const date = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" })
 
 async function DelhiHeadlines() {
-  let headlines: ReturnType<typeof parseDelhiNews> | null = null
-  try {
-    const response = await fetch(DELHI_NEWS_FEED, {
-      next: { revalidate: 900 },
-      signal: AbortSignal.timeout(4500),
-    })
-    if (response.ok) headlines = parseDelhiNews(await response.text())
-  } catch {
-    // The map and official notices remain usable when the news source is down.
-  }
+  const result = await readDelhiHeadlines().catch(() => null)
+  const headlines = currentDelhiHeadlines(result?.data ?? [])
   return (
     <div className="space-y-2">
-      {headlines?.length ? (
+      {result && <DelhiFreshness checkedAt={result.checkedAt} interval={DELHI_NEWS_SECONDS} />}
+      {headlines.length ? (
         <ul className="divide-y divide-ink/20 border-y border-ink/20">
           {headlines.map(item => (
             <li key={item.url} className="py-3">
@@ -59,7 +55,7 @@ async function DelhiHeadlines() {
           ))}
         </ul>
       ) : (
-        <p className="text-sm">{headlines ? "No recent headlines are available." : "Couldn’t load headlines right now."}</p>
+        <p className="text-sm">{result && !isDelhiDataStale(result.checkedAt, DELHI_NEWS_SECONDS) ? "No recent headlines are available." : "Couldn’t verify recent headlines right now."}</p>
       )}
       <a className="inline-flex min-h-11 items-center text-sm text-accent underline" href={DELHI_NEWS_URL} referrerPolicy="no-referrer">Browse more Delhi civic news</a>
     </div>
@@ -86,7 +82,9 @@ export function DelhiToday() {
       </section>
       <section id="delhi-local-guide" aria-labelledby="delhi-local-guide-heading" className="space-y-3 border-t border-ink/20 pt-4">
         <h2 id="delhi-local-guide-heading" className="text-2xl font-semibold">Delhi Local Guide</h2>
-        <DelhiNearby />
+        <Suspense fallback={<p role="status" className="text-sm">Loading the nearby places index…</p>}>
+          <DelhiNearbyData />
+        </Suspense>
         <p className="text-sm text-ink/75">Official directories for getting around and finding services. These links don’t use your device location.</p>
         <SourceList links={GUIDE} />
       </section>

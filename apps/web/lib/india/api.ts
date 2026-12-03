@@ -27,7 +27,7 @@
  * projects, ordering activity rows) is shared by both paths, so fixture mode
  * exercises the real derivation rather than a parallel one.
  */
-import { query as rawQuery } from "../supabase"
+import { query as rawQuery, queryOrThrow } from "../supabase"
 import { INDIA_REVALIDATE_SECONDS } from "./constants"
 import { affidavitOfSittingMember } from "./affidavit"
 import { monthsBetween } from "./format"
@@ -65,8 +65,12 @@ import {
 function cachedQuery<T = unknown>(
   table: string,
   params: Record<string, string> = {},
+  strict = false,
 ): Promise<T[]> {
-  return rawQuery<T>(table, params, { revalidate: INDIA_REVALIDATE_SECONDS })
+  // Callers with their own last-good cache must distinguish a failed read from no rows.
+  return strict
+    ? queryOrThrow<T>(table, params, { revalidate: 0 })
+    : rawQuery<T>(table, params, { revalidate: INDIA_REVALIDATE_SECONDS })
 }
 
 /** PostgREST returns at most this many rows per request (Supabase max-rows). */
@@ -78,10 +82,10 @@ const PAGE_ROWS = 1000
  * ongoing projects and the state list undercount (Telangana showed 10 of 72).
  * `params.order` must give a stable order.
  */
-async function cachedQueryAll<T = unknown>(table: string, params: Record<string, string>): Promise<T[]> {
+async function cachedQueryAll<T = unknown>(table: string, params: Record<string, string>, strict = false): Promise<T[]> {
   const rows: T[] = []
   for (let offset = 0; offset < 100 * PAGE_ROWS; offset += PAGE_ROWS) {
-    const page = await cachedQuery<T>(table, { ...params, limit: String(PAGE_ROWS), offset: String(offset) })
+    const page = await cachedQuery<T>(table, { ...params, limit: String(PAGE_ROWS), offset: String(offset) }, strict)
     rows.push(...page)
     if (page.length < PAGE_ROWS) break
   }
@@ -105,13 +109,13 @@ const CHANGE_COLS = "project_code,report_month,prev_report_month,revised_cost_cr
 // constituency
 // ---------------------------------------------------------------------------
 
-export async function fetchConstituency(pcCode: string): Promise<Constituency | null> {
+export async function fetchConstituency(pcCode: string, strict = false): Promise<Constituency | null> {
   if (isFixtureMode()) {
     return FIXTURE_CONSTITUENCIES.find(c => c.pc_code === pcCode) ?? null
   }
   const rows = await cachedQuery<Constituency>("in_constituencies", {
     pc_code: `eq.${pcCode}`, select: C_COLS, limit: "1",
-  })
+  }, strict)
   return rows[0] ?? null
 }
 
@@ -121,14 +125,14 @@ export async function fetchConstituency(pcCode: string): Promise<Constituency | 
  * died or resigned correctly returns null (3 seats were vacant at recon time)
  * rather than surfacing the predecessor as current.
  */
-export async function fetchSittingMp(pcCode: string): Promise<Mp | null> {
+export async function fetchSittingMp(pcCode: string, strict = false): Promise<Mp | null> {
   if (isFixtureMode()) {
     return FIXTURE_MPS.find(m => m.pc_code === pcCode && m.status === "Sitting") ?? null
   }
   const rows = await cachedQuery<Mp>("in_mps", {
     pc_code: `eq.${pcCode}`, house: "eq.LS", status: "eq.Sitting",
     select: MP_COLS, limit: "1",
-  })
+  }, strict)
   return rows[0] ?? null
 }
 
@@ -140,29 +144,29 @@ export async function fetchSittingMp(pcCode: string): Promise<Mp | null> {
  * This is the general-election winner's declaration. Pass it through
  * affidavitOfSittingMember() before presenting it as the sitting MP's.
  */
-export async function fetchAffidavit(pcCode: string): Promise<MpAffidavit | null> {
+export async function fetchAffidavit(pcCode: string, strict = false): Promise<MpAffidavit | null> {
   if (isFixtureMode()) return FIXTURE_AFFIDAVITS[pcCode] ?? null
   const rows = await cachedQuery<MpAffidavit>("in_mp_affidavits", {
     pc_code: `eq.${pcCode}`, is_winner: "eq.true",
     select: AFF_COLS, order: "election.desc", limit: "1",
-  })
+  }, strict)
   return rows[0] ?? null
 }
 
 /** Term-cumulative row first, then sessions newest-first. */
-export async function fetchActivity(mpId: number, pcCode: string): Promise<MpActivity[]> {
+export async function fetchActivity(mpId: number, pcCode: string, strict = false): Promise<MpActivity[]> {
   if (isFixtureMode()) return FIXTURE_ACTIVITY[pcCode] ?? []
   return await cachedQuery<MpActivity>("in_mp_activity", {
     mp_id: `eq.${mpId}`, select: ACT_COLS, order: "period_kind.asc,session_no.desc",
-  })
+  }, strict)
 }
 
 /** eSAKSHI first — it is the official source; Empowered Indian is unofficial. */
-export async function fetchMplads(pcCode: string): Promise<MpladsSummary[]> {
+export async function fetchMplads(pcCode: string, strict = false): Promise<MpladsSummary[]> {
   if (isFixtureMode()) return FIXTURE_MPLADS[pcCode] ?? []
   return await cachedQuery<MpladsSummary>("in_mplads_summary", {
     pc_code: `eq.${pcCode}`, select: MPLADS_COLS, order: "source.asc,captured_at.desc",
-  })
+  }, strict)
 }
 
 // ---------------------------------------------------------------------------
@@ -174,14 +178,14 @@ export async function fetchMplads(pcCode: string): Promise<MpladsSummary[]> {
  * tracker query keys off it so the whole page describes a single MoSPI report
  * rather than mixing months.
  */
-export async function fetchLatestReportMonth(): Promise<string | null> {
+export async function fetchLatestReportMonth(strict = false): Promise<string | null> {
   if (isFixtureMode()) {
     return FIXTURE_SNAPSHOTS.reduce<string | null>(
       (max, s) => (max === null || s.report_month > max ? s.report_month : max), null)
   }
   const rows = await cachedQuery<{ report_month: string }>("v_in_central_project_changes", {
     select: "report_month", order: "report_month.desc", limit: "1",
-  })
+  }, strict)
   return rows[0]?.report_month ?? null
 }
 
@@ -211,10 +215,11 @@ export async function fetchTrackedProjects(opts: {
   stCode?: number | null
   sort?: TrackerSort
   limit?: number
+  strict?: boolean
 } = {}): Promise<{ rows: TrackedProject[]; reportMonth: string | null; total: number }> {
   const sort = opts.sort ?? "cost_overrun"
   const limit = opts.limit ?? TRACKER_LIMIT
-  const reportMonth = await fetchLatestReportMonth()
+  const reportMonth = await fetchLatestReportMonth(opts.strict)
   if (!reportMonth) return { rows: [], reportMonth: null, total: 0 }
 
   if (isFixtureMode()) {
@@ -237,7 +242,7 @@ export async function fetchTrackedProjects(opts: {
     select: PROJ_COLS, is_ongoing: "eq.true", order: "project_code.asc",
   }
   if (opts.stCode != null) identityParams["st_code"] = `eq.${opts.stCode}`
-  const projects = await cachedQueryAll<CentralProject>("in_central_projects", identityParams)
+  const projects = await cachedQueryAll<CentralProject>("in_central_projects", identityParams, opts.strict)
   if (projects.length === 0) return { rows: [], reportMonth, total: 0 }
 
   // 2. latest month's change row for those projects, ordered by the metric.
@@ -250,12 +255,12 @@ export async function fetchTrackedProjects(opts: {
     latest = await cachedQuery<CentralProjectChange>("v_in_central_project_changes", {
       report_month: `eq.${reportMonth}`, project_code: `in.${codeList}`,
       select: CHANGE_COLS, order: SORT_ORDER[sort], limit: String(limit),
-    })
+    }, opts.strict)
   } else {
     const ongoing = new Set(projects.map(p => p.project_code))
     const ordered = await cachedQueryAll<CentralProjectChange>("v_in_central_project_changes", {
       report_month: `eq.${reportMonth}`, select: CHANGE_COLS, order: `${SORT_ORDER[sort]},project_code.asc`,
-    })
+    }, opts.strict)
     latest = ordered.filter(row => ongoing.has(row.project_code)).slice(0, limit)
   }
 
@@ -268,7 +273,7 @@ export async function fetchTrackedProjects(opts: {
     or: "(cost_revised.is.true,schedule_changed.is.true)",
     select: "project_code,report_month,cost_revised,schedule_changed",
     order: "report_month.desc",
-  })
+  }, opts.strict)
 
   const rows = foldTracked(projects, latest, moved, reportMonth)
   return { rows: sortTracked(rows, sort), reportMonth, total: projects.length }
