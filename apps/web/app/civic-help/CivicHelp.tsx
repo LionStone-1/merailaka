@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { useSearchParams } from "next/navigation"
+import { trackCivicAction } from "@/lib/civic-metrics"
 import Link from "next/link"
 import { useBengaluruLanguage } from "@/lib/use-bengaluru-language"
 import wardIdentity from "@/lib/gba-ward-identity.json"
@@ -36,6 +37,11 @@ export function CivicHelp() {
   const corporation = params.get("gba_corporation")
   const wardNumber = params.get("gba_ward")
   const [issueId, setIssueId] = useState<CivicIssueId | "">("")
+  function chooseIssue(id: CivicIssueId | "") {
+    setIssueId(id)
+    setStatus("")
+    if (id && id !== issueId) trackCivicAction("civic_issue_selected")
+  }
   const [wardId, setWardId] = useState<string | null>(null)
   const [savedArea, setSavedArea] = useState<CivicWard>()
   const [areaError, setAreaError] = useState("")
@@ -251,19 +257,18 @@ export function CivicHelp() {
         </fieldset>
       </section>
       <section className={panel} aria-labelledby="choose-issue">
-        <h2 id="choose-issue" className="text-xl font-semibold">{t("What happened?")}</h2>
+        <h2 id="choose-issue" className="text-xl font-semibold">{t("What happened?")} · {t("Bengaluru")}</h2>
         <div className="flex flex-wrap gap-2" role="group" aria-label={t("Common issues")}>
           {civicIssues.filter(item => shortcutIssues.some(id => id === item.id)).map(item =>
             <button key={item.id} type="button" className={`${action} aria-pressed:border-ink aria-pressed:bg-paper-muted`}
-              aria-pressed={issueId === item.id} onClick={() => { setIssueId(item.id); setStatus("") }}>{t(item.label)}</button>
+              aria-pressed={issueId === item.id} onClick={() => chooseIssue(item.id)}>{t(item.label)}</button>
           )}
         </div>
         <label className="block space-y-1">
           <span>{t("Issue")}</span>
           <select className={input} value={issueId} onChange={event => {
             const item = civicIssues.find(candidate => candidate.id === event.target.value)
-            setIssueId(item?.id ?? "")
-            setStatus("")
+            chooseIssue(item?.id ?? "")
           }}>
             <option value="">{t("Choose an issue")}</option>
             {civicIssues.map(item => <option key={item.id} value={item.id}>{t(item.label)}</option>)}
@@ -277,14 +282,14 @@ export function CivicHelp() {
 
       {issue && contact && (
         <section className={panel} aria-labelledby="first-contact">
-          <h2 id="first-contact" className="text-xl font-semibold">{t("Suggested first contact")}</h2>
+          <h2 id="first-contact" className="text-xl font-semibold">{t("Suggested first contact")} · {t("Bengaluru")}</h2>
           <p className="font-semibold">{t(contact.name)}</p>
           <p className="text-sm font-medium">{t("Citywide helpline, not a ward office")}</p>
           <p className="text-sm">{t("Ask the helpline to confirm who handles the issue at your location and request a complaint reference.")}</p>
           {issue.id === "garbage" && <p className="text-sm">{t("For dry-waste drop-off, ask the municipal helpline which centre serves your area, what it accepts, and when you can visit.")}</p>}
           <div className="flex flex-wrap gap-2">
-            <a className={action} href={`tel:${contact.phone}`}>{t("Call")} {contact.phone}</a>
-            <a className={action} href={contact.fileUrl} target="_blank" rel="noreferrer">
+            <a className={action} onClick={() => trackCivicAction("official_contact_clicked")} href={`tel:${contact.phone}`}>{t("Call")} {contact.phone}</a>
+            <a className={action} onClick={() => trackCivicAction("official_contact_clicked")} href={contact.fileUrl} target="_blank" rel="noreferrer">
               {issue.agency === "municipal" ? t("Find Sahaaya on Google Play") : t("Open official complaint form")}
             </a>
             {contact.source !== contact.fileUrl && <a className={action} href={contact.source} target="_blank" rel="noreferrer">{t("View official contact source")}</a>}
@@ -349,10 +354,10 @@ export function CivicHelp() {
                 {reminder && item.followUpOn && <p className="text-sm font-semibold">{t(reminderLabels[reminder])} · <time dateTime={item.followUpOn}>{followUpDateFormats[language].format(new Date(item.followUpOn))}</time></p>}
                 <div className="flex flex-wrap gap-2">
                   <button type="button" className={action} onClick={() => void copy(item.reference, "Complaint reference copied.")}>{t("Copy reference")}</button>
-                  <a className={action} href={agency.statusUrl} target="_blank" rel="noreferrer">
+                  <a className={action} onClick={() => trackCivicAction("official_contact_clicked")} href={agency.statusUrl} target="_blank" rel="noreferrer">
                     {item.agency === "municipal" ? t("Find Sahaaya to track your complaint") : t("Check official status")}
                   </a>
-                  <a className={action} href={`tel:${agency.phone}`}>{t("Follow up: call")} {agency.phone}</a>
+                  <a className={action} onClick={() => trackCivicAction("official_contact_clicked")} href={`tel:${agency.phone}`}>{t("Follow up: call")} {agency.phone}</a>
                   <button type="button" className={action} onClick={() => {
                     if (updateComplaints(items => items.map(saved => saved.id === item.id ? { ...saved, resolved: !saved.resolved } : saved))) {
                       setStatus("Complaint status updated.")
@@ -383,7 +388,7 @@ export function CivicHelp() {
                       <pre className="whitespace-pre-wrap break-words bg-paper-muted p-3 text-sm">{draft}</pre>
                       <button type="button" className={action} onClick={() => void copy(draft, "Follow-up message copied.")}>{t("Copy follow-up message")}</button>
                       <p>{t("If the original agency hasn’t resolved the issue after you follow up, you can raise a separate grievance with the relevant department. The state portal gives its own reference; it does not check the status of the number saved here.")}</p>
-                      <a className="text-accent underline" href={karnatakaGrievances.url} target="_blank" rel="noreferrer">{t("Open the Karnataka public grievance portal")}<span className="sr-only">{t(" (opens in a new tab)")}</span></a>
+                      <a className="text-accent underline" onClick={() => trackCivicAction("official_contact_clicked")} href={karnatakaGrievances.url} target="_blank" rel="noreferrer">{t("Open the Karnataka public grievance portal")}<span className="sr-only">{t(" (opens in a new tab)")}</span></a>
                       <p className="text-ink/70">{t("Portal checked")} {karnatakaGrievances.checkedOn}. Merailaka does not send this message or your reference.</p>
                     </div>
                   </details>

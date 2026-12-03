@@ -1,3 +1,4 @@
+import { TargetCitation } from "@/components/TargetCitation"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { BackLink, PageHeader } from "@/components/shared/PageHeader"
@@ -143,6 +144,7 @@ export default async function CivicProjectPage({ params }: Props) {
               <div className="mt-6 border-t border-ink/25 pt-4">
                 <p className="text-xs font-bold uppercase tracking-[0.1em] text-ink/60">Next public target</p>
                 <p className="mt-1 font-mono text-2xl font-semibold uppercase">{project.nextTarget}</p>
+                <TargetCitation project={project} />
               </div>
             </aside>
           </div>

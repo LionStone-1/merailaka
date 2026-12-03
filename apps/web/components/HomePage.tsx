@@ -4,6 +4,8 @@ import dynamic from "next/dynamic"
 import { useCallback, useState, useRef, useEffect, useMemo } from "react"
 import { useSearchParams } from "next/navigation"
 import { useBengaluruLanguage } from "@/lib/use-bengaluru-language"
+import { fetchSharedReport } from "@/lib/shared-report"
+import { civicWardHref } from "@/lib/civic-help"
 import type { PinResult } from "@/lib/types"
 import { fetchWardByNumber, pinLookup } from "@/lib/api"
 import WardCard from "@/components/WardCard"
@@ -20,7 +22,6 @@ import { currentWardFeatureAt, currentWardMeta, currentWardPinResult, featureCon
 import { locationProblemCopy, requestDeviceLocation, type LocationProblem } from "@/lib/ward-location"
 import { withDeadline } from "@/lib/deadline-fetch"
 import { GBA_CROSSWALK_URL, MATERIAL_OVERLAP, gbaWardKey, indexGbaCrosswalk, type GbaCrosswalkArtifact, type GbaCrosswalkRow } from "@/lib/gba-crosswalk"
-import { queryOrThrow } from "@/lib/supabase"
 import Link from "next/link"
 import { CIVIC_PROJECTS, searchCivicProjects } from "@/lib/civic-projects"
 
@@ -263,6 +264,8 @@ export default function HomePage({ host = "" }: { host?: string }) {
     panTo: (lat: number, lng: number) => void
     selectAt: (lat: number, lng: number) => Promise<void>
   } | null>(null)
+  const [sharedReport, setSharedReport] = useState<{ id: number; label: string } | "unavailable" | "failed" | null>(null)
+  const [shareMessage, setShareMessage] = useState("")
   const deepLinkHandled = useRef(false)
   const mapRootRef = useRef<HTMLElement>(null)
   // The ward the ?report= deep link opened; ?report= stays in the URL only
@@ -280,6 +283,25 @@ export default function HomePage({ host = "" }: { host?: string }) {
   const searchInputRef = useRef<HTMLInputElement>(null)
   const actionsToggleRef = useRef<HTMLButtonElement>(null)
   const actionsRef = useRef<HTMLDivElement>(null)
+  const recipientDialog = useRef<HTMLDialogElement>(null)
+  const cancelPickButton = useRef<HTMLButtonElement>(null)
+
+  function openReportChoices() {
+    if (actionsOpen) actionsToggleRef.current?.focus()
+    setActionsOpen(false)
+    if (isBengaluru) recipientDialog.current?.showModal()
+    else setReportPickMode(true)
+  }
+
+  function cancelReportPin() {
+    setReportPickMode(false)
+    if (isBengaluru) recipientDialog.current?.showModal()
+  }
+
+  useEffect(() => {
+    if (!reportPickMode) return
+    cancelPickButton.current?.focus()
+  }, [reportPickMode])
 
   // One boundary download per visit for everything on this page that needs it
   // (search, the "Old ward numbers" links, the ward deep links). MapView makes
@@ -516,18 +538,19 @@ export default function HomePage({ host = "" }: { host?: string }) {
     const gbaCorporationParam = Number.parseInt(searchParams.get("gba_corporation") ?? "", 10)
     const gbaWardParam = Number.parseInt(searchParams.get("gba_ward") ?? "", 10)
 
-    if (reportParam) {
-      // Fetch report location and pan to it
-      queryOrThrow<{ lat: number; lng: number }>("ward_reports", { id: `eq.${reportParam}`, status: "eq.approved" }, {
-        select: "lat,lng,ward_no,ward_name,issue_type,ai_label,ai_person",
-        limit: 1,
-      })
-        .then(async (rows) => {
-          const report = Array.isArray(rows) ? rows[0] : null
-          if (!report) return
+    if (reportParam !== null) {
+      const stillViewingReport = () => new URLSearchParams(window.location.search).get("report") === reportParam
+      fetchSharedReport(reportParam)
+        .then(async (report) => {
+          if (!stillViewingReport()) return
+          if (!report) {
+            setSharedReport("unavailable")
+            return
+          }
+          setSharedReport({ id: report.id, label: report.ai_label || report.description || report.issue_type })
           const { lat, lng } = report
           // Pan map to report location
-          setTimeout(() => mapViewRef.current?.panTo(lat, lng), 500)
+          setTimeout(() => { if (stillViewingReport()) mapViewRef.current?.panTo(lat, lng) }, 500)
           // Resolve the report against the authoritative current boundary.
           // The old point endpoint is enrichment only and must not replace the
           // GBA identity with whichever historical polygon contains the point.
@@ -538,6 +561,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
             loadGbaCrosswalk(),
             pinLookup(lat, lng),
           ])
+          if (!stillViewingReport()) return
           const feature = collection.features?.find((candidate: GeoJSON.Feature) => featureContains(candidate, lat, lng))
           const properties = feature?.properties as Record<string, unknown> | null | undefined
           const corporationId = Number(properties?.corporation_id)
@@ -558,6 +582,8 @@ export default function HomePage({ host = "" }: { host?: string }) {
           }
         })
         .catch(() => {
+          if (!stillViewingReport()) return
+          setSharedReport(current => current ?? "failed")
           // A missing boundary or crosswalk file must not leave a skeleton up.
           setPinLoading(false)
           setShowCard(false)
@@ -668,6 +694,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
     setPinResult(null)
     setPinLoading(false)
     setOutOfBounds(false)
+    setSharedReport(null)
     // Closing is explicit: drop the ward (and a deep-linked report) from the
     // URL even if it never finished loading, so a reload does not reopen it.
     reportResultRef.current = null
@@ -984,6 +1011,32 @@ export default function HomePage({ host = "" }: { host?: string }) {
           </div>
         )}
 
+        {sharedReport && searchParams.has("report") && (
+          <section aria-live="polite" lang={language} className="absolute left-4 top-20 z-[1010] max-w-[calc(100%-2rem)] border border-ink bg-paper p-3 text-sm">
+            <p className="font-semibold">{typeof sharedReport === "object"
+              ? t("Public report") + " #" + sharedReport.id
+              : t(sharedReport === "failed" ? "Could not load this report" : "This report is unavailable")}</p>
+            {typeof sharedReport === "object" && <>
+              <p className="max-w-sm break-words">{sharedReport.label}</p>
+              <button className="min-h-11 pr-4 underline" onClick={async () => {
+                const url = new URL("?report=" + sharedReport.id, window.location.href).href
+                try {
+                  if (navigator.share) await navigator.share({ url })
+                  else {
+                    await navigator.clipboard.writeText(url)
+                    setShareMessage("Link copied")
+                  }
+                } catch (error) {
+                  if (!(error instanceof DOMException && error.name === "AbortError")) setShareMessage("Copy the address from your browser")
+                }
+              }}>{t("Share this report")}</button>
+              {shareMessage && <span role="status">{t(shareMessage)}</span>}
+            </>}
+            {sharedReport === "failed" && <button className="min-h-11 pr-4 underline" onClick={() => window.location.reload()}>{t("Try again")}</button>}
+            <button className="min-h-11 underline" onClick={handleClose}>{t("Back to map")}</button>
+          </section>
+        )}
+
         {/* Floating action buttons */}
         {!reportPickMode && (
           <div className="absolute bottom-16 right-4 z-[900] items-end max-lg:[.signal-map:has(.ward-sheet[data-sheet=collapsed])_&]:bottom-[calc(var(--ward-sheet-h,10rem)+0.75rem)]">
@@ -1005,11 +1058,12 @@ export default function HomePage({ host = "" }: { host?: string }) {
                 </Link>
               )}
               <button
-                onClick={() => setReportPickMode(true)}
+                onClick={openReportChoices}
+                aria-haspopup={isBengaluru ? "dialog" : undefined}
                 className="flex items-center gap-2 min-h-11 px-4 bg-paper border border-ink/55 hover:bg-paper-muted font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-ink transition-colors duration-150"
               >
                 <span aria-hidden="true">+</span>
-                Report
+                {t("Report an issue")}
               </button>
             </div>
 
@@ -1037,17 +1091,18 @@ export default function HomePage({ host = "" }: { host?: string }) {
                   )}
                   <button
                     role="menuitem"
-                    onClick={() => { setActionsOpen(false); setReportPickMode(true) }}
+                    onClick={openReportChoices}
+                    aria-haspopup={isBengaluru ? "dialog" : undefined}
                     className="w-full min-h-11 px-3 text-left text-sm text-ink hover:bg-ink/5 border-t border-ink/15"
                   >
-                    Report an issue
+                    {t("Report an issue")}
                   </button>
                 </div>
               )}
               <button
                 onClick={() => setActionsOpen(open => !open)}
                 ref={actionsToggleRef}
-                aria-label="More map actions"
+                aria-label={t("More map actions")}
                 aria-haspopup="menu"
                 aria-expanded={actionsOpen}
                 className="w-11 h-11 flex items-center justify-center bg-paper border border-ink/55 text-ink hover:bg-paper-muted"
@@ -1060,18 +1115,40 @@ export default function HomePage({ host = "" }: { host?: string }) {
           </div>
         )}
 
+        {isBengaluru && (
+          <dialog ref={recipientDialog} lang={language} aria-labelledby="report-choice-title"
+            className="fixed inset-0 m-auto w-[min(24rem,calc(100%-2rem))] max-w-full border border-ink bg-paper p-5 text-ink backdrop:bg-ink/45">
+            <h2 id="report-choice-title" className="text-lg font-semibold">{t("Report an issue")}</h2>
+            <Link href={civicWardHref(pinResult?.gba_corporation_id, pinResult?.gba_ward_no) + "#choose-issue"}
+              onClick={() => recipientDialog.current?.close()}
+              className="mt-4 flex min-h-11 items-center font-semibold text-accent underline">
+              {t("Contact the authority")}
+            </Link>
+            <p className="text-sm">{t("Find the Bengaluru agency and file through its official channel.")}</p>
+            <button type="button" onClick={() => { recipientDialog.current?.close(); setReportPickMode(true) }}
+              className="mt-3 flex min-h-11 items-center font-semibold text-accent underline">
+              {t("Add to the public map")}
+            </button>
+            <p className="text-sm">{t("Mera Elaka reviews your report for publication. File separately with the agency for repairs.")}</p>
+            <button type="button" onClick={() => recipientDialog.current?.close()} className="mt-3 min-h-11 px-2 text-sm">
+              {t("Close")}
+            </button>
+          </dialog>
+        )}
+
         {/* Report pick mode banner */}
         {reportPickMode && (
-          <div className="absolute bottom-16 left-1/2 -translate-x-1/2 z-[900] flex items-center gap-2
-            pl-4 pr-1 bg-ink text-paper text-sm font-semibold whitespace-nowrap">
+          <div lang={language} className="absolute bottom-16 left-1/2 -translate-x-1/2 z-[900] flex w-max max-w-[95vw] items-center gap-2
+            pl-4 pr-1 bg-ink text-paper text-sm font-semibold">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <circle cx="8" cy="8" r="3" fill="currentColor"/>
               <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.5"/>
             </svg>
-            Tap on the map where the issue is
+            <span role="status">{t("Tap on the map where the issue is")}</span>
             <button
-              onClick={() => setReportPickMode(false)}
-              aria-label="Cancel report location selection"
+              ref={cancelPickButton}
+              onClick={cancelReportPin}
+              aria-label={t("Cancel report location selection")}
               className="w-11 h-11 flex items-center justify-center text-paper/75 hover:text-paper text-base leading-none"
             >&times;</button>
           </div>
@@ -1134,6 +1211,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
 
       {showReport && reportLat !== null && reportLng !== null && (
         <ReportSheet
+          t={t}
           lat={reportLat}
           lng={reportLng}
           wardNo={reportWard?.historical_wards[0]?.ward_no ?? undefined}

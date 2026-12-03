@@ -29,6 +29,7 @@
  */
 import { query as rawQuery } from "../supabase"
 import { INDIA_REVALIDATE_SECONDS } from "./constants"
+import { projectCitation, type SnapshotSource } from "./project-citation"
 import { affidavitOfSittingMember } from "./affidavit"
 import { monthsBetween } from "./format"
 import type { IndiaLayerId } from "./layers"
@@ -470,6 +471,7 @@ export interface ProjectDetail {
   project: CentralProject
   /** Oldest month first, so the timeline reads left to right. */
   history: CentralProjectChange[]
+  citations: Record<string, ReturnType<typeof projectCitation>>
   latest: CentralProjectChange | null
   costRevisions: number
   scheduleRevisions: number
@@ -496,6 +498,14 @@ export async function fetchProjectDetail(projectCode: string): Promise<ProjectDe
   }
   if (!project) return null
 
+  const sources = history.length && !isFixtureMode()
+    ? await cachedQuery<SnapshotSource>("in_central_project_snapshots", {
+      project_code: `eq.${projectCode}`, select: "report_month,source_pdf_url,source_page",
+    }) : []
+  const sourcesByMonth = new Map(sources.map(row => [row.report_month, row]))
+  const citations = Object.fromEntries(history.map(row => [
+    row.report_month, projectCitation(projectCode, row.report_month, sourcesByMonth.get(row.report_month)),
+  ]))
   history.sort((a, b) => a.report_month.localeCompare(b.report_month))
   const latest = history[history.length - 1] ?? null
   const lastMove = history.filter(h => h.cost_revised || h.schedule_changed).pop() ?? null
@@ -503,6 +513,7 @@ export async function fetchProjectDetail(projectCode: string): Promise<ProjectDe
   return {
     project,
     history,
+    citations,
     latest,
     costRevisions: history.filter(h => h.cost_revised).length,
     scheduleRevisions: history.filter(h => h.schedule_changed).length,

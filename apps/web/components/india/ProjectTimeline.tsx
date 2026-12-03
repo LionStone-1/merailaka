@@ -14,7 +14,9 @@
 import { formatCrore, formatMonth, formatProgress } from "@/lib/india/format"
 import type { CentralProjectChange } from "@/lib/india/types"
 
-export function ProjectTimeline({ history }: { history: CentralProjectChange[] }) {
+import type { ProjectDetail } from "@/lib/india/api"
+
+export function ProjectTimeline({ history, citations }: { history: CentralProjectChange[]; citations: ProjectDetail["citations"] }) {
   if (history.length === 0) {
     return (
       <div className="bg-paper border border-ink/15 p-4">
@@ -33,6 +35,7 @@ export function ProjectTimeline({ history }: { history: CentralProjectChange[] }
       <div className="ml-1 border-l border-ink/20 divide-y divide-ink/10">
         {rows.map((h, i) => {
           const moved = Boolean(h.cost_revised || h.schedule_changed)
+          const citation = citations[h.report_month]
           const first = i === rows.length - 1
           return (
             <div key={h.report_month} className="relative pl-4 py-3">
@@ -52,6 +55,9 @@ export function ProjectTimeline({ history }: { history: CentralProjectChange[] }
                   </p>
                 </div>
 
+                <p className="mt-1 text-xs text-ink/70">{citation
+                  ? <a className="underline" href={citation.href} target="_blank" rel="noreferrer">{citation.label}</a>
+                  : "Edition link unavailable"}</p>
                 {h.cost_revised && (
                   <p className="text-ink/85 text-xs mt-1">
                     Cost revised from {formatCrore(h.prev_revised_cost_cr)} to {formatCrore(h.revised_cost_cr)}

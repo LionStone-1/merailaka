@@ -1,5 +1,6 @@
 "use client"
 
+import { TargetCitation } from "@/components/TargetCitation"
 import Link from "next/link"
 import { useRef, useState } from "react"
 import {
@@ -55,7 +56,7 @@ function ProjectRecord({ project, today }: { project: CivicProject; today: strin
         </div>
         <div>
           <dt className={LABEL}>Last reported target</dt>
-          <dd className="font-semibold">{project.nextTarget}</dd>
+          <dd className="font-semibold">{project.nextTarget}<div><TargetCitation project={project} /></div></dd>
         </div>
         <div>
           <dt className={LABEL}>Affected wards</dt>

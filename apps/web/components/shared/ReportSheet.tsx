@@ -1,6 +1,6 @@
 "use client"
 
-import { SITE_URL } from "@/lib/site-url"
+import { trackCivicAction } from "@/lib/civic-metrics"
 import { civicContacts, civicWardHref } from "@/lib/civic-help"
 import Link from "next/link"
 
@@ -38,6 +38,7 @@ export interface SubmittedReport {
 }
 
 interface ReportSheetProps {
+  t: (message: string) => string
   lat: number
   lng: number
   wardNo?: number
@@ -52,7 +53,7 @@ interface ReportSheetProps {
 
 type Stage = "form" | "uploading" | "saving" | "success" | "error"
 
-export default function ReportSheet({ lat, lng, wardNo, wardName, boundarySystem, corporationId, gbaWardNo, historicalWards = [], onClose, onSubmitted }: ReportSheetProps) {
+export default function ReportSheet({ t, lat, lng, wardNo, wardName, boundarySystem, corporationId, gbaWardNo, historicalWards = [], onClose, onSubmitted }: ReportSheetProps) {
   const [issueType, setIssueType]       = useState<IssueValue | null>(null)
   const [description, setDescription]   = useState("")
 
@@ -60,7 +61,6 @@ export default function ReportSheet({ lat, lng, wardNo, wardName, boundarySystem
   const [photoPreview, setPhotoPreview] = useState<string | null>(null)
   const [stage, setStage]               = useState<Stage>("form")
   const [errorMsg, setErrorMsg]         = useState("")
-  const [reportId, setReportId]         = useState<number | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -123,7 +123,6 @@ export default function ReportSheet({ lat, lng, wardNo, wardName, boundarySystem
         return
       }
 
-      setReportId(data.id ?? null)
       setStage("success")
       if (data.id) onSubmitted?.({ id: data.id, lat, lng, issueType, wardName })
 
@@ -147,40 +146,40 @@ export default function ReportSheet({ lat, lng, wardNo, wardName, boundarySystem
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <p id="report-sheet-title" className="text-ink font-semibold text-base">Report a civic issue</p>
-            {wardName && <p className="text-ink/60 text-sm mt-0.5">{wardName} ward</p>}
+            <p id="report-sheet-title" className="text-ink font-semibold text-base">{t("Add to the public map")}</p>
+            {wardName && <p className="text-ink/60 text-sm mt-0.5">{wardName} · {t("Ward")}</p>}
           </div>
-          <button onClick={onClose} aria-label="Close report form" className="w-11 h-11 flex items-center justify-center border border-ink/20 text-ink/60 hover:bg-ink/5 hover:text-ink text-lg transition-colors">&times;</button>
+          <button onClick={onClose} aria-label={t("Close report form")} className="w-11 h-11 flex items-center justify-center border border-ink/20 text-ink/60 hover:bg-ink/5 hover:text-ink text-lg transition-colors">&times;</button>
         </div>
 
         {stage === "form" && (
           <>
             {corporationId != null && gbaWardNo != null && (
-              <Link href={civicWardHref(corporationId, gbaWardNo)}
+              <Link href={civicWardHref(corporationId, gbaWardNo) + "#choose-issue"}
                 className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline">
-                Find the official complaint channel
+                {t("Find the official complaint channel")}
               </Link>
             )}
             {/* Issue type grid */}
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink/60 mb-3">What are you reporting?</p>
+              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink/60 mb-3">{t("What are you reporting?")}</p>
               <div className="grid grid-cols-2 gap-2">
-                {ISSUE_TYPES.map((t) => (
+                {ISSUE_TYPES.map((item) => (
                   <button
-                    key={t.value}
-                    onClick={() => setIssueType(t.value)}
+                    key={item.value}
+                    onClick={() => setIssueType(item.value)}
                     className={`flex items-center gap-2 min-h-11 px-3 py-2.5 border text-left text-sm font-medium transition-colors ${
-                      issueType === t.value
+                      issueType === item.value
                         ? "bg-ink border-ink text-paper"
                         : "bg-paper border-ink/20 text-ink/75 hover:bg-ink/5 hover:border-ink/35 hover:text-ink"
                     }`}
                   >
                     <span aria-hidden="true" className={`w-6 h-6 shrink-0 flex items-center justify-center border font-mono text-xs font-bold ${
-                      issueType === t.value ? "border-paper/40 text-paper" : "border-ink/20 text-ink/60"
+                      issueType === item.value ? "border-paper/40 text-paper" : "border-ink/20 text-ink/60"
                     }`}>
-                      {t.icon}
+                      {item.icon}
                     </span>
-                    {t.label}
+                    {t(item.label)}
                   </button>
                 ))}
               </div>
@@ -192,19 +191,19 @@ export default function ReportSheet({ lat, lng, wardNo, wardName, boundarySystem
                 <circle cx="8" cy="8" r="3" fill="currentColor"/>
                 <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.5"/>
               </svg>
-              <span className="font-mono tabular-nums">Location pinned at {lat.toFixed(4)}, {lng.toFixed(4)}</span>
+              <span className="font-mono tabular-nums">{t("Pinned location")} · {lat.toFixed(4)}, {lng.toFixed(4)}</span>
             </div>
 
             {/* Photo upload */}
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink/60 mb-3">Add a photo (recommended)</p>
+              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink/60 mb-3">{t("Add a photo (recommended)")}</p>
               {photoPreview ? (
                 <div className="relative overflow-hidden border border-ink/15">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={photoPreview} alt="Preview" className="w-full h-48 object-cover" />
                   <button
                     onClick={() => { setPhotoFile(null); setPhotoPreview(null) }}
-                    aria-label="Remove selected photo"
+                    aria-label={t("Remove selected photo")}
                     className="absolute top-2 right-2 w-11 h-11 bg-ink/85 text-paper text-lg flex items-center justify-center hover:bg-ink transition-colors"
                   >&times;</button>
                 </div>
@@ -214,7 +213,7 @@ export default function ReportSheet({ lat, lng, wardNo, wardName, boundarySystem
                   className="w-full h-28 border-2 border-dashed border-ink/25 bg-paper-bright flex flex-col items-center justify-center gap-2 text-ink/60 hover:border-ink/55 hover:text-ink transition-colors"
                 >
                   <span className="text-2xl" aria-hidden="true">+</span>
-                  <span className="text-sm">Camera or gallery</span>
+                  <span className="text-sm">{t("Camera or gallery")}</span>
                 </button>
               )}
               <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={handlePhotoChange} />
@@ -222,12 +221,12 @@ export default function ReportSheet({ lat, lng, wardNo, wardName, boundarySystem
 
             {/* Description */}
             <div>
-              <label htmlFor="report-description" className="block text-[11px] font-medium uppercase tracking-[0.12em] text-ink/60 mb-3">Description (optional)</label>
+              <label htmlFor="report-description" className="block text-[11px] font-medium uppercase tracking-[0.12em] text-ink/60 mb-3">{t("Description (optional)")}</label>
               <textarea
                 id="report-description"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Brief description of the issue..."
+                placeholder={t("Brief description of the issue...")}
                 maxLength={300}
                 rows={2}
                 className="w-full bg-paper-bright border border-ink/25 px-4 py-3 text-ink text-sm placeholder:text-ink/50 resize-none focus:outline-none focus:border-ink/60"
@@ -239,11 +238,11 @@ export default function ReportSheet({ lat, lng, wardNo, wardName, boundarySystem
               disabled={!issueType}
               className="w-full min-h-11 px-4 py-3 bg-ink text-paper font-mono text-[11px] font-semibold uppercase tracking-[0.08em] hover:bg-ink/85 disabled:bg-ink/15 disabled:text-ink/50 transition-colors"
             >
-              Submit report
+              {t("Submit report")}
             </button>
 
             <p className="text-ink/60 text-xs text-center">
-              Reports are reviewed before appearing on the map. No login required.
+              {t("Reports are reviewed before appearing on the map. No login required.")}
             </p>
           </>
         )}
@@ -256,10 +255,10 @@ export default function ReportSheet({ lat, lng, wardNo, wardName, boundarySystem
             </div>
             <div className="text-center space-y-1">
               <p className="text-ink text-sm font-medium">
-                {stage === "uploading" ? "Uploading photo..." : "Saving report..."}
+                {t(stage === "uploading" ? "Uploading photo..." : "Saving report...")}
               </p>
               <p className="text-ink/60 text-xs">
-                {stage === "uploading" ? "Hang on, sending your photo" : "Almost done"}
+                {t(stage === "uploading" ? "Hang on, sending your photo" : "Almost done")}
               </p>
             </div>
             {/* Step dots */}
@@ -281,8 +280,8 @@ export default function ReportSheet({ lat, lng, wardNo, wardName, boundarySystem
                 </svg>
               </div>
               <div>
-                <p className="text-success font-semibold">Report queued for review</p>
-                <p className="text-ink/75 text-sm mt-0.5">We will review it before it becomes part of Mera Elaka’s public record.</p>
+                <p className="text-success font-semibold">{t("Report queued for review")}</p>
+                <p className="text-ink/75 text-sm mt-0.5">{t("Mera Elaka will publish your report if approved.")}</p>
               </div>
             </div>
 
@@ -291,18 +290,18 @@ export default function ReportSheet({ lat, lng, wardNo, wardName, boundarySystem
             {/* Complaint nudge */}
             {authority && (
               <div className="bg-paper-muted border border-ink/15 p-4 space-y-2">
-                <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink/60">Also file a formal complaint</p>
+                <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink/60">{t("Also file a formal complaint")}</p>
                 <p className="text-ink/85 text-sm">
-                  Call <a href={`tel:${authority.number}`} className="text-accent font-semibold underline">{authority.name} {authority.number}</a> to ask about filing and request a complaint reference.
+                  {t("Call")} <a onClick={() => trackCivicAction("official_contact_clicked")} href={`tel:${authority.number}`} className="text-accent font-semibold underline">{t(authority.name)} {authority.number}</a>. {t("Ask for a complaint reference.")}
                 </p>
                 {authority.url && (
                   <a
-                    href={authority.url}
+                    onClick={() => trackCivicAction("official_contact_clicked")} href={authority.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 min-h-11 text-accent text-xs font-medium underline decoration-accent/40 underline-offset-2 hover:decoration-accent"
                   >
-                    File online at {authority.name}
+                    {t("File online")} · {t(authority.name)}
                     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
                       <path d="M2 8L8 2M8 2H4M8 2V6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
@@ -311,30 +310,12 @@ export default function ReportSheet({ lat, lng, wardNo, wardName, boundarySystem
               </div>
             )}
 
-            {/* Share */}
-            {reportId && (
-              <button
-                onClick={async () => {
-                  const url = `${SITE_URL}?report=${reportId}`
-                  const text = `Civic issue reported in ${wardName ?? "Bengaluru"}. ${url}`
-                  if (navigator.share) {
-                    await navigator.share({ text, url }).catch(() => {})
-                  } else {
-                    await navigator.clipboard.writeText(text)
-                    alert("Link copied.")
-                  }
-                }}
-                className="w-full min-h-11 px-4 py-3 bg-paper border border-ink/55 text-ink font-mono text-[11px] font-semibold uppercase tracking-[0.08em] hover:bg-paper-muted transition-colors"
-              >
-                Share this report
-              </button>
-            )}
             <button
               type="button"
               onClick={onClose}
               className="w-full min-h-11 px-4 py-3 bg-ink text-paper font-mono text-[11px] font-semibold uppercase tracking-[0.08em] hover:bg-ink/85 transition-colors"
             >
-              Close
+              {t("Close")}
             </button>
           </div>
         )}
@@ -343,11 +324,11 @@ export default function ReportSheet({ lat, lng, wardNo, wardName, boundarySystem
           <div className="flex flex-col items-center gap-4 py-6 text-center">
             <div className="w-12 h-12 bg-danger/[0.07] border border-danger/35 flex items-center justify-center text-danger text-xl font-bold" aria-hidden="true">!</div>
             <div>
-              <p className="text-danger font-semibold">Could not submit</p>
-              <p className="text-ink/75 text-sm mt-1">{errorMsg}</p>
+              <p className="text-danger font-semibold">{t("Could not submit")}</p>
+              <p className="text-ink/75 text-sm mt-1">{t(errorMsg)}</p>
             </div>
             <button onClick={() => setStage("form")} className="mt-2 min-h-11 px-6 bg-paper border border-ink/55 text-ink font-mono text-[11px] font-semibold uppercase tracking-[0.08em] hover:bg-paper-muted transition-colors">
-              Try again
+              {t("Try again")}
             </button>
           </div>
         )}
