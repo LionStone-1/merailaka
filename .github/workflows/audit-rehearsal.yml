@@ -1,0 +1,39 @@
+name: Audit migration rehearsal
+on:
+  push:
+    branches: [codex/audit-verification]
+  pull_request:
+    paths:
+      - 'supabase/migrations/20261202100000_confirm_pending_ward_report.sql'
+      - 'scripts/verify-audit-confirmation.mjs'
+      - '.github/workflows/audit-rehearsal.yml'
+permissions:
+  contents: read
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: audit_confirmation
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: disposable-ci-only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Rehearse exact migration with synthetic reports
+        env:
+          AUDIT_TEST_DATABASE_URL: postgresql://postgres:disposable-ci-only@127.0.0.1:5432/audit_confirmation
+        run: node scripts/verify-audit-confirmation.mjs
+      - name: Verify HTTP confirmation failure and retry contract
+        run: node --test --experimental-strip-types tests/audit-routes.test.mjs

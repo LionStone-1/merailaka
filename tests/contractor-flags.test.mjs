@@ -119,7 +119,7 @@ test("citations use d Mon yyyy", () => {
 })
 
 test("no other writer or copy of the old flag text is left", () => {
-  const seed = readFileSync(new URL("../apps/web/app/api/seed-contractors/route.ts", import.meta.url), "utf8")
+  const seed = readFileSync(new URL("../scripts/seed-work-orders-full.mjs", import.meta.url), "utf8")
   assert.doesNotMatch(seed, /blacklist_flags:\s*\[/, "seed-contractors must not write flags")
   const spend = readFileSync(new URL("../apps/web/components/tabs/SpendTab.tsx", import.meta.url), "utf8")
   assert.doesNotMatch(spend, /KPPP \/ BBMP official records/, "flags are not from KPPP or BBMP records")

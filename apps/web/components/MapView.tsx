@@ -16,6 +16,8 @@ import type { Map as LeafletMap, GeoJSON as LeafletGeoJSON, PathOptions } from "
 import type { Feature } from "geojson"
 import type { PinResult } from "@/lib/types"
 import { pinLookup } from "@/lib/api"
+import { createLatestSelection } from "@/lib/latest-selection"
+import { readReportConfirmation } from "@/lib/report-confirmation"
 import { bengaluru, type CityConfig } from "@/lib/cities"
 import { BASE_TILE_OPTIONS, BASE_TILE_URL } from "@/lib/base-map"
 import { colorFor } from "@/lib/map-layers"
@@ -90,11 +92,12 @@ const WARD_HOVER_STYLE = {
 const LABEL_ZOOM_THRESHOLD = 14
 
 interface Props {
-  onPin: (result: PinResult | null, lat: number, lng: number) => void
+  onPin: (result: PinResult | null | undefined, lat: number, lng: number) => void
   resizeKey?: number
   panRef?: MutableRefObject<{
     panTo: (lat: number, lng: number) => void
     selectAt: (lat: number, lng: number) => Promise<void>
+    cancelSelection: () => void
   } | null>
   /** Increment to refresh report markers after a new submission */
   reportRefresh?: number
@@ -129,6 +132,7 @@ export default function MapView({ onPin, resizeKey = 0, panRef, reportRefresh = 
   const currentWardAtRef = useRef<(lat: number, lng: number) => CurrentWardMeta | null>(() => null)
   const crosswalkReadyRef = useRef<Promise<void>>(Promise.resolve())
   const boundariesReadyRef = useRef<Promise<void>>(Promise.resolve())
+  const selectionRef = useRef(createLatestSelection())
   const selectAtRef = useRef<(lat: number, lng: number) => Promise<void>>(async () => {})
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const reportLayerRef = useRef<any>(null)
@@ -181,6 +185,7 @@ export default function MapView({ onPin, resizeKey = 0, panRef, reportRefresh = 
         mapRef.current?.setView([lat, lng], 15, { animate: true })
       },
       selectAt: (lat: number, lng: number) => selectAtRef.current(lat, lng),
+      cancelSelection: selectionRef.current.cancel,
     }
   }, [panRef])
 
@@ -219,8 +224,14 @@ export default function MapView({ onPin, resizeKey = 0, panRef, reportRefresh = 
         limit: 300,
       })
         .then(reports => {
-          // Track confirmed report IDs in localStorage to prevent double-confirm
-          const confirmed: number[] = JSON.parse(localStorage.getItem("kaun_confirmed") ?? "[]")
+          // Local persistence is best-effort; the server decides whether a write succeeded.
+          const confirmed = new Set<number>()
+          try {
+            const stored: unknown = JSON.parse(localStorage.getItem("kaun_confirmed") ?? "[]")
+            if (Array.isArray(stored)) {
+              for (const id of stored) if (Number.isSafeInteger(id)) confirmed.add(id)
+            }
+          } catch { /* storage unavailable or invalid */ }
 
           reports.forEach((report) => {
             // Every report field is user- or model-supplied: escape before it
@@ -230,7 +241,7 @@ export default function MapView({ onPin, resizeKey = 0, panRef, reportRefresh = 
             const isPending   = report.status === "pending"
             const label       = escapeHtml(ISSUE_LABELS[report.issue_type] ?? report.issue_type)
             const upvotes     = Number(report.upvotes) || 0
-            const alreadyDone = confirmed.includes(reportId)
+            const alreadyDone = confirmed.has(reportId)
             const safePhoto   = safeImageUrl(report.photo_url)
             const photoUrl    = safePhoto ? proxiedStorageUrl(safePhoto) : null
             const photoHtml   = photoUrl
@@ -270,7 +281,7 @@ export default function MapView({ onPin, resizeKey = 0, panRef, reportRefresh = 
                     cursor:pointer;
                   ">
                     <span style="width:6px;height:6px;background:${WARNING};border-radius:50%;display:inline-block;animation:kaun-pulse 1.5s ease-in-out infinite"></span>
-                    <span style="color:${WARNING};font-size:11px;font-weight:600;letter-spacing:0.05em">UNVERIFIED &middot; Confirm ${upvotes}/2</span>
+                    <span style="color:${WARNING};font-size:11px;font-weight:600;letter-spacing:0.05em">UNVERIFIED &middot; Confirm (${upvotes})</span>
                    </button>`
               marker.bindPopup(`
                 <div style="font-family:sans-serif;width:200px">
@@ -284,37 +295,52 @@ export default function MapView({ onPin, resizeKey = 0, panRef, reportRefresh = 
                   ${summaryText ? `<div style="font-size:11px;color:${tint(INK, 0.75)};line-height:1.4">${summaryText}</div>` : ""}
                 </div>
               `)
-              marker.on("popupopen", () => {
-                const btn = document.getElementById(`confirm-${reportId}`)
-                if (!btn || alreadyDone) return
-                btn.onclick = async () => {
+              let confirming = false
+              let failed = false
+              let confirmedCount: number | null = null
+              const popupButton = () => marker.getPopup()?.getElement()?.querySelector("button")
+              const paintConfirmation = () => {
+                const btn = popupButton()
+                if (!btn) return // the popup may have closed while the request ran
+                btn.disabled = confirming || confirmedCount !== null
+                btn.style.opacity = confirming ? "0.6" : "1"
+                if (confirming) {
                   btn.textContent = "Confirming..."
-                  btn.style.opacity = "0.6"
+                } else if (confirmedCount !== null) {
+                  btn.textContent = `Confirmed (${confirmedCount})`
+                  btn.style.background = tint(SUCCESS, 0.07)
+                  btn.style.borderColor = tint(SUCCESS, 0.35)
+                  btn.style.color = SUCCESS
+                } else if (failed) {
+                  btn.textContent = "Try again"
+                }
+              }
+              marker.on("popupopen", () => {
+                const btn = popupButton()
+                if (!btn) return
+                paintConfirmation()
+                btn.onclick = async () => {
+                  if (confirming || confirmed.has(reportId)) return
+                  confirming = true
+                  failed = false
+                  paintConfirmation()
                   try {
                     const res = await fetch("/api/confirm-report", {
                       method: "POST",
                       headers: { "Content-Type": "application/json" },
                       body: JSON.stringify({ id: reportId }),
                     })
-                    const data = await res.json()
-                    const newUpvotes = data.upvotes ?? upvotes + 1
-                    // Save to localStorage
-                    const stored: number[] = JSON.parse(localStorage.getItem("kaun_confirmed") ?? "[]")
-                    localStorage.setItem("kaun_confirmed", JSON.stringify([...stored, reportId]))
-                    if (data.status === "approved") {
-                      btn.textContent = "Approved"
-                      btn.style.background = tint(ACCENT, 0.07)
-                      btn.style.borderColor = tint(ACCENT, 0.35)
-                      btn.style.color = ACCENT
-                    } else {
-                      btn.textContent = `Confirmed (${newUpvotes}/2)`
-                      btn.style.background = tint(SUCCESS, 0.07)
-                      btn.style.borderColor = tint(SUCCESS, 0.35)
-                      btn.style.color = SUCCESS
-                    }
+                    const { upvotes: savedCount } = await readReportConfirmation(res)
+                    confirmedCount = savedCount
+                    confirmed.add(reportId)
+                    try {
+                      localStorage.setItem("kaun_confirmed", JSON.stringify([...confirmed]))
+                    } catch { /* do not report a saved vote as failed */ }
                   } catch {
-                    btn.textContent = "Try again"
-                    btn.style.opacity = "1"
+                    failed = true
+                  } finally {
+                    confirming = false
+                    paintConfirmation()
                   }
                 }
               })
@@ -354,6 +380,7 @@ export default function MapView({ onPin, resizeKey = 0, panRef, reportRefresh = 
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return
+    const selection = selectionRef.current
     let active = true
     const controller = new AbortController()
     setLoading(true)
@@ -529,11 +556,13 @@ export default function MapView({ onPin, resizeKey = 0, panRef, reportRefresh = 
       let marker: ReturnType<typeof L.marker> | null = null
 
       const selectAt = async (lat: number, lng: number) => {
+        const isCurrent = selection.start()
+        onPinRef.current(undefined, lat, lng) // loading; null means no result
         // Never resolve a click against a half-loaded crosswalk (a click
         // during load would otherwise lose its historical vector). The
         // promise always settles, success or failure.
         await Promise.all([crosswalkReadyRef.current, boundariesReadyRef.current])
-        if (!active) return
+        if (!active || !isCurrent()) return
         const currentWard = currentWardAtRef.current(lat, lng)
         // Report pick mode: capture coords and hand off — no ward lookup
         if (reportPickRef.current) {
@@ -548,9 +577,8 @@ export default function MapView({ onPin, resizeKey = 0, panRef, reportRefresh = 
           marker = L.marker([lat, lng], { icon: pinIcon }).addTo(map)
         }
 
-        onPinRef.current(null, lat, lng) // signal loading state
-
         const remoteResult = await pinLookup(lat, lng)
+        if (!active || !isCurrent()) return
         // The current GBA boundary file is already loaded in the browser and is
         // authoritative for whether a click is inside Bengaluru. Do not turn a
         // valid ward click into "Not in Bengaluru" merely because the optional
@@ -569,6 +597,7 @@ export default function MapView({ onPin, resizeKey = 0, panRef, reportRefresh = 
 
     return () => {
       active = false
+      selection.cancel()
       controller.abort()
       mapRef.current?.remove()
       mapRef.current = null

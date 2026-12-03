@@ -9,6 +9,7 @@ import { SourcesFooter } from "@/components/india/SourcesFooter"
 import { TRACKER_LIMIT, fetchProjectStates, fetchTrackedProjects, type TrackerSort } from "@/lib/india/api"
 import { formatCrore, formatMonth } from "@/lib/india/format"
 import { SOURCE_MOSPI } from "@/lib/india/constants"
+import { DataRequestError } from "@/lib/supabase"
 
 /**
  * The central project overrun tracker.
@@ -48,11 +49,32 @@ export default async function ProjectsPage({ searchParams }: Props) {
     ? (sp.sort as TrackerSort) : "cost_overrun"
   const stateParam = typeof sp.state === "string" && /^\d+$/.test(sp.state) ? Number(sp.state) : null
 
-  const [{ rows, reportMonth, total }, states] = await Promise.all([
-    fetchTrackedProjects({ stCode: stateParam, sort: sortParam }),
-    fetchProjectStates(),
-  ])
+  const data = await Promise.all([
+    fetchTrackedProjects({ stCode: stateParam, sort: sortParam, strict: true }),
+    fetchProjectStates(true),
+  ]).catch((error: unknown) => {
+    if (!(error instanceof DataRequestError)) throw error
+    console.warn("Central project tracker unavailable:", error.message)
+    return null
+  })
 
+  if (!data) {
+    const retryParams = new URLSearchParams({ sort: sortParam })
+    if (stateParam !== null) retryParams.set("state", String(stateParam))
+    const retryHref = `?${retryParams}`
+    return (
+      <div className="signal-page h-full overflow-y-auto">
+        <PageHeader surface="india" host={host} nav={indiaSectionNav("projects")} width="4xl" />
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 py-6">
+          <h1 className="text-ink font-bold text-2xl">Tracker unavailable</h1>
+          <p className="text-ink/75 text-sm mt-2">We couldn’t load the central project records. Please try again.</p>
+          <a href={retryHref} className="min-h-11 inline-flex items-center underline">Try again</a>
+        </section>
+      </div>
+    )
+  }
+
+  const [{ rows, reportMonth, total }, states] = data
   const changed = rows.filter(r => r.cost_revised || r.schedule_changed)
   const stateName = stateParam ? states.find(s => s.st_code === stateParam)?.name : null
   const totalOverrun = rows.reduce((sum, r) => sum + (r.cost_overrun_cr ?? 0), 0)

@@ -262,6 +262,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
   const mapViewRef = useRef<{
     panTo: (lat: number, lng: number) => void
     selectAt: (lat: number, lng: number) => Promise<void>
+    cancelSelection: () => void
   } | null>(null)
   const deepLinkHandled = useRef(false)
   const mapRootRef = useRef<HTMLElement>(null)
@@ -608,10 +609,10 @@ export default function HomePage({ host = "" }: { host?: string }) {
     }
   }, [activeCity.center, activeCity.id, searchParams, loadWardCollection, loadGbaCrosswalk])
 
-  const handlePin = useCallback((result: PinResult | null, lat: number, lng: number) => {
+  const handlePin = useCallback((result: PinResult | null | undefined, lat: number, lng: number) => {
     cancelLocationRequest()
     setLocationWard(false)
-    if (result === null && !pinLoading) {
+    if (result === undefined) {
       setPinLoading(true)
       setShowCard(true)
       setOutOfBounds(false)
@@ -642,7 +643,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
         }).catch(() => {})
       }
     }
-  }, [pinLoading, cancelLocationRequest])
+  }, [cancelLocationRequest])
 
   const replaceSearch = useCallback((search: string) => {
     if (search === window.location.search) return
@@ -664,6 +665,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
   const handleClose = useCallback(() => {
     cancelLocationRequest()
     setLocationWard(false)
+    mapViewRef.current?.cancelSelection()
     setShowCard(false)
     setPinResult(null)
     setPinLoading(false)
