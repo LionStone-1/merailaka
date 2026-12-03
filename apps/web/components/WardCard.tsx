@@ -30,10 +30,10 @@ interface Props {
 type Tab = "who" | "spend" | "citizen" | "reach"
 
 const TABS: { id: Tab; label: string }[] = [
-  { id: "who",     label: "Representatives" },
-  { id: "spend",   label: "Spending" },
-  { id: "citizen", label: "Local services" },
-  { id: "reach",   label: "Contacts & help" },
+  { id: "who",     label: "Who" },
+  { id: "spend",   label: "Spend" },
+  { id: "citizen", label: "Citizen" },
+  { id: "reach",   label: "Reach" },
 ]
 
 function buildShareText(result: PinResult): string {
@@ -487,14 +487,27 @@ export default function WardCard({ result, loading, onClose, onChangeWard, initi
       {!loading && result?.found && (
         <div className={`shrink-0 bg-paper ${foldedAway}`}>
           <div className="flex border-t border-ink/20 pb-[env(safe-area-inset-bottom)]">
-            <label className="flex min-w-0 flex-1 items-center gap-2 px-3 text-xs text-ink/70">
-              Section
-              <select value={ward.tab} onChange={event => selectTab(event.target.value as Tab)}
-                onClick={() => { if (askOpen) setAskOpen(false) }}
-                className="min-h-11 min-w-0 flex-1 bg-paper px-1 text-sm font-semibold text-ink">
-                {TABS.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}
-              </select>
-            </label>
+            <div role="tablist" aria-label="Ward record sections" className="flex flex-1">
+              {TABS.map((t, index) => {
+                const active = !askOpen && ward.tab === t.id
+                return (
+                  <button
+                    key={t.id}
+                    role="tab"
+                    aria-selected={ward.tab === t.id}
+                    onClick={() => selectTab(t.id)}
+                    className={`flex-1 min-h-11 py-3 lg:py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors
+                      ${index > 0 ? "border-l border-ink/20" : ""}
+                      ${active
+                        ? "bg-ink text-paper"
+                        : "text-ink/60 hover:text-ink hover:bg-ink/5"
+                      }`}
+                  >
+                    {t.label}
+                  </button>
+                )
+              })}
+            </div>
             {askEnabled && (
               <button
                 type="button"
