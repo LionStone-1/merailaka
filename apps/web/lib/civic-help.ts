@@ -21,14 +21,16 @@ type CivicContact = {
   statusUrl: string
 }
 
+const sahaayaAppUrl = "https://play.google.com/store/apps/details?id=com.nammabengaluruNew.org"
+
 export const civicContacts: Record<CivicAgency, CivicContact> = {
   municipal: {
     name: "Bengaluru municipal helpline",
     phone: "1533",
     source: "https://gba.karnataka.gov.in/",
     checkedOn: "2026-12-02",
-    fileUrl: "https://site.bbmp.gov.in/departmentwebsites/BBMPIT/mobileapps.html",
-    statusUrl: "https://site.bbmp.gov.in/departmentwebsites/BBMPIT/mobileapps.html",
+    fileUrl: sahaayaAppUrl,
+    statusUrl: sahaayaAppUrl,
   },
   bwssb: {
     name: "Bangalore Water Supply and Sewerage Board (BWSSB)",

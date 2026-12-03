@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic"
 import { useCallback, useState, useRef, useEffect, useMemo } from "react"
 import { useSearchParams } from "next/navigation"
+import { useBengaluruLanguage } from "@/lib/use-bengaluru-language"
 import type { PinResult } from "@/lib/types"
 import { fetchWardByNumber, pinLookup } from "@/lib/api"
 import WardCard from "@/components/WardCard"
@@ -235,6 +236,8 @@ export default function HomePage({ host = "" }: { host?: string }) {
   // Pin drops in another city update this implicitly via pinResult.city_id.
   const cityParam = searchParams.get("city") ?? "bengaluru"
   const activeCity = getCity(cityParam)
+  const isBengaluru = activeCity.id === "bengaluru"
+  const { language, changeLanguage, t } = useBengaluruLanguage(isBengaluru)
   const [pinResult, setPinResult]     = useState<PinResult | null>(null)
   const [pinLoading, setPinLoading]   = useState(false)
   const [showCard, setShowCard]       = useState(false)
@@ -747,7 +750,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
   return (
     <main ref={mapRootRef} className="signal-map city-map flex h-screen bg-paper-canvas text-ink overflow-hidden">
 
-      <h1 className="sr-only">{activeCity.name} wards</h1>
+      <h1 lang={language} className="sr-only">{isBengaluru ? t("Bengaluru wards") : `${activeCity.name} wards`}</h1>
       <div className="relative flex-1 min-w-0 h-full transition-all duration-300">
 
         {/* The shared page header, floating over the map. Leaflet's controls sit
@@ -768,12 +771,13 @@ export default function HomePage({ host = "" }: { host?: string }) {
             >
               <div className="flex items-center w-full md:w-auto">
                 <input
+                  lang={language}
                   ref={searchInputRef}
                   type="text"
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
-                  placeholder={hasProjects ? "Search a ward or project..." : "Search ward..."}
-                  aria-label={hasProjects ? "Search wards and projects" : "Search wards"}
+                  placeholder={t(hasProjects ? "Search a ward or project..." : "Search ward...")}
+                  aria-label={t(hasProjects ? "Search wards and projects" : "Search wards")}
                   autoFocus
                   className="w-full md:w-64 min-w-0 h-11 bg-paper-bright border border-ink/55 px-3 text-sm text-ink placeholder:text-ink/50 focus:outline-none focus:border-ink"
                 />
@@ -781,7 +785,8 @@ export default function HomePage({ host = "" }: { host?: string }) {
                   type="button"
                   onMouseDown={e => e.preventDefault()}
                   onClick={closeSearch}
-                  aria-label="Close search"
+                  lang={language}
+                  aria-label={t("Close search")}
                   className="signal-map-control -ml-px w-11 h-11 shrink-0 flex items-center justify-center bg-paper border border-ink/55 text-ink/70 hover:bg-paper-muted hover:text-ink text-lg leading-none"
                 >
                   &times;
@@ -850,20 +855,20 @@ export default function HomePage({ host = "" }: { host?: string }) {
                       )
                     })}
                     {!searchHasResults && (
-                      <div role="status" className="px-3 py-3">
+                      <div lang={language} role="status" className="px-3 py-3">
                         {wardOptionsState === "loading" || wardOptionsState === "idle" || gbaRowsState === "loading" ? (
-                          <p className="text-sm text-ink/60">Loading wards...</p>
+                          <p className="text-sm text-ink/60">{t("Loading wards...")}</p>
                         ) : wardOptionsState === "failed" ? (
-                          <p className="text-sm text-ink/75">Could not load wards. Close search and try again.</p>
+                          <p className="text-sm text-ink/75">{t("Could not load wards. Close search and try again.")}</p>
                         ) : (
                           <>
                             <p className="text-sm text-ink">
                               {/^\d+$/.test(trimmedQuery)
-                                ? <>No current ward numbered {trimmedQuery}</>
-                                : <>No current ward named &ldquo;{trimmedQuery}&rdquo;</>}
+                                ? t("No current ward numbered {query}").replace("{query}", () => trimmedQuery)
+                                : t("No current ward named {query}").replace("{query}", () => `“${trimmedQuery}”`)}
                             </p>
                             <p className="mt-0.5 text-xs text-ink/60">
-                              Try a ward, area or corporation name, or tap the map.
+                              {t("Try a ward, area or corporation name, or tap the map.")}
                             </p>
                           </>
                         )}
@@ -878,17 +883,25 @@ export default function HomePage({ host = "" }: { host?: string }) {
               surface="city"
               variant="overlay"
               host={host}
-              context={activeCity.name}
+              context={t(activeCity.name)}
               actions={
                 <>
                   <div className="hidden sm:block">
                     <CitySwitcher activeCityId={activeCity.id} />
                   </div>
-                  {activeCity.id === "bengaluru" && (
-                    <Link href="/civic-help#my-area" aria-label="My area and Bengaluru civic help"
-                      className="flex min-h-11 shrink-0 items-center border border-ink/55 bg-paper px-2 text-xs font-semibold text-ink hover:bg-paper-muted sm:px-3">
-                      My area
-                    </Link>
+                  {isBengaluru && (
+                    <>
+                      <Link href="/civic-help#my-area" lang={language} aria-label={t("My area and Bengaluru civic help")}
+                        className="flex min-h-11 shrink-0 items-center border border-ink/55 bg-paper px-2 text-xs font-semibold text-ink hover:bg-paper-muted sm:px-3">
+                        {t("My area")}
+                      </Link>
+                      <button type="button" lang={language === "kn" ? "en" : "kn"}
+                        aria-label={language === "kn" ? "Switch to English" : "ಕನ್ನಡಕ್ಕೆ ಬದಲಿಸಿ"}
+                        onClick={() => changeLanguage(language === "kn" ? "en" : "kn")}
+                        className="flex min-h-11 min-w-11 shrink-0 items-center justify-center border border-ink/55 bg-paper px-2 text-xs font-semibold text-ink hover:bg-paper-muted sm:px-3">
+                        {language === "kn" ? "English" : "ಕನ್ನಡ"}
+                      </button>
+                    </>
                   )}
                   <a
                     href="/how-it-works"
@@ -901,8 +914,9 @@ export default function HomePage({ host = "" }: { host?: string }) {
                   <button
                     onClick={() => setSearchOpen(true)}
                     className={`items-center justify-center w-11 h-11 bg-paper border border-ink/55 text-ink hover:bg-paper-muted transition-colors ${activeLayer || showCard ? "flex" : "hidden sm:flex"}`}
-                    aria-label={hasProjects ? "Search wards and projects" : "Search wards"}
-                    title={hasProjects ? "Search wards and projects" : "Search wards"}
+                    lang={language}
+                    aria-label={t(hasProjects ? "Search wards and projects" : "Search wards")}
+                    title={t(hasProjects ? "Search wards and projects" : "Search wards")}
                   >
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className="text-ink/70" aria-hidden="true">
                       <circle cx="10.5" cy="10.5" r="7" />
@@ -929,13 +943,13 @@ export default function HomePage({ host = "" }: { host?: string }) {
                 className="pointer-events-auto w-[min(420px,calc(100vw-1.75rem))] sm:w-[min(420px,calc(100vw-26rem))]"
               />
             )}
-            <p role="status" className={geoProblem ? "pointer-events-auto max-w-[calc(100vw-7.5rem)] bg-paper border border-ink/55 px-3 py-2 text-xs leading-snug text-ink/85" : "sr-only"}>
-              {geoProblem ? locationProblemCopy(geoProblem) : geoLoading ? "Finding your Bengaluru ward…" : ""}
+            <p lang={language} role="status" className={geoProblem ? "pointer-events-auto max-w-[calc(100vw-7.5rem)] bg-paper border border-ink/55 px-3 py-2 text-xs leading-snug text-ink/85" : "sr-only"}>
+              {t(geoProblem ? locationProblemCopy(geoProblem) : geoLoading ? "Finding your Bengaluru ward…" : "")}
             </p>
-            <div className="pointer-events-auto max-w-[calc(100vw-7.5rem)] border border-ink bg-paper">
+            <div lang={language} className="pointer-events-auto max-w-[calc(100vw-7.5rem)] border border-ink bg-paper">
               <button type="button" onClick={() => setSearchOpen(true)}
                 className="flex min-h-11 w-full flex-wrap items-center justify-center gap-x-2 border-b border-ink/20 px-3 py-2 text-sm font-semibold text-ink hover:bg-paper-muted">
-                Find your ward <span className="text-xs font-normal text-ink/70">Search by name</span>
+                {t("Find your ward")} <span className="text-xs font-normal text-ink/70">{t("Search by name")}</span>
               </button>
               <div className="flex items-stretch justify-center">
               <button
@@ -951,7 +965,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
                 {geoLoading ? (
                   <>
                     <span className="w-3 h-3 border border-paper/40 border-t-paper rounded-full animate-spin" />
-                    Locating...
+                    {t("Locating...")}
                   </>
                 ) : (
                   <>
@@ -963,11 +977,11 @@ export default function HomePage({ host = "" }: { host?: string }) {
                       <line x1="0" y1="8" x2="3" y2="8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
                       <line x1="13" y1="8" x2="16" y2="8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
                     </svg>
-                    {geoProblem ? "Try again" : "My location"}
+                    {t(geoProblem ? "Try again" : "My location")}
                   </>
                 )}
               </button>
-              <span className="flex items-center px-3 text-xs text-ink/70 whitespace-nowrap">or tap the map</span>
+              <span className="flex items-center px-3 text-xs text-ink/70 whitespace-nowrap">{t("or tap the map")}</span>
               </div>
             </div>
           </div>

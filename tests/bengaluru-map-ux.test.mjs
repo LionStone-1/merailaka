@@ -87,7 +87,7 @@ test("the header stacks above Leaflet controls, and above the phone sheet while 
 
 test("finding a ward is one line: my location, or tap the map", () => {
   assert.match(home, /geoProblem \? "Try again" : "My location"/)
-  assert.match(home, />or tap the map<\/span>/)
+  assert.match(home, /\{t\("or tap the map"\)\}<\/span>/)
   assert.doesNotMatch(home, /Retry location|Find my ward|No location · tap the map/)
   // the line and its failure message stay clear of the phone "…" button
   assert.equal(home.match(/max-w-\[calc\(100vw-7\.5rem\)\]/g)?.length, 2)
@@ -160,9 +160,9 @@ test("former ward names lead to the current wards that cover them", () => {
 })
 
 test("search has an empty state, former-ward suggestions, a close control, and keeps projects", () => {
-  assert.match(home, /No current ward named &ldquo;\{trimmedQuery\}&rdquo;/)
+  assert.match(home, /t\("No current ward named \{query\}"\)\.replace\("\{query\}", \(\) => `“\$\{trimmedQuery\}”`\)/)
   assert.match(home, /\(former ward\) &rarr; now in:/)
-  assert.match(home, /aria-label="Close search"/)
+  assert.match(home, /aria-label=\{t\("Close search"\)\}/)
   assert.match(home, /searchCivicProjects\(trimmedQuery, activeCity\.id\)/)
   assert.match(home, /projectResults\.map\(project =>/)
 })
