@@ -17,23 +17,6 @@ Use two localities with different service conditions, starting with the existing
 
 Ward polygons and some dated service records can support stable discovery today. Public machine-readable feeds for street-level utility interruptions, pickup rounds and official complaint status weren’t confirmed. A data update should carry its source, coverage, time and expiry. An area without a confirmed notice should show that information is unavailable and link to the operator.
 
-### Facility candidates
-
-Kadugodi is a candidate for the East Bengaluru pilot because municipal sources identify both a clinic and a dry-waste collection location there. The records below are for verification before publication.
-
-| Area and facility | Published location | Confirmation needed |
-| --- | --- | --- |
-| Jayanagar, Byrasandra Namma Clinic | The two municipal directories place it on 18th Main in Jayanagar 4th T Block. One gives No. 44 and the other describes the ward office at 13th Cross. [Health department directory](https://site.bbmp.gov.in/departmentwebsites/Health/nammaclinic/index.html) · [Municipal clinic directory](https://site.bbmp.gov.in/nammaclinic/) | Confirm the public entrance, map pin and visiting hours with the clinic. |
-| Jayanagar dry-waste collection centre | Hasiru Dala documents dry-waste centre operations in Jayanagar division. [Hasiru Dala case study](https://hasirudala.in/wp-content/uploads/2023/11/GHG-V9-Pages.pdf#page=30) | Confirm which centre accepts household drop-offs from Jayanagar East, its address, accepted materials and hours. |
-| Kadugodi Namma Clinic | Old Anganwadi centre, A.K.J. Colony 1st Cross, near Ganesh Temple. [Health department directory](https://site.bbmp.gov.in/departmentwebsites/Health/nammaclinic/index.html) | Confirm the public entrance, map pin and visiting hours with the clinic. |
-| Kadugodi dry-waste collection centre | Kadugodi Santhe Maidan appears in the municipal Mahadevapura zone list. [Municipal facility list](https://site.bbmp.gov.in/documents/Dry%20waste%20collection%20Center.pdf#page=4) | Confirm current operations, public drop-off access, accepted materials, entrance and hours with the operator. |
-
-After confirming each entrance, match its coordinates to the current ward polygons before attaching the facility to a saved ward. Use the directory’s legacy ward identifiers only to locate source records.
-
-### Advisory source checks
-
-On 2 December 2026, the IMD district nowcast API returned HTTP 401 and reported a missing API key. The reference documents an issue time and a validity end time at district scope. The public RSS responded, but the sampled batch contained no Bengaluru entry, so it did not establish Bengaluru coverage or an expiry format. Keep the official Bengaluru nowcast link available. Before publishing an in-app notice, verify Bengaluru coverage and validity against a live record. [IMD API reference](https://api.imd.gov.in/public/api_reference.html) · [Public IMD RSS](https://mausam.imd.gov.in/imd_latest/contents/dist_nowcast_rss.php)
-
 ## Related daily needs
 
 - Find a nearby public clinic through the [municipal Namma Clinics directory](https://site.bbmp.gov.in/nammaclinic/). Geocode verified addresses and match them against current ward polygons because the directory contains legacy ward identifiers. Confirm public visiting hours before showing them.
