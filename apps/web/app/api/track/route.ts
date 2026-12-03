@@ -1,10 +1,14 @@
 import { createClient } from "@supabase/supabase-js"
 import { readAnalyticsBody } from "@/lib/analytics-event"
+import { enforceRateLimit, makeAnalyticsLimiter } from "@/lib/ratelimit"
 
 export const runtime = "nodejs"
 
 /** Non-blocking page and pin metrics for the public status dashboard. */
 export async function POST(req: Request) {
+  const limited = await enforceRateLimit(makeAnalyticsLimiter, req, "Activity tracking")
+  if (limited) return limited
+
   const payload = await readAnalyticsBody(req.body)
   if ("status" in payload) return Response.json({ ok: false }, { status: payload.status })
 

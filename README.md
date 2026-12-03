@@ -20,10 +20,10 @@ The ward record has four sections:
 
 | Section | What you can look for |
 | --- | --- |
-| **Who** | Elected representatives, affidavit records and available performance information |
-| **Spend** | Budgets, work orders, tenders and contractor records |
-| **Citizen** | Neighbourhood infrastructure, amenities, environmental indicators and civic reports |
-| **Reach** | Civic agency contacts, local offices and help drafting an RTI application |
+| **Representatives** | Elected representatives, affidavit records and available performance information |
+| **Spending** | Budgets, work orders, tenders and contractor records |
+| **Local services** | Neighbourhood infrastructure, amenities, environmental indicators and civic reports |
+| **Contacts & help** | Civic agency contacts, local offices and help drafting an RTI application |
 
 Ask Mera Elaka answers questions about available civic records. The Right to Information (RTI) tool drafts requests for residents to review and submit. Both tools require AI service configuration.
 

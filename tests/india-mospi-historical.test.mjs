@@ -107,7 +107,7 @@ test("annualAnchors takes one report per financial year, April first", () => {
 test("the committed archive inventory covers the full archive", () => {
   assert.ok(existsSync(INVENTORY_CSV), "archive-inventory.csv is committed")
   const text = readFileSync(INVENTORY_CSV, "utf8")
-  const [head, ...lines] = text.trim().split("\n")
+  const [head, ...lines] = text.trim().split(/\r?\n/)
   assert.equal(head, INVENTORY_COLUMNS.join(","))
   const rows = lines.map(l => Object.fromEntries(l.split(",").map((v, i) => [INVENTORY_COLUMNS[i], v])))
   assert.ok(rows.length > 250, `expected the whole archive, got ${rows.length} rows`)

@@ -45,10 +45,10 @@ import { LOK_SABHA_SEATS } from "../apps/web/lib/india/constants.ts"
 
 test("the committed generated files are exactly what the generator emits today", () => {
   assert.equal(
-    readFileSync(PC_CODES_TS, "utf8"), renderPcCodes(readPcCodes()),
+    readFileSync(PC_CODES_TS, "utf8").replaceAll("\r\n", "\n"), renderPcCodes(readPcCodes()),
     "apps/web/lib/india/generated/pc-codes.ts is stale — run node scripts/india/build-surface-statics.mjs")
   assert.equal(
-    readFileSync(OCMS_REDIRECTS_TS, "utf8"), renderOcmsRedirects(readOcmsRedirects()),
+    readFileSync(OCMS_REDIRECTS_TS, "utf8").replaceAll("\r\n", "\n"), renderOcmsRedirects(readOcmsRedirects()),
     "apps/web/lib/india/generated/ocms-redirects.ts is stale — run node scripts/india/build-surface-statics.mjs")
 })
 

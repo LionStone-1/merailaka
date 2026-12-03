@@ -263,6 +263,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
   const mapViewRef = useRef<{
     panTo: (lat: number, lng: number) => void
     selectAt: (lat: number, lng: number) => Promise<void>
+    cancelSelection: () => void
   } | null>(null)
   const [sharedReport, setSharedReport] = useState<{ id: number; label: string } | "unavailable" | "failed" | null>(null)
   const [shareMessage, setShareMessage] = useState("")
@@ -634,10 +635,10 @@ export default function HomePage({ host = "" }: { host?: string }) {
     }
   }, [activeCity.center, activeCity.id, searchParams, loadWardCollection, loadGbaCrosswalk])
 
-  const handlePin = useCallback((result: PinResult | null, lat: number, lng: number) => {
-    cancelLocationRequest()
-    setLocationWard(false)
-    if (result === null && !pinLoading) {
+  const handlePin = useCallback((result: PinResult | null | undefined, lat: number, lng: number) => {
+    if (result === undefined) {
+      cancelLocationRequest()
+      setLocationWard(false)
       setPinLoading(true)
       setShowCard(true)
       setOutOfBounds(false)
@@ -668,7 +669,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
         }).catch(() => {})
       }
     }
-  }, [pinLoading, cancelLocationRequest])
+  }, [cancelLocationRequest])
 
   const replaceSearch = useCallback((search: string) => {
     if (search === window.location.search) return
@@ -690,6 +691,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
   const handleClose = useCallback(() => {
     cancelLocationRequest()
     setLocationWard(false)
+    mapViewRef.current?.cancelSelection()
     setShowCard(false)
     setPinResult(null)
     setPinLoading(false)
@@ -756,6 +758,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
       const row = crosswalk && indexGbaCrosswalk(crosswalk).get(gbaWardKey(ward.gba_corporation_id, ward.gba_ward_no))
       const meta = currentWardMeta(feature, row || undefined, crosswalk?.version) ?? ward
       const centre = wardOptionsFrom({ features: [feature] })[0]
+      mapViewRef.current?.cancelSelection()
       mapViewRef.current?.panTo(lat, lng)
       setPinResult({ ...currentWardPinResult(meta, null, activeCity.id), lat: centre?.lat, lng: centre?.lng })
       setLocationWard(true)

@@ -34,7 +34,7 @@ export const METHODS = new Set(["official_lookup", "exact_normalized", "manual_r
 
 /** Minimal CSV reader: no embedded newlines; quoted fields may hold commas. */
 export function readCsv(path) {
-  const [header, ...lines] = readFileSync(path, "utf8").trim().split("\n")
+  const [header, ...lines] = readFileSync(path, "utf8").trim().split(/\r?\n/)
   const cols = header.split(",")
   return lines.map((line, i) => {
     const cells = []

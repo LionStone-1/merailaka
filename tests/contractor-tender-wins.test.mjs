@@ -138,7 +138,7 @@ test("contractor matches are rebuilt only from a current snapshot, and replaced 
 // ── Schema and card ─────────────────────────────────────────
 
 test("the migration keeps matches public-read, and the function is read-only and grouped per contractor", () => {
-  const migration = read("supabase/migrations/20260922_contractor_tender_wins.sql")
+  const migration = read("supabase/migrations/20260922_contractor_tender_wins.sql").replaceAll("\r\n", "\n")
   assert.match(migration, /contractor_profile_id\s+integer NOT NULL REFERENCES public\.contractor_profiles \(id\) ON DELETE CASCADE/)
   assert.match(migration, /match_kind\s+text NOT NULL CHECK \(match_kind IN \('exact', 'truncated'\)\)/)
   assert.match(migration, /ALTER TABLE public\.contractor_supplier_matches ENABLE ROW LEVEL SECURITY;/)

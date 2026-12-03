@@ -217,6 +217,7 @@ export default function IndiaHome({ mps }: { mps: MpLite[] }) {
 
   return (
     <main className="signal-map flex flex-col h-full bg-paper-canvas overflow-hidden">
+      <h1 className="sr-only">India parliamentary constituency map</h1>
       <div className="relative flex-1 min-h-0">
         {/* The top stack — header, search, state filter — is ONE flow column.
             They used to be three absolutely positioned rows at guessed
