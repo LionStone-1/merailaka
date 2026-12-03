@@ -74,7 +74,7 @@ We want six organisations to try it, four to use it in more than one week, and t
 
 Before we finish, I’d like to ask you something. **ग्वालियर में या अपने शहर में, पिछली बार जब पानी, कचरे या स्ट्रीट लाइट की दिक्कत हुई, तो आपने सबसे पहले क्या किया? अगर आपने कुछ नहीं किया, वो भी बताइए।**
 
-[If tested and live: “The QR is a short survey. You can answer after the pitch.” If the placeholder is still there, don’t invite a scan; ask for one or two answers during Q&A.]
+[After testing the QR on the presenting screen: “The QR opens a short survey. You can answer after the pitch.” If connectivity fails, ask for one or two answers during Q&A.]
 
 Your answers help us decide which local routes to check next. If you agree to be counted, we can show your city on a map of where we heard from people. It isn’t a service launch, and it doesn’t file a complaint.
 

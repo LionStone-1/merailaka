@@ -2,7 +2,7 @@
 
 - Open the final [`Mera-Elaka-Gwalior.pptx`](Mera-Elaka-Gwalior.pptx) in PowerPoint. The nine main slides include timestamped speaker notes. Use the [read-aloud presenter script](gwalior-pitch-script.md) to rehearse the handoff and closing question. Slides 10–14 are offline demo and Q&A backups. Close on slide 9 unless asked for more detail.
 - [`Mera-Elaka-Gwalior.pdf`](Mera-Elaka-Gwalior.pdf) is the slide-only PDF backup.
-- [`Civic-Help-Demo.mp4`](Civic-Help-Demo.mp4) is a 33-second offline recording of the public Bengaluru flow. Narrate over it if the network fails. Slide 9 has an illustrative QR, not a live link. Replace it with the published [survey](city-listening-survey.md) QR and test it, or ask the question aloud.
+- [`Civic-Help-Demo.mp4`](Civic-Help-Demo.mp4) is a 33-second offline recording of the public Bengaluru flow. Narrate over it if the network fails. Slide 9 links to the [live city survey](https://tally.so/r/peBRKJ). Test its QR from the presenting screen before the pitch, or ask the question aloud if the venue has no internet.
 - `assets/01-official-handoff.png` and `assets/02-saved-follow-up.png` are full-screen captures of the public Bengaluru flow with fictional details. They are the offline fallback if the live tab fails.
 
 ## Before stage

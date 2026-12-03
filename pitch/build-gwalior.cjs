@@ -130,10 +130,10 @@ function source(s,t,url,x=X,y=6.65,w=10){tx(s,t,x,y,w,.19,{fontSize:9,color:C.mu
  tx(s,'Last time something\nneeded fixing, who\ndid you tell first?',X,1.77,8.05,2.31,{fontSize:43,bold:true,color:C.white});
  tx(s,'Gwalior or your hometown. Even “I didn’t report it” helps us understand what happens.',X,4.39,7.82,.9,{fontSize:23,color:C.dim});
  tx(s,'For investors: back the two-city pilot, or introduce us to an association that handles these cases.',X,5.78,7.85,.76,{fontSize:18,color:C.orangeLite});
- photo(s,asset('survey-qr-placeholder.png'),9.04,1.63,3.12,3.12,'Illustrative survey QR placeholder. Not scannable. Replace with the published form QR.');
- tx(s,'Your city survey',8.87,5.0,3.46,.4,{fontSize:22,color:C.white,bold:true,align:'center'});
- tx(s,'QR placeholder · not live',8.8,5.52,3.6,.35,{fontSize:14,color:C.dim,align:'center'});
- notes(s,'FOUNDER 2 • 7:35–8:30\\nBefore we finish, think about the last civic problem you noticed in Gwalior or back home. What did you actually do first? Not reporting it is an answer too. We want to choose which routes to research from what you tell us, not from a guess. With your permission we’ll count your city on a research map, not mark it as a city we serve. If you’re with an association that regularly handles these cases, we’d like to try this with you.\\nStage cue: until the real QR is in and tested, ask the question aloud; don’t invite the room to scan. Once live, invite people to answer after the pitch and leave this slide up during Q&A.');
+ s.addImage({path:asset('survey-qr.png'),x:9.04,y:1.63,w:3.12,h:3.12,altText:'QR code for the Mera Elaka city survey',hyperlink:{url:'https://tally.so/r/peBRKJ'}});
+ tx(s,'Share your experience',8.75,5.0,3.70,.4,{fontSize:22,color:C.white,bold:true,align:'center'});
+ tx(s,'Scan or visit tally.so/r/peBRKJ',8.68,5.52,3.84,.35,{fontSize:14,color:C.dim,align:'center',hyperlink:{url:'https://tally.so/r/peBRKJ'}});
+ notes(s,'FOUNDER 2 • 7:35–8:30\\nBefore we finish, think about the last civic problem you noticed in Gwalior or back home. What did you actually do first? Not reporting it is an answer too. We want to choose which routes to research from what you tell us, not from a guess. With your permission we’ll count your city on a research map, not mark it as a city we serve. If you’re with an association that regularly handles these cases, we’d like to try this with you.\\nStage cue: test the QR from the presentation screen before speaking. Invite people to answer after the pitch and leave this slide up during Q&A. If the venue has no internet, ask the question aloud.');
 }
 // 10–11 — Offline fallback, also available as standalone captures.
 for (const [n,title,file,detail] of [
