@@ -34,7 +34,7 @@ import { surfaceLinks, type SurfaceId } from "@/lib/host-routing"
  * outlines, so prefetching it from the Bengaluru map downloaded a file that
  * page never uses. A cross-surface hop is rare enough to pay for on click.
  *
- * Every segment is at least 44px wide on phones ("IN" alone is 35px).
+ * Every segment is at least 44px wide on phones.
  */
 export function SurfaceSwitcher({
   current,
@@ -63,23 +63,21 @@ export function SurfaceSwitcher({
         ${className}`}
     >
       {links.map(link => {
-        // One label set on every surface; the full name stays in aria-label.
-        const displayLabel = link.id === "india" ? "IN" : link.id === "city" ? "BLR" : "DATA"
         // One size at every width and in both variants: the switcher is the
         // same control wherever it appears, and 44px is a touch target.
-        const cls = "min-h-11 min-w-11 px-3 font-mono text-[11px] font-semibold tracking-[0.08em] leading-none whitespace-nowrap transition-colors flex items-center justify-center"
+        const cls = "min-h-11 min-w-11 px-2 sm:px-3 font-mono text-[11px] font-semibold tracking-[0.08em] leading-none whitespace-nowrap transition-colors flex items-center justify-center"
         if (link.id === current) {
           return (
             <span key={link.id} aria-current="page" aria-label={link.label} className={`${cls} bg-ink text-paper`}>
-              {displayLabel}
+              {link.label}
             </span>
           )
         }
         const linkCls = `${cls} text-ink/60 hover:text-ink hover:bg-ink/5`
         return link.external ? (
-          <a key={link.id} href={link.href} aria-label={link.label} className={linkCls}>{displayLabel}</a>
+          <a key={link.id} href={link.href} aria-label={link.label} className={linkCls}>{link.label}</a>
         ) : (
-          <Link key={link.id} href={link.href} prefetch={false} aria-label={link.label} className={linkCls}>{displayLabel}</Link>
+          <Link key={link.id} href={link.href} prefetch={false} aria-label={link.label} className={linkCls}>{link.label}</Link>
         )
       })}
     </nav>

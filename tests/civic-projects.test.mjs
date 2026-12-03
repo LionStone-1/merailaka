@@ -5,6 +5,7 @@ import {
   CIVIC_PROJECTS,
   getCivicProject,
   getCivicProjectsForPin,
+  hasPassedTargetWithoutUpdate,
   sourceMap,
 } from "../apps/web/lib/civic-projects.ts"
 
@@ -61,6 +62,18 @@ test("record trails run oldest first and never post-date the review", () => {
     assert.deepEqual(dates, [...dates].sort(), `${project.slug} records are in date order`)
     assert.ok(dates.every(date => date <= project.latestAsOf), `${project.slug} has no record after its review date`)
     assert.equal(new Set(project.records.map(record => record.id)).size, project.records.length, `${project.slug} record ids are unique`)
+  }
+})
+
+test("past targets are flagged only after the full window, without a newer record", () => {
+  const project = getCivicProject("ejipura-kendriya-sadan-flyover")
+  assert.equal(hasPassedTargetWithoutUpdate(project, "2026-11-30"), false)
+  assert.equal(hasPassedTargetWithoutUpdate(project, "2026-12-01"), true)
+  const newerRecord = { ...project.records.at(-1), date: "2026-12-01" }
+  assert.equal(hasPassedTargetWithoutUpdate({ ...project, records: [...project.records, newerRecord] }, "2026-12-02"), false)
+  assert.equal(hasPassedTargetWithoutUpdate({ ...project, status: "Completed" }, "2026-12-02"), false)
+  for (const slug of ["cauvery-water-supply-scheme-stage-v", "namma-metro-phase-2a-orr"]) {
+    assert.equal(hasPassedTargetWithoutUpdate(getCivicProject(slug), "2030-01-01"), false, slug)
   }
 })
 

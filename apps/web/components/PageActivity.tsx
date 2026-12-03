@@ -10,7 +10,7 @@ export default function PageActivity() {
   useEffect(() => {
     if (!pathname || pathname === lastPath.current) return
     lastPath.current = pathname
-    if (pathname === "/status" || pathname.startsWith("/admin")) return
+    if (pathname === "/status" || pathname === "/civic-help" || pathname.startsWith("/admin")) return
     void fetch("/api/track", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

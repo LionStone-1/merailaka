@@ -13,6 +13,7 @@ export const peripheralRingRoadBengaluruBusinessCorridor: CivicProject = {
   ownerAgency: "Bangalore Development Authority (BDA), through Bengaluru Business Corridor Ltd",
   ownerAgencyShort: "BDA",
   nextTarget: "2029",
+  targetThrough: "2029-12-31",
   wardSignalNote: "BDA · cost figures conflict (₹17,000–27,000 Cr) · most land not yet acquired",
   affectedWards: [
     { corporationId: 3, corporation: "East", wardNo: 1, name: "K Narayanapura" },

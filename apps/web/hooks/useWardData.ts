@@ -31,7 +31,9 @@ const BROWSER_SOURCES: WardRecordSources = { bbmp198Index: loadBbmp198Crosswalk 
  * the same builders (lib/ward-record.ts) run here instead. Local offices depend
  * on the exact point, so they are read when the Reach tab opens.
  */
-export function useWardData(result: PinResult | null) {
+export type WardTab = "who" | "spend" | "citizen" | "reach"
+
+export function useWardData(result: PinResult | null, initialTab: WardTab = "who") {
   // Resolve city config from result
   const city: CityConfig = getCity(result?.city_id)
   const historicalWards = useMemo(() => historicalWardsFor(result), [result])
@@ -61,15 +63,15 @@ export function useWardData(result: PinResult | null) {
   const [offices, setOffices] = useState<{ identity: string; value: LocalOffice[]; failed: boolean } | null>(null)
 
   // ── Tab state ─────────────────────────────────────────────
-  const [tab, setTab] = useState<"who" | "spend" | "citizen" | "reach">("who")
+  const [tab, setTab] = useState<WardTab>(initialTab)
 
   // ── Reset on ward change ─────────────────────────────────
   useEffect(() => {
-    setTab("who")
+    setTab(initialTab)
     setExtraFacts([])
     setRefreshedUnknowns(null)
     setShowAddFor(null)
-  }, [wardIdentity])
+  }, [wardIdentity, initialTab])
 
   // ── Record (rarely changing) ─────────────────────────────
   useEffect(() => {

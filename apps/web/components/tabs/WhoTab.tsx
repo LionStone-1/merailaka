@@ -125,7 +125,7 @@ export function WhoTab({
           <p className={EYEBROW}>Elected Representatives</p>
           {/* Name the roles actually listed (usually MLA and MP), not a body they don't belong to. */}
           {electedReps.length > 0 && (
-            <FreshnessBadge label="Current term" source={[...new Set(electedReps.map(rep => rep.role))].join(" · ")} />
+            <FreshnessBadge label="Representative record" source={[...new Set(electedReps.map(rep => rep.role))].join(" · ")} />
           )}
         </div>
         {profileLoading && !profile ? (
@@ -143,6 +143,7 @@ export function WhoTab({
                     <p className="text-ink font-semibold text-base leading-snug mt-1">{rep.name}</p>
                     <p className="text-ink/70 text-xs">{rep.constituency} constituency</p>
                     {rep.elected_since && <p className="text-ink/60 text-xs">Elected {rep.elected_since}</p>}
+                    {rep.data_source && <p className="break-words text-ink/60 text-xs">Source: {rep.data_source}</p>}
                     {rep.phone && (
                       <a href={`tel:${rep.phone.replace(/\s/g, "")}`} className={`inline-flex min-h-11 items-center font-mono text-sm tabular-nums ${TEXT_LINK}`}>
                         {rep.phone}
@@ -299,6 +300,11 @@ export function WhoTab({
           )}
         </div>
 
+        {result.gba_ward_name && result.historical_wards?.[0] && ((profile?.officers.length ?? 0) > 0 || Object.keys(officerGroups).length > 0) && (
+          <p className="text-xs leading-relaxed text-ink/70">
+            These officer records come from former ward {result.historical_wards[0].ward_name}, the largest overlap with this ward.
+          </p>
+        )}
         {profileLoading && !profile ? (
           <SkeletonCard lines={3} />
         ) : loadFailed("profile") ? (

@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import type { CityConfig } from "@/lib/cities"
 import type { Department, LocalOffice, SakalaPerformance, WardGrievances } from "@/lib/types"
 import { FreshnessBadge } from "@/components/shared/FreshnessBadge"
@@ -32,6 +33,8 @@ function formatOfficeName(type: string, name: string): string {
 
 interface Props {
   city: CityConfig
+  civicHelpHref?: string
+  matchedAtWardCentre?: boolean
   localOffices: LocalOffice[]
   departments: Department[]
   grievances: WardGrievances[]
@@ -63,7 +66,7 @@ function telHref(number: string): string {
   return `tel:${number.replace(/[^\d+]/g, "")}`
 }
 
-export function ReachTab({ city, localOffices, departments, grievances, sakala, wardNo, wardName, wardLabel, assemblyConstituency, loadFailed, loadDone, onRetry }: Props) {
+export function ReachTab({ city, civicHelpHref, matchedAtWardCentre, localOffices, departments, grievances, sakala, wardNo, wardName, wardLabel, assemblyConstituency, loadFailed, loadDone, onRetry }: Props) {
   const offices = localOffices.filter(o => o.boundary_type !== "gba_corporation")
   const [rtiRequest, setRtiRequest] = useState<RTIDraftRequest | null>(null)
   const [showIssues, setShowIssues] = useState(false)
@@ -72,6 +75,115 @@ export function ReachTab({ city, localOffices, departments, grievances, sakala, 
     <>
     <RTIDraftSheet request={rtiRequest} onClose={() => setRtiRequest(null)} />
     <div className="px-5 py-4 space-y-6 pb-safe-content">
+      {(civicHelpHref || city.id === "bengaluru") && <div className="flex flex-wrap gap-x-4">
+        {civicHelpHref && <Link href={civicHelpHref} className={PHONE_LINK}>Get help with a civic issue</Link>}
+        {city.id === "bengaluru" && <Link href="/bengaluru/local-guide#contacts" className={PHONE_LINK}>Local contacts and facilities</Link>}
+      </div>}
+
+      {/* Local Offices */}
+      {offices.length > 0 ? (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <p className={EYEBROW}>Your Local Offices</p>
+            <FreshnessBadge label="2024" source="opencity.in" />
+          </div>
+          <p className="text-xs text-ink/70">{matchedAtWardCentre
+            ? "Office areas are matched to the ward centre, not your exact location. Confirm which office serves your address."
+            : "Office areas are matched to the selected map location."}</p>
+          <div className="border-t border-ink/15">
+            {offices.map(o => (
+              <div key={o.boundary_type} className="flex min-h-11 items-center justify-between gap-3 border-b border-ink/15 py-2">
+                <div className="min-w-0">
+                  <span className="block text-xs text-ink/60">{OFFICE_LABELS[o.boundary_type] ?? o.boundary_type}</span>
+                  <p className={`text-sm font-semibold text-ink ${o.boundary_type === "pincode" ? "font-mono tabular-nums" : ""}`}>
+                    {formatOfficeName(o.boundary_type, o.name)}
+                  </p>
+                </div>
+                {o.phone && (
+                  <a href={`tel:${o.phone.replace(/\s/g, "")}`} className={PHONE_LINK}>
+                    {o.phone}
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : loadFailed("offices") ? (
+        <div className="space-y-2">
+          <p className={EYEBROW}>Your Local Offices</p>
+          <LoadFailed what="local offices" onRetry={onRetry} />
+        </div>
+      ) : loadDone("offices") ? null : (
+        <div aria-busy="true" className="border-y border-ink/15 py-4 text-center space-y-1">
+          <p className="text-sm text-ink/60">Loading local offices...</p>
+          <div className="h-2 w-full bg-ink/10 animate-pulse mt-2" />
+          <div className="h-2 w-3/4 bg-ink/10 animate-pulse" />
+        </div>
+      )}
+
+      {/* Agencies & Helplines
+          The number is a tel: link and the complaint form is its own link, so
+          tapping "100" dials instead of opening a website. */}
+      {departments.length > 0 ? (
+        <div className="space-y-2">
+          <p className={EYEBROW}>Agencies &amp; Helplines</p>
+          <div className="border-t border-ink/15">
+            {departments.filter(d => d.complaint_url || d.toll_free || d.helpline).map(dept => {
+              const number = dept.toll_free || dept.helpline
+              return (
+                <div key={dept.short} className="flex min-h-11 items-center justify-between gap-3 border-b border-ink/15 py-1.5">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-medium text-ink">{dept.short}</p>
+                    <p className="truncate text-xs text-ink/60">{dept.name}</p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-3">
+                    {number && (
+                      <a
+                        href={telHref(number)}
+                        aria-label={`Call ${dept.short} on ${number}`}
+                        className={`inline-flex min-h-11 items-center font-mono text-sm font-semibold tabular-nums text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent ${FOCUS_RING}`}
+                      >
+                        {number}
+                      </a>
+                    )}
+                    {dept.complaint_url && (
+                      <a
+                        href={dept.complaint_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${dept.short} online complaint form`}
+                        className={`inline-flex min-h-11 items-center text-xs text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent ${FOCUS_RING}`}
+                      >
+                        Online
+                      </a>
+                    )}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      ) : loadFailed("departments") ? (
+        <div className="space-y-2">
+          <p className={EYEBROW}>Agencies &amp; Helplines</p>
+          <LoadFailed what="agencies and helplines" onRetry={onRetry} />
+        </div>
+      ) : loadDone("departments") ? null : (
+        <div aria-busy="true" className="space-y-2">
+          <p className={EYEBROW}>Agencies &amp; Helplines</p>
+          <div className="border-t border-ink/15">
+            {[1,2,3,4].map(i => (
+              <div key={i} className="flex items-center justify-between border-b border-ink/15 py-3">
+                <div className="space-y-1.5 flex-1">
+                  <div className="h-3 w-16 bg-ink/10 animate-pulse" />
+                  <div className="h-2.5 w-32 bg-ink/10 animate-pulse" />
+                </div>
+                <div className="h-4 w-12 bg-ink/10 animate-pulse" />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {(["grievances", "sakala"] as const).some(loadFailed) && (
         <LoadFailed what="complaint or Sakala service records" message="Some of this ward's service records couldn't load" onRetry={onRetry} />
@@ -173,107 +285,6 @@ export function ReachTab({ city, localOffices, departments, grievances, sakala, 
         </p>
       </div>
 
-      {/* Local Offices */}
-      {offices.length > 0 ? (
-        <div className="space-y-2">
-          <div className="flex items-center justify-between gap-2">
-            <p className={EYEBROW}>Your Local Offices</p>
-            <FreshnessBadge label="2024" source="opencity.in" />
-          </div>
-          <div className="border-t border-ink/15">
-            {offices.map(o => (
-              <div key={o.boundary_type} className="flex min-h-11 items-center justify-between gap-3 border-b border-ink/15 py-2">
-                <div className="min-w-0">
-                  <span className="block text-xs text-ink/60">{OFFICE_LABELS[o.boundary_type] ?? o.boundary_type}</span>
-                  <p className={`text-sm font-semibold text-ink ${o.boundary_type === "pincode" ? "font-mono tabular-nums" : ""}`}>
-                    {formatOfficeName(o.boundary_type, o.name)}
-                  </p>
-                </div>
-                {o.phone && (
-                  <a href={`tel:${o.phone.replace(/\s/g, "")}`} className={PHONE_LINK}>
-                    {o.phone}
-                  </a>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      ) : loadFailed("offices") ? (
-        <div className="space-y-2">
-          <p className={EYEBROW}>Your Local Offices</p>
-          <LoadFailed what="local offices" onRetry={onRetry} />
-        </div>
-      ) : loadDone("offices") ? null : (
-        <div aria-busy="true" className="border-y border-ink/15 py-4 text-center space-y-1">
-          <p className="text-sm text-ink/60">Loading local offices...</p>
-          <div className="h-2 w-full bg-ink/10 animate-pulse mt-2" />
-          <div className="h-2 w-3/4 bg-ink/10 animate-pulse" />
-        </div>
-      )}
-
-      {/* Agencies & Helplines
-          The number is a tel: link and the complaint form is its own link, so
-          tapping "100" dials instead of opening a website. */}
-      {departments.length > 0 ? (
-        <div className="space-y-2">
-          <p className={EYEBROW}>Agencies &amp; Helplines</p>
-          <div className="border-t border-ink/15">
-            {departments.filter(d => d.complaint_url || d.toll_free || d.helpline).map(dept => {
-              const number = dept.toll_free || dept.helpline
-              return (
-                <div key={dept.short} className="flex min-h-11 items-center justify-between gap-3 border-b border-ink/15 py-1.5">
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-ink">{dept.short}</p>
-                    <p className="truncate text-xs text-ink/60">{dept.name}</p>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-3">
-                    {number && (
-                      <a
-                        href={telHref(number)}
-                        aria-label={`Call ${dept.short} on ${number}`}
-                        className={`inline-flex min-h-11 items-center font-mono text-sm font-semibold tabular-nums text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent ${FOCUS_RING}`}
-                      >
-                        {number}
-                      </a>
-                    )}
-                    {dept.complaint_url && (
-                      <a
-                        href={dept.complaint_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${dept.short} online complaint form`}
-                        className={`inline-flex min-h-11 items-center text-xs text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent ${FOCUS_RING}`}
-                      >
-                        Online
-                      </a>
-                    )}
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      ) : loadFailed("departments") ? (
-        <div className="space-y-2">
-          <p className={EYEBROW}>Agencies &amp; Helplines</p>
-          <LoadFailed what="agencies and helplines" onRetry={onRetry} />
-        </div>
-      ) : loadDone("departments") ? null : (
-        <div aria-busy="true" className="space-y-2">
-          <p className={EYEBROW}>Agencies &amp; Helplines</p>
-          <div className="border-t border-ink/15">
-            {[1,2,3,4].map(i => (
-              <div key={i} className="flex items-center justify-between border-b border-ink/15 py-3">
-                <div className="space-y-1.5 flex-1">
-                  <div className="h-3 w-16 bg-ink/10 animate-pulse" />
-                  <div className="h-2.5 w-32 bg-ink/10 animate-pulse" />
-                </div>
-                <div className="h-4 w-12 bg-ink/10 animate-pulse" />
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
     </>
   )
