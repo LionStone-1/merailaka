@@ -1,12 +1,12 @@
 name: "City Request"
-description: "Request Merailaka for your city"
+description: "Request Mera Elaka for your city"
 title: "City Request: [City Name]"
 labels: ["city-request"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for wanting Merailaka in your city! Fill in what you know — we'll figure out the rest.
+        Thanks for wanting Mera Elaka in your city! Fill in what you know — we'll figure out the rest.
 
   - type: input
     id: city
@@ -41,7 +41,7 @@ body:
   - type: textarea
     id: why
     attributes:
-      label: Why does your city need Merailaka?
+      label: Why does your city need Mera Elaka?
       placeholder: "What civic accountability problem are you facing?"
 
   - type: checkboxes

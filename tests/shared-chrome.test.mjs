@@ -54,11 +54,14 @@ const header = code(join(web, HEADER))
 const picker = code(join(web, PICKER))
 const uiFiles = [...walk(join(web, "app")), ...walk(join(web, "components"))]
 
-/** The moderation desk is a private tool behind a password, not a Merailaka surface. */
+/** The moderation desk is a private tool behind a password, not a Mera Elaka surface. */
 const PRIVATE = new Set(["app/admin/page.tsx"])
 
 /** A rendered route: a page or a loading skeleton, excluding API routes. */
-const routes = uiFiles.filter(path => /\/(page|loading)\.tsx$/.test(path) && !rel(path).startsWith("app/api/") && !PRIVATE.has(rel(path)))
+const routes = uiFiles.filter(path => {
+  const name = rel(path)
+  return name.startsWith("app/") && /\/(page|loading)\.tsx$/.test(name) && !name.startsWith("app/api/") && !PRIVATE.has(name)
+})
 
 /** Resolve "@/components/…" imports one level deep. */
 function importedComponents(source) {

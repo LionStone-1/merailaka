@@ -37,7 +37,7 @@ export const nammaMetroPhase2aOrr: CivicProject = {
     { corporationId: 4, corporation: "South", wardNo: 70, name: "Iblur" },
     { corporationId: 4, corporation: "South", wardNo: 72, name: "HSR Layout" },
   ],
-  wardBasis: "Wards within 40 m of the line as mapped in OpenStreetMap (checked 17 September 2026). Merailaka derived this list; the agency does not publish one.",
+  wardBasis: "Wards within 40 m of the line as mapped in OpenStreetMap (checked 17 September 2026). Mera Elaka derived this list; the agency does not publish one.",
   aliases: [
     "ORR metro",
     "Blue Line",

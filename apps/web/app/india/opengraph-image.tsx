@@ -17,7 +17,7 @@ import { ogFonts } from "@/lib/india/og-fonts"
 
 export const size = OG_SIZE
 export const contentType = "image/png"
-export const alt = `Merailaka — all ${LOK_SABHA_SEATS} Lok Sabha constituencies: who represents you and what they declared`
+export const alt = `Mera Elaka — all ${LOK_SABHA_SEATS} Lok Sabha constituencies: who represents you and what they declared`
 
 const CHIPS = [
   `${LOK_SABHA_SEATS} constituencies`,

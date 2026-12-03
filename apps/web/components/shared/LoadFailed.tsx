@@ -2,7 +2,7 @@
 
 /**
  * What a ward-card section shows when its data could not be loaded (the
- * network could not reach Merailaka's database, or a read timed out). It replaces
+ * network could not reach Mera Elaka's database, or a read timed out). It replaces
  * a loading placeholder that would otherwise never finish, and never reads
  * like "no data": the record may well exist.
  */

@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import test from "node:test"
 import { civicCityOptions, civicContacts, civicIssues, civicWardHref, findCivicWard, readComplaints, resolveCivicCity } from "../apps/web/lib/civic-help.ts"
-import { delhiComplaintChannel, resolveDelhiComplaintAgency as route } from "../apps/web/lib/delhi-civic.ts"
+import { delhiComplaintChannel, delhiContacts, delhiFollowUpDraft, delhiIssues, readDelhiComplaints, resolveDelhiComplaintAgency as route } from "../apps/web/lib/delhi-civic.ts"
 
 import { complaintFollowUpDraft, karnatakaGrievances } from "../apps/web/lib/complaint-follow-up.ts"
 
@@ -15,7 +15,11 @@ test("civic issues reach the municipal or water helpline", () => {
     garbage: "1533",
     "water-leak": "1916",
     sewage: "1916",
+    "no-water": "1916",
+    "power-cut": "1912",
+    "blocked-drain": "1533",
   })
+  assert.deepEqual(delhiIssues.map(issue => issue.id), ["streetlight", "pothole", "garbage", "water-leak", "sewage"])
 })
 
 test("ward links preserve the corporation and reject unmatched ward selections", () => {
@@ -31,8 +35,8 @@ test("Delhi keeps its city route and MCD-only ward lookup links", () => {
   assert.equal(resolveCivicCity(null), "bengaluru")
   assert.equal(resolveCivicCity("unknown"), "bengaluru")
   assert.equal(civicCityOptions("delhi").label, "Delhi")
-  assert.equal(civicContacts.mcd.phone, "155305")
-  assert.equal(civicContacts.mcd.source, "https://mcdonline.nic.in/portal/contactUs")
+  assert.equal(delhiContacts.mcd.phone, "155305")
+  assert.equal(delhiContacts.mcd.source, "https://mcdonline.nic.in/portal/contactUs")
   assert.equal(civicCityOptions("delhi").wardLookupUrl, "https://mcdonline.nic.in/portal/zones")
   assert.equal(civicCityOptions("delhi").wardMapUrl, "https://sec.delhi.gov.in/sec/delimitation-order-2022")
   assert.equal(civicCityOptions("bengaluru").wardMapUrl, undefined)
@@ -72,7 +76,7 @@ test("saved Delhi complaints use fixed official follow-up links for their origin
     assert.equal(delhiComplaintChannel(record.agency).portalUrl, url)
     const channel = delhiComplaintChannel(record.agency)
     assert.equal(new URL(channel.portalUrl).search, "")
-    const draft = complaintFollowUpDraft({ ...record, issue: "pothole", savedAt: "2026-12-02T00:00:00Z" })
+    const draft = delhiFollowUpDraft({ ...record, issue: "pothole", savedAt: "2026-12-02T00:00:00Z" })
     assert.ok(draft.startsWith(`To: ${channel.name}\n`))
     assert.ok(draft.includes(record.reference))
     assert.ok(!draft.includes(record.landmark))
@@ -85,21 +89,21 @@ test("Delhi storage and complaint validation are isolated from Bengaluru", () =>
   const saved = { id: "demo", issue: "streetlight", agency: "mcd", reference: "DL/001.A", savedAt: "2026-12-02T00:00:00.000Z", resolved: false }
   assert.equal(civicCityOptions("delhi").storageKey, "merailaka.civic-complaints.delhi.v1")
   assert.equal(civicCityOptions("bengaluru").storageKey, "merailaka.civic-complaints.v1")
-  assert.deepEqual(readComplaints(JSON.stringify([saved]), "delhi"), [saved])
+  assert.deepEqual(readDelhiComplaints(JSON.stringify([saved])), [saved])
   assert.throws(() => readComplaints(JSON.stringify([saved])), /Invalid saved complaint/)
   const newRecords = [
     { ...saved, agency: "ndmc" }, { ...saved, agency: "cantonment", issue: "garbage" },
     { ...saved, agency: "pwd", issue: "pothole" }, { ...saved, agency: "djb", issue: "sewage" },
   ]
-  assert.deepEqual(readComplaints(JSON.stringify([saved, ...newRecords]), "delhi"), [saved, ...newRecords])
+  assert.deepEqual(readDelhiComplaints(JSON.stringify([saved, ...newRecords])), [saved, ...newRecords])
   for (const record of newRecords) assert.throws(() => readComplaints(JSON.stringify([record])), /Invalid saved complaint/)
   for (const record of [
     { ...saved, agency: "municipal" }, { ...saved, issue: "water-leak" }, { ...saved, agency: "__proto__" },
     { ...saved, agency: "pwd", issue: "garbage" }, { ...saved, agency: "djb", issue: "pothole" },
   ]) {
-    assert.throws(() => readComplaints(JSON.stringify([record]), "delhi"), /Invalid saved complaint/)
+    assert.throws(() => readDelhiComplaints(JSON.stringify([record])), /Invalid saved complaint/)
   }
-  assert.throws(() => readComplaints("{", "delhi"))
+  assert.throws(() => readDelhiComplaints("{"))
 })
 
 test("Bengaluru follow-up keeps the official reference in a local draft, not the portal URL", () => {

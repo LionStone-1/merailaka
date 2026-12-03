@@ -178,7 +178,7 @@ test("bus stops appear once, from the deduplicated source, with honest trip word
   assert.doesNotMatch(card, /bus_stop_count: ward\.infraStats/)
 })
 
-test("public API, CSV export and Ask Merailaka take bus figures from ward_bus_stops only", () => {
+test("public API, CSV export and Ask Mera Elaka take bus figures from ward_bus_stops only", () => {
   // Until migration 20260917 runs, ward_infra_stats' bus columns count
   // duplicate bmtc_stops rows; the BNP partner pipeline reads the API and
   // export, so they must not use them. The migration makes ward_bus_stops a

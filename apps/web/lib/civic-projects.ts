@@ -70,6 +70,8 @@ export interface CivicProject {
   ownerAgencyShort: string
   /** Latest publicly reported completion target, as displayed. */
   nextTarget: string
+  /** Last calendar day of a bounded published target window, if known. */
+  targetThrough?: string
   /** One-line evidence summary shown on ward cards that link to the record. */
   wardSignalNote: string
   /** Current GBA-369 wards the project runs through or directly affects. */
@@ -105,6 +107,14 @@ export const CIVIC_PROJECTS: CivicProject[] = [
 /** Red status is kept for records that are behind; on-track or finished work reads in ink. */
 export function isBehindSchedule(status: CivicProject["status"]): boolean {
   return status === "Delayed" || status === "Paused"
+}
+
+/** ISO dates compare by calendar day. The caller supplies today's date in Bengaluru. */
+export function hasPassedTargetWithoutUpdate(project: CivicProject, today: string): boolean {
+  const { targetThrough } = project
+  const latestRecord = project.records.at(-1)
+  return Boolean(targetThrough && today > targetThrough && project.status !== "Completed" &&
+    latestRecord && latestRecord.date <= targetThrough)
 }
 
 export function wardLabel(ward: AffectedWard): string {

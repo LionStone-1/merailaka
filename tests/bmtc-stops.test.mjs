@@ -490,7 +490,7 @@ test("writes are gated behind explicit flags and credentials", () => {
   assert.match(plan, /result\.ward_bus_stops_relkind !== "v"/, "a rehearsal that leaves a table fails")
 
   assert.match(ingest, /if \(applying && !serviceKey\) throw new Error\("--apply needs SUPABASE_SERVICE_ROLE_KEY"\)/)
-  assert.match(ingest, /if \(!applying\) return\n/)
+  assert.match(ingest, /if \(!applying\) return\r?\n/)
   const beforeApply = ingest.slice(ingest.indexOf("async function main"), ingest.indexOf("if (!applying) return"))
   assert.doesNotMatch(beforeApply, /restWrite|apply\(/, "nothing writes before the --apply gate")
   assert.match(ingest, /if \(diff\.removed\.length && !prune\)/)

@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useRef, useEffect } from "react"
 import { GBA_CROSSWALK_URL, WARD_CROSSWALK_URL } from "@/lib/constants"
+import { deadlineFetch } from "@/lib/deadline-fetch"
 import { MATERIAL_OVERLAP, type GbaCrosswalkRow } from "@/lib/gba-crosswalk"
 
 interface CrosswalkRow {
@@ -93,6 +94,65 @@ export function overlappedOldWards(
 
 const pct = (share: number) => `${Math.round(share * 100)}%`
 
+function parseOldRow(row: CrosswalkRow): CrosswalkRow {
+  if (!Number.isInteger(row.bbmp225_no) || !Number.isInteger(row.datameet243_no)) throw new Error("Missing ward number")
+  return {
+    ...row,
+    bbmp225_name_en: String(row.bbmp225_name_en ?? ""),
+    bbmp225_name_ka: String(row.bbmp225_name_ka ?? ""),
+    assembly_constituency: String(row.assembly_constituency ?? ""),
+    datameet243_name: String(row.datameet243_name ?? ""),
+    population: row.population ?? 0,
+    overlap_confidence: row.overlap_confidence ?? 0,
+    shares: Array.isArray(row.shares) ? row.shares : [],
+  }
+}
+
+function parseCurrentRow(row: GbaCrosswalkRow): GbaCrosswalkRow {
+  if (!Number.isInteger(row.corporation_id) || !Number.isInteger(row.ward_no) ||
+      typeof row.ward_name !== "string" || !Array.isArray(row.historical_wards) ||
+      !row.historical_wards.every(ref => Number.isInteger(ref?.ward_no) && Number.isFinite(ref.legacy_share))) {
+    throw new Error("Invalid current ward overlap")
+  }
+  return row
+}
+
+function useCrosswalk<T>(open: boolean, url: string, parse: (row: T) => T) {
+  const [rows, setRows] = useState<T[]>([])
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
+  useEffect(() => {
+    if (!open || rows.length) return
+    const controller = new AbortController()
+    setFailed(false)
+    async function load() {
+      try {
+        const response = await deadlineFetch(15000)(url, { signal: controller.signal })
+        if (!response.ok) throw new Error("Crosswalk unavailable")
+        const data = await response.json()
+        if (!Array.isArray(data?.rows) || !data.rows.length) throw new Error("Missing crosswalk rows")
+        const parsed = data.rows.map(parse)
+        if (!controller.signal.aborted) setRows(parsed)
+      } catch {
+        if (!controller.signal.aborted) setFailed(true)
+      }
+    }
+    void load()
+    return () => controller.abort()
+  }, [open, url, parse, attempt, rows.length])
+  return { rows, failed, retry: () => setAttempt(value => value + 1) }
+}
+
+function CrosswalkStatus({ current, failed, retry }: { current?: boolean; failed: boolean; retry: () => void }) {
+  const dataset = current ? "current ward matches" : "old ward data"
+  return (
+    <div className="py-3 text-sm text-ink/75">
+      <p role="status">{failed ? `Could not load ${dataset}.` : `Loading ${dataset}...`}</p>
+      {failed && <button type="button" onClick={retry} className="mt-1 min-h-11 border border-ink/40 px-3 text-ink">Try again</button>}
+    </div>
+  )
+}
+
 /**
  * WardFinder — "Old ward numbers": look up a ward from older records and see
  * which current wards cover it now.
@@ -109,63 +169,34 @@ const pct = (share: number) => `${Math.round(share * 100)}%`
  * the parts with their share of the old ward's area.
  */
 export function WardFinder({ open, onClose, onSelectCurrentWard, currentWards }: Props) {
-  const [rows, setRows] = useState<CrosswalkRow[]>([])
-  const [gbaRows, setGbaRows] = useState<GbaCrosswalkRow[]>([])
-  const [loadFailed, setLoadFailed] = useState(false)
+  const old = useCrosswalk(open, WARD_CROSSWALK_URL, parseOldRow)
+  const current = useCrosswalk(open, GBA_CROSSWALK_URL, parseCurrentRow)
+  const rows = old.rows
+  const gbaRows = current.rows
   const [query, setQuery] = useState("")
   const [openRow, setOpenRow] = useState<number | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
-    if (!open || rows.length > 0) return
-    setLoadFailed(false)
-    fetch(WARD_CROSSWALK_URL)
-      .then(r => r.json())
-      .then(data => {
-        setRows(
-          (data.rows ?? []).map((r: CrosswalkRow) => ({
-            bbmp225_no: r.bbmp225_no,
-            bbmp225_name_en: r.bbmp225_name_en ?? "",
-            bbmp225_name_ka: r.bbmp225_name_ka ?? "",
-            assembly_constituency: r.assembly_constituency ?? "",
-            population: r.population ?? 0,
-            datameet243_no: r.datameet243_no,
-            datameet243_name: r.datameet243_name ?? "",
-            overlap_confidence: r.overlap_confidence ?? 0,
-            tier: r.tier ?? "",
-            shares: Array.isArray(r.shares) ? r.shares : [],
-          }))
-        )
-      })
-      .catch(() => setLoadFailed(true))
-  }, [open, rows.length])
-
-  // The current-ward overlap is the same immutable asset the map loads, so
-  // this is a cache hit rather than a second download.
-  useEffect(() => {
-    if (!open || gbaRows.length > 0) return
-    fetch(GBA_CROSSWALK_URL)
-      .then(r => r.json())
-      .then(data => setGbaRows(Array.isArray(data.rows) ? data.rows : []))
-      .catch(() => {})
-  }, [open, gbaRows.length])
-
-  useEffect(() => {
-    if (open) setTimeout(() => inputRef.current?.focus(), 100)
-    else setOpenRow(null)
+    if (!open) {
+      setOpenRow(null)
+      return
+    }
+    const dialog = dialogRef.current!
+    const opener = document.activeElement
+    dialog.showModal()
+    inputRef.current?.focus()
+    return () => {
+      dialog.close()
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true })
+    }
   }, [open])
 
-  useEffect(() => {
-    if (!open) return
-    const closeOnEscape = (event: KeyboardEvent) => event.key === "Escape" && onClose()
-    document.addEventListener("keydown", closeOnEscape)
-    return () => document.removeEventListener("keydown", closeOnEscape)
-  }, [open, onClose])
-
   const results = useMemo(() => {
-    if (!query || query.length < 2) return rows.slice(0, 20)
     const q = query.toLowerCase().trim()
-    const numQ = parseInt(q, 10)
+    if (!q) return rows.slice(0, 20)
+    const numQ = /^\d+$/.test(q) ? Number(q) : NaN
     return rows.filter(r =>
       r.bbmp225_name_en.toLowerCase().includes(q) ||
       r.bbmp225_name_ka.includes(q) ||
@@ -192,7 +223,23 @@ export function WardFinder({ open, onClose, onSelectCurrentWard, currentWards }:
   if (!open) return null
 
   return (
-    <div className="signal-backdrop fixed inset-0 z-[2000] flex items-end md:items-center justify-center bg-ink/45" onClick={onClose} role="dialog" aria-modal="true" aria-labelledby="ward-finder-title">
+    <dialog
+      ref={dialogRef}
+      aria-modal="true"
+      aria-labelledby="ward-finder-title"
+      className="signal-backdrop fixed inset-0 m-0 h-full max-h-none w-full max-w-none items-end justify-center bg-transparent p-0 open:flex backdrop:bg-ink/45 md:items-center"
+      onClick={event => { if (event.target === event.currentTarget) onClose() }}
+      onCancel={event => { event.preventDefault(); onClose() }}
+      onKeyDown={event => {
+        if (event.key !== "Tab") return
+        const controls = event.currentTarget.querySelectorAll<HTMLElement>("button:not(:disabled), input:not(:disabled)")
+        const edge = event.shiftKey ? controls[0] : controls[controls.length - 1]
+        if (edge && document.activeElement === edge) {
+          event.preventDefault()
+          controls[event.shiftKey ? controls.length - 1 : 0].focus()
+        }
+      }}
+    >
       <div
         className="signal-panel
           w-full md:w-[520px] max-h-[85vh] bg-paper text-ink border-t-2 border-ink
@@ -226,9 +273,7 @@ export function WardFinder({ open, onClose, onSelectCurrentWard, currentWards }:
         {/* Results */}
         <div className="flex-1 overflow-y-auto px-2 py-2">
           {rows.length === 0 ? (
-            <p className="text-ink/60 text-sm text-center py-8">
-              {loadFailed ? "Could not load old ward data. Try again later." : "Loading old ward data..."}
-            </p>
+            <div className="px-3 text-center"><CrosswalkStatus failed={old.failed} retry={old.retry} /></div>
           ) : results.length === 0 ? (
             <p className="text-ink/60 text-sm text-center py-8">No old ward matches &ldquo;{query.trim()}&rdquo;</p>
           ) : (
@@ -272,7 +317,7 @@ export function WardFinder({ open, onClose, onSelectCurrentWard, currentWards }:
                   {expanded && (
                     <div id={detailId} className="px-3 pb-3">
                       {gbaRows.length === 0 ? (
-                        <p className="text-ink/60 text-xs py-1">Loading current wards...</p>
+                        <CrosswalkStatus current failed={current.failed} retry={current.retry} />
                       ) : (
                         overlappedOldWards(r, MATERIAL_OVERLAP).map(old => {
                           const { wards, smaller } = coveringCurrentWards(old.ward_no, gbaRows, MATERIAL_OVERLAP)
@@ -339,6 +384,6 @@ export function WardFinder({ open, onClose, onSelectCurrentWard, currentWards }:
           </p>
         </div>
       </div>
-    </div>
+    </dialog>
   )
 }

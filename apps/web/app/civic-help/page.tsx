@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/shared/PageHeader"
 import { CivicHelp, CivicHelpHeader } from "./CivicHelp"
 
 export const metadata: Metadata = {
-  title: "Get help with a civic issue | Merailaka",
+  title: "Get help with a civic issue | Mera Elaka",
   description: "Find official complaint channels for Bengaluru and Delhi, and keep your reference number on this device.",
 }
 
@@ -14,12 +14,9 @@ export default function CivicHelpPage() {
       <Suspense fallback={<PageHeader surface="city" activeSurface={null} context="Civic Help" width="4xl" />}>
         <CivicHelpHeader />
       </Suspense>
-      <main className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6">
-        <h1 className="text-3xl font-bold sm:text-4xl">Get help with a civic issue</h1>
-        <Suspense fallback={<p>Loading civic help…</p>}>
-          <CivicHelp />
-        </Suspense>
-      </main>
+      <Suspense fallback={<p className="mx-auto max-w-4xl px-4 py-8">Loading civic help…</p>}>
+        <CivicHelp />
+      </Suspense>
     </div>
   )
 }

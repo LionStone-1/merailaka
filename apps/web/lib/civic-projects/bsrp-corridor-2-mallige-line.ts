@@ -13,6 +13,7 @@ export const bsrpCorridor2MalligeLine: CivicProject = {
   ownerAgency: "Rail Infrastructure Development Company (Karnataka) Limited (K-RIDE)",
   ownerAgencyShort: "K-RIDE",
   nextTarget: "Dec 2028",
+  targetThrough: "2028-12-31",
   wardSignalNote: "K-RIDE · civil contract terminated 2025 · first services targeted Dec 2028",
   affectedWards: [
     { corporationId: 1, corporation: "Central", wardNo: 12, name: "Kasturi Nagar" },
@@ -46,7 +47,7 @@ export const bsrpCorridor2MalligeLine: CivicProject = {
     { corporationId: 5, corporation: "West", wardNo: 35, name: "Goraguntepalya" },
     { corporationId: 5, corporation: "West", wardNo: 48, name: "Mathikere" },
   ],
-  wardBasis: "Wards within 30 m of the alignment as mapped in OpenStreetMap (checked 17 September 2026). Merailaka derived this list; the agency does not publish one.",
+  wardBasis: "Wards within 30 m of the alignment as mapped in OpenStreetMap (checked 17 September 2026). Mera Elaka derived this list; the agency does not publish one.",
   aliases: [
     "BSRP",
     "Bengaluru Suburban Rail Project",

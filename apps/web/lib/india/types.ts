@@ -177,7 +177,7 @@ export interface TrackedProject extends CentralProject, Omit<CentralProjectChang
    * Months between the latest report month and the most recent month in which
    * this project's cost or schedule actually moved.
    *
-   * null means "no cost or schedule change is recorded in the months Merailaka has
+   * null means "no cost or schedule change is recorded in the months Mera Elaka has
    * ingested" — which is NOT the same as "nothing has changed since it began".
    * The UI must render null as that sentence, never as 0.
    */

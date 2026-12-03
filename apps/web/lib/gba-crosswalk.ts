@@ -34,7 +34,7 @@ export function indexGbaCrosswalk(artifact: GbaCrosswalkArtifact): Map<string, G
 }
 
 /**
- * Merailaka's live "material overlap" cutoff. It is the same policy as the prod
+ * Mera Elaka's live "material overlap" cutoff. It is the same policy as the prod
  * `ward_crosswalk` table (every pair has share >= 0.10, plus the primary)
  * that backs `v_work_orders_243`. Do not invent a second threshold.
  */

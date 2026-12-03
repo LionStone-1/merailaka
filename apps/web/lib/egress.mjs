@@ -1,10 +1,10 @@
 /**
- * egress.mjs — the rules for Merailaka's India egress relay (app/api/egress).
+ * egress.mjs — the rules for Mera Elaka's India egress relay (app/api/egress).
  *
  * Several government sources don't answer GitHub Actions runners (US
  * datacenter IPs): MoSPI's PAIMANA ("fetch failed" on the August and September
  * 2026 scheduled runs), BBMP IFMS (connect timeouts on 3 of 8 weekly runs) and
- * Sakala ("Host not in allowlist"). All three answered Merailaka's Vercel functions
+ * Sakala ("Host not in allowlist"). All three answered Mera Elaka's Vercel functions
  * in Mumbai (bom1) on 2026-09-17, including a 6.45 MB PAIMANA PDF streamed
  * through byte-for-byte. So the scheduled jobs keep running on GitHub, but
  * their requests to these hosts go through merailaka.vercel.app in Mumbai.

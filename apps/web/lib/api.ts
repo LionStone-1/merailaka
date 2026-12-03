@@ -1,5 +1,5 @@
 /**
- * Merailaka API layer  talks to Supabase through merailaka.vercel.app (lib/supabase.ts).
+ * Mera Elaka API layer  talks to Supabase through merailaka.vercel.app (lib/supabase.ts).
  *
  * Spatial queries use PostgreSQL functions (RPC).
  * CRUD uses PostgREST.
@@ -783,7 +783,7 @@ export async function fetchCorporationTenders(department: string, limit: number,
 }
 
 /**
- * A ward's cached record or live parts from Merailaka's ward route
+ * A ward's cached record or live parts from Mera Elaka's ward route
  * (app/api/ward/[corporation]/[ward]). Rejects with DataRequestError, so the
  * card shows "Couldn't load · Retry" for every part the request covered.
  */

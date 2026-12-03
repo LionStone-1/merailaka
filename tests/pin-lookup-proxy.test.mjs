@@ -6,7 +6,7 @@ const routeUrl = new URL("../apps/web/app/api/pin-lookup/route.ts", import.meta.
 const apiUrl = new URL("../apps/web/lib/api.ts", import.meta.url)
 const homeUrl = new URL("../apps/web/components/HomePage.tsx", import.meta.url)
 
-test("pin lookup goes through Merailaka's server route instead of the visitor's Supabase connection", async () => {
+test("pin lookup goes through Mera Elaka's server route instead of the visitor's Supabase connection", async () => {
   const [route, api] = await Promise.all([readFile(routeUrl, "utf8"), readFile(apiUrl, "utf8")])
 
   assert.match(route, /export async function POST/)

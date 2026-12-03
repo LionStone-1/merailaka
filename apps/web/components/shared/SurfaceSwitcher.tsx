@@ -2,16 +2,16 @@ import Link from "next/link"
 import { surfaceLinks, type SurfaceId } from "@/lib/host-routing"
 
 /**
- * SurfaceSwitcher — the one control that says which Merailaka you are looking at.
+ * SurfaceSwitcher — the one control that says which Mera Elaka you are looking at.
  *
- * Merailaka is a family of surfaces: the national India layer, a city site, and the
+ * Mera Elaka is a family of surfaces: the national India layer, a city site, and the
  * open-data wiki. They are three deploys' worth of different chrome, so without
  * a shared marker a visitor who follows a constituency link has no way to tell
  * they are still on the same project. This renders on every one of them, in the
  * same order, with the same words.
  *
  * A segmented pill, not a dropdown: three destinations do not earn a menu, and
- * a menu costs a tap on the phones that are most of Merailaka's traffic. It renders
+ * a menu costs a tap on the phones that are most of Mera Elaka's traffic. It renders
  * inside PageHeader on every page, beside the wordmark.
  *
  * Every href comes from surfaceLinks() in lib/host-routing.ts, which is pure and
@@ -34,7 +34,7 @@ import { surfaceLinks, type SurfaceId } from "@/lib/host-routing"
  * outlines, so prefetching it from the Bengaluru map downloaded a file that
  * page never uses. A cross-surface hop is rare enough to pay for on click.
  *
- * Every segment is at least 44px wide on phones ("IN" alone is 35px).
+ * Every segment is at least 44px wide on phones.
  */
 export function SurfaceSwitcher({
   current,
@@ -57,29 +57,27 @@ export function SurfaceSwitcher({
 
   return (
     <nav
-      aria-label="Merailaka surfaces"
+      aria-label="Mera Elaka surfaces"
       className={`inline-flex items-stretch shrink-0 overflow-hidden border border-ink/55 divide-x divide-ink/15 bg-paper
         ${variant === "overlay" ? "pointer-events-auto" : ""}
         ${className}`}
     >
       {links.map(link => {
-        // One label set on every surface; the full name stays in aria-label.
-        const displayLabel = link.id === "india" ? "IN" : link.id === "city" ? "BLR" : link.label.toUpperCase()
         // One size at every width and in both variants: the switcher is the
         // same control wherever it appears, and 44px is a touch target.
-        const cls = "min-h-11 min-w-11 px-3 font-mono text-[11px] font-semibold tracking-[0.08em] leading-none whitespace-nowrap transition-colors flex items-center justify-center"
+        const cls = "min-h-11 min-w-11 px-2 sm:px-3 font-mono text-[11px] font-semibold tracking-[0.08em] leading-none whitespace-nowrap transition-colors flex items-center justify-center"
         if (link.id === current) {
           return (
             <span key={link.id} aria-current="page" aria-label={link.label} className={`${cls} bg-ink text-paper`}>
-              {displayLabel}
+              {link.label}
             </span>
           )
         }
         const linkCls = `${cls} text-ink/60 hover:text-ink hover:bg-ink/5`
         return link.external ? (
-          <a key={link.id} href={link.href} aria-label={link.label} className={linkCls}>{displayLabel}</a>
+          <a key={link.id} href={link.href} aria-label={link.label} className={linkCls}>{link.label}</a>
         ) : (
-          <Link key={link.id} href={link.href} prefetch={false} aria-label={link.label} className={linkCls}>{displayLabel}</Link>
+          <Link key={link.id} href={link.href} prefetch={false} aria-label={link.label} className={linkCls}>{link.label}</Link>
         )
       })}
     </nav>

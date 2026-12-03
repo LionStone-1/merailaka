@@ -7,8 +7,7 @@
  * no `gap` shorthand ambiguity. Tailwind is not available here at all.
  *
  * The identity is the live site's Signal on Paper: paper canvas, one ink with
- * hierarchy by opacity, the wordmark over a 2px ink rule with its "?" in
- * accent, and the domain in the corner so a screenshot of the card still says
+ * hierarchy by opacity, the wordmark over a 2px ink rule, and the domain in the corner so a screenshot of the card still says
  * where it came from. Colours come from lib/design-tokens.ts, never literals.
  * Anything a card asserts sits between this header and this footer.
  */
@@ -44,12 +43,7 @@ export function OgWordmark({ scale = 1 }: { scale?: number }) {
         fontSize: `${34 * scale}px`,
         fontWeight: 700,
         letterSpacing: "-1px",
-      }}>Merailaka</span>
-      <span style={{
-        color: ACCENT,
-        fontSize: `${38 * scale}px`,
-        fontWeight: 700,
-      }}>?</span>
+      }}>Mera Elaka</span>
     </div>
   )
 }

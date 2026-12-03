@@ -1,0 +1,71 @@
+name: Deploy production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VERCEL_ORG_ID: team_E8X2fhFY9YbYWAUY3XtS0SRS
+      VERCEL_PROJECT_ID: prj_AKejMEGNMlKpWxpOkSB1I3ZCiyH9
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Verify deployment credential
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo '::error::Add VERCEL_TOKEN in repository Actions secrets.'
+            exit 1
+          fi
+      - name: Install Vercel CLI
+        run: npm install --global vercel@68.0.0
+      - name: Run unit tests
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+      - name: Check web application
+        working-directory: apps/web
+        run: |
+          npm ci --no-audit --no-fund
+          npm run lint
+          npm run typecheck
+          npm audit --omit=dev --audit-level=high
+      - name: Export tracked application source
+        id: source
+        run: |
+          current_main=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$(git rev-parse HEAD)" != "$current_main" ]; then
+            echo 'Skipping an outdated commit; a newer main commit exists.'
+            echo 'current=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          mkdir -p "$RUNNER_TEMP/merailaka-release"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/merailaka-release"
+          echo 'current=true' >> "$GITHUB_OUTPUT"
+      - name: Build and deploy production
+        if: steps.source.outputs.current == 'true'
+        working-directory: ${{ runner.temp }}/merailaka-release
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          vercel build --prod --token="$VERCEL_TOKEN"
+          vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"

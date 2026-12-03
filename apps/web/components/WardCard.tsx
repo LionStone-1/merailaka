@@ -5,12 +5,13 @@ import { SITE_URL } from "@/lib/site-url"
 import { useRef, useState, useCallback, useEffect } from "react"
 import type { PinResult } from "@/lib/types"
 import type { HistoricalWardRef } from "@/lib/gba-crosswalk"
-import { HEADLINE_SECTIONS, SNAPSHOT_SECTIONS, useWardData } from "@/hooks/useWardData"
+import { HEADLINE_SECTIONS, SNAPSHOT_SECTIONS, useWardData, type WardTab } from "@/hooks/useWardData"
 import { useKeyboardAware } from "@/hooks/useKeyboardAware"
 import { WhoTab } from "@/components/tabs/WhoTab"
 import { SpendTab } from "@/components/tabs/SpendTab"
 import { CitizenTab } from "@/components/tabs/CitizenTab"
 import { ReachTab } from "@/components/tabs/ReachTab"
+import { civicWardHref } from "@/lib/civic-help"
 import { AskKaunPanel } from "@/components/shared/AskKaunPanel"
 import { WardHeadline } from "@/components/WardHeadline"
 import { WardGrade } from "@/components/WardGrade"
@@ -21,16 +22,18 @@ import { wardCitation } from "@/lib/current-ward"
 interface Props {
   result: PinResult | null
   loading: boolean
+  onChangeWard: () => void
+  initialTab?: WardTab
   onClose: () => void
 }
 
 type Tab = "who" | "spend" | "citizen" | "reach"
 
 const TABS: { id: Tab; label: string }[] = [
-  { id: "who",     label: "Who" },
-  { id: "spend",   label: "Spend" },
-  { id: "citizen", label: "Citizen" },
-  { id: "reach",   label: "Reach" },
+  { id: "who",     label: "Representatives" },
+  { id: "spend",   label: "Spending" },
+  { id: "citizen", label: "Local services" },
+  { id: "reach",   label: "Contacts & help" },
 ]
 
 function buildShareText(result: PinResult): string {
@@ -51,7 +54,7 @@ function buildShareText(result: PinResult): string {
   if (result.gba_population != null) {
     lines.push(`Population: ${result.gba_population.toLocaleString("en-IN")}`)
   }
-  lines.push("Explore this ward on Merailaka")
+  lines.push("Explore this ward on Mera Elaka")
   return lines.join("\n")
 }
 
@@ -81,7 +84,6 @@ function HistoricalNote({ wards, listWards }: { wards: HistoricalWardRef[]; list
     <p className="mt-2 text-xs leading-relaxed text-ink/60">
       Older records are estimated from former wards by map overlap: {shares}.
       {omitted > 0 && <> Work orders, contractors and complaints use {listWards.map(ref => ref.ward_name).join(" and ")}.</>}
-      {wards.length > 1 && <> Officer contacts come from {wards[0].ward_name}, the largest overlap.</>}
       {" "}
       <a href="/how-it-works" className="text-accent underline decoration-accent/40 underline-offset-2">How this works</a>
     </p>
@@ -90,18 +92,22 @@ function HistoricalNote({ wards, listWards }: { wards: HistoricalWardRef[]; list
 
 const iconButton = "shrink-0 w-11 h-11 lg:w-8 lg:h-8 flex items-center justify-center border border-ink/20 text-ink/60 hover:bg-ink/5 hover:text-ink transition-colors"
 
-export default function WardCard({ result, loading, onClose }: Props) {
-  const ward = useWardData(result)
+export default function WardCard({ result, loading, onClose, onChangeWard, initialTab }: Props) {
+  const ward = useWardData(result, initialTab)
   const primaryHistoricalWard = ward.historicalWards[0]
   const listWards = ward.recordWards ?? ward.historicalWards
   /** Share feedback: link copied, or the browser refused clipboard access. */
   const [shareState, setShareState] = useState<"idle" | "copied" | "failed">("idle")
   /** Phones only: fold the sheet down to the ward's name so the map shows. */
   const [collapsed, setCollapsed] = useState(false)
-  /** Ask Merailaka opens over the record on request instead of always taking space. */
+  /** Ask Mera Elaka opens over the record on request instead of always taking space. */
   const [askOpen, setAskOpen] = useState(false)
   const scrollRef = useRef<HTMLDivElement>(null)
   const recordEndRef = useRef<HTMLDivElement>(null)
+  const wardTitleRef = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    if (!loading && initialTab === "citizen") wardTitleRef.current?.focus()
+  }, [loading, initialTab])
 
   const wardKey = `${result?.gba_corporation_id ?? ""}:${result?.gba_ward_no ?? ""}:${result?.ward_no ?? ""}`
   useEffect(() => {
@@ -169,7 +175,7 @@ export default function WardCard({ result, loading, onClose }: Props) {
      *   Desktop : static flex sidebar (map shrinks to accommodate)
      *
      * One scroll region holds the record and the active tab; the tab bar stays
-     * pinned at the bottom, as in the Signal on Paper reference. Ask Merailaka opens
+     * pinned at the bottom, as in the Signal on Paper reference. Ask Mera Elaka opens
      * in place of the scroll region only when asked for. On phones the sheet
      * folds down to the ward's name.
      */
@@ -202,9 +208,10 @@ export default function WardCard({ result, loading, onClose }: Props) {
         {/* Record header */}
         <div className="px-5 pt-2 pb-4 lg:pt-4">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink/60">
-              {loading || result?.found ? "Ward record" : "No ward"}
-            </p>
+            <button type="button" onClick={onChangeWard}
+              className="min-h-11 shrink-0 text-xs font-semibold text-accent underline underline-offset-2">
+              Change ward
+            </button>
             <div className="flex items-center gap-1.5">
               <span role="status" aria-live="polite" className={shareState === "idle" ? "sr-only" : "mr-1 font-mono text-[11px] tracking-[0.04em] text-ink/75"}>
                 {shareState === "copied" ? "Link copied" : shareState === "failed" ? "Couldn't copy link" : ""}
@@ -256,7 +263,7 @@ export default function WardCard({ result, loading, onClose }: Props) {
           ) : result?.found ? (
             <>
               {/* GBA ward name (primary), falls back to legacy BBMP name */}
-              <h2 className="mt-1 text-2xl font-bold leading-tight tracking-[-0.02em] text-ink">
+              <h2 ref={wardTitleRef} tabIndex={-1} className="mt-1 text-2xl font-bold leading-tight tracking-[-0.02em] text-ink">
                 {result.gba_ward_name ?? result.ward_name}
               </h2>
               <p className="mt-0.5 text-sm text-ink/70">
@@ -274,9 +281,16 @@ export default function WardCard({ result, loading, onClose }: Props) {
                   </>
                 )}
               </p>
+              <button type="button" onClick={() => selectTab("reach")}
+                className={`mt-3 min-h-11 w-full bg-ink px-3 py-2 text-sm font-semibold text-paper hover:bg-ink/85 ${foldedAway}`}>
+                Get help in this ward
+              </button>
               {result.gba_ward_name && (
                 <div className={foldedAway}>
-                  <HistoricalNote wards={ward.historicalWards} listWards={listWards} />
+                  <details key={wardKey} className="mt-1">
+                    <summary className="min-h-11 cursor-pointer content-center text-xs font-medium text-ink/70">Some older records are estimates. See how they’re matched.</summary>
+                    <HistoricalNote wards={ward.historicalWards} listWards={listWards} />
+                  </details>
                 </div>
               )}
             </>
@@ -395,6 +409,8 @@ export default function WardCard({ result, loading, onClose }: Props) {
                 <ReachTab
                   city={ward.city}
                   localOffices={ward.localOffices}
+                  civicHelpHref={ward.city.id === "bengaluru" ? civicWardHref(result.gba_corporation_id, result.gba_ward_no) : undefined}
+                  matchedAtWardCentre={initialTab === "citizen"}
                   departments={ward.departments}
                   grievances={ward.grievances}
                   sakala={ward.sakala}
@@ -424,7 +440,7 @@ export default function WardCard({ result, loading, onClose }: Props) {
         )}
       </div>
 
-      {/* Ask Merailaka — mounted while the ward is open so a conversation survives */}
+      {/* Ask Mera Elaka — mounted while the ward is open so a conversation survives */}
       {askEnabled && result?.found && !loading && (
         <div className={`contents ${foldedAway}`}>
           <AskKaunPanel
@@ -471,34 +487,21 @@ export default function WardCard({ result, loading, onClose }: Props) {
       {!loading && result?.found && (
         <div className={`shrink-0 bg-paper ${foldedAway}`}>
           <div className="flex border-t border-ink/20 pb-[env(safe-area-inset-bottom)]">
-            <div role="tablist" aria-label="Ward record sections" className="flex flex-1">
-              {TABS.map((t, index) => {
-                const active = !askOpen && ward.tab === t.id
-                return (
-                  <button
-                    key={t.id}
-                    role="tab"
-                    aria-selected={ward.tab === t.id}
-                    onClick={() => selectTab(t.id)}
-                    className={`flex-1 min-h-11 py-3 lg:py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors
-                      ${index > 0 ? "border-l border-ink/20" : ""}
-                      ${active
-                        ? "bg-ink text-paper"
-                        : "text-ink/60 hover:text-ink hover:bg-ink/5"
-                      }`}
-                  >
-                    {t.label}
-                  </button>
-                )
-              })}
-            </div>
+            <label className="flex min-w-0 flex-1 items-center gap-2 px-3 text-xs text-ink/70">
+              Section
+              <select value={ward.tab} onChange={event => selectTab(event.target.value as Tab)}
+                onClick={() => { if (askOpen) setAskOpen(false) }}
+                className="min-h-11 min-w-0 flex-1 bg-paper px-1 text-sm font-semibold text-ink">
+                {TABS.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}
+              </select>
+            </label>
             {askEnabled && (
               <button
                 type="button"
                 onClick={() => setAskOpen(value => !value)}
                 aria-expanded={askOpen}
                 aria-controls="ask-kaun-panel"
-                aria-label={askOpen ? "Close Ask Merailaka" : "Ask Merailaka about this ward"}
+                aria-label={askOpen ? "Close Ask Mera Elaka" : "Ask Mera Elaka about this ward"}
                 className={`min-h-11 shrink-0 border-l border-ink/20 px-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors
                   ${askOpen ? "bg-ink text-paper" : "text-ink hover:bg-ink/5"}`}
               >

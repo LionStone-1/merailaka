@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og"
-import { ACCENT, DANGER, INK, PAPER } from "@/lib/design-tokens"
+import { DANGER, INK, PAPER } from "@/lib/design-tokens"
 
 const SUPABASE_URL  = process.env.NEXT_PUBLIC_SUPABASE_URL!
 const SUPABASE_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
@@ -87,8 +87,7 @@ export async function GET(req: Request) {
         }}>
           {/* Top: Wordmark */}
           <div style={{ display: "flex", alignItems: "center", alignSelf: "flex-start", borderBottom: `2px solid ${INK}`, paddingBottom: "4px" }}>
-            <span style={{ color: INK, fontSize: "22px", fontWeight: 900 }}>Merailaka</span>
-            <span style={{ color: ACCENT, fontSize: "26px", fontWeight: 900 }}>?</span>
+            <span style={{ color: INK, fontSize: "22px", fontWeight: 900 }}>Mera Elaka</span>
           </div>
 
           {/* Middle: Issue */}
@@ -128,7 +127,7 @@ export async function GET(req: Request) {
               {wardLine}
             </div>
             <div style={{ color: ink(0.75), fontSize: "18px", fontWeight: 700 }}>
-              Merailaka
+              Mera Elaka
             </div>
           </div>
         </div>

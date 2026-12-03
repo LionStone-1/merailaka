@@ -13,6 +13,7 @@ export const varthurGunjurRoad: CivicProject = {
   ownerAgency: "Karnataka Road Development Corporation Limited (KRDCL)",
   ownerAgencyShort: "KRDCL",
   nextTarget: "Dec 2026",
+  targetThrough: "2026-12-31",
   wardSignalNote: "KRDCL · ₹482–488 Cr reported · 14 properties pending",
   affectedWards: [
     { corporationId: 3, corporation: "East", wardNo: 40, name: "Varthur" },
@@ -22,7 +23,7 @@ export const varthurGunjurRoad: CivicProject = {
   aliases: [],
   summary: "A widening and elevated-corridor project whose scope, cost and completion date have changed repeatedly. The public record still does not identify the project contractor or disclose a project-level milestone and payment trail.",
   latestAsOf: "2026-08-11",
-  alert: "The contractor’s identity and enforceable milestone schedule are not in the public record Merailaka reviewed.",
+  alert: "The contractor’s identity and enforceable milestone schedule are not in the public record Mera Elaka reviewed.",
   metrics: [
     {
       label: "Reported cost",

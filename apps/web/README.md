@@ -1,6 +1,6 @@
-# Merailaka Web
+# Mera Elaka Web
 
-The Next.js application for [Merailaka](https://merailaka.vercel.app), with React, TypeScript, Leaflet and Tailwind CSS. API routes live in this application and connect to Supabase; no separate API server is required.
+The Next.js application for [Mera Elaka](https://merailaka.vercel.app), with React, TypeScript, Leaflet and Tailwind CSS. API routes live in this application and connect to Supabase; no separate API server is required.
 
 See the [root README](../../README.md#run-locally) for installation, environment configuration, sample-data previews and checks. Use Node.js 24 and npm. Configuration keys are documented in [.env.example](.env.example).
 

@@ -5,7 +5,7 @@ import { PC_GEOJSON_VERSION } from "@/lib/india/constants"
  * each with its publisher, the period it covers, and a link where one exists.
  *
  * This is the same discipline as the ward crosswalk's methodology page and
- * /data's source table, applied at national scale: a number on Merailaka is only
+ * /data's source table, applied at national scale: a number on Mera Elaka is only
  * worth anything if a reader can go and check it. The boundary version string
  * is included for the same reason the crosswalk carries one — a seat outline
  * that changed between delimitations has to be attributable to a build.
@@ -69,7 +69,7 @@ export function SourcesFooter({
       <p className="text-ink/60 text-xs mt-3 leading-relaxed">
         Constituency boundaries: DataMeet&apos;s 2019 parliamentary-constituency map, with Assam, Jammu
         &amp; Kashmir and Ladakh replaced from shijithpk&apos;s 2024 supplement, because DataMeet predates
-        the 2023 Assam and 2022 J&amp;K delimitations and has no Ladakh entry at all. Merailaka boundary file
+        the 2023 Assam and 2022 J&amp;K delimitations and has no Ladakh entry at all. Mera Elaka boundary file
         version {PC_GEOJSON_VERSION}.{" "}
         <a href={BOUNDARY_BUILD_URL} target="_blank" rel="noopener noreferrer"
           className={`inline-flex min-h-11 items-center ${LINK}`}>How the boundary file is built</a>

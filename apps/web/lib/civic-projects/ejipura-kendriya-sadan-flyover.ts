@@ -13,6 +13,7 @@ export const ejipuraKendriyaSadanFlyover: CivicProject = {
   ownerAgency: "Greater Bengaluru Authority (GBA), formerly BBMP",
   ownerAgencyShort: "GBA",
   nextTarget: "Nov 2026",
+  targetThrough: "2026-11-30",
   wardSignalNote: "GBA · ₹307.96 Cr revised cost reported · Nov 2026 target",
   affectedWards: [
     { corporationId: 1, corporation: "Central", wardNo: 24, name: "Agaram" },
@@ -21,7 +22,7 @@ export const ejipuraKendriyaSadanFlyover: CivicProject = {
     { corporationId: 4, corporation: "South", wardNo: 28, name: "Kormangala East" },
     { corporationId: 4, corporation: "South", wardNo: 29, name: "Kormangala West" },
   ],
-  wardBasis: "Wards within 40 m of the flyover as mapped in OpenStreetMap (checked 17 September 2026). Merailaka derived this list; the agency does not publish one.",
+  wardBasis: "Wards within 40 m of the flyover as mapped in OpenStreetMap (checked 17 September 2026). Mera Elaka derived this list; the agency does not publish one.",
   aliases: [
     "Ejipura flyover",
     "Koramangala flyover",
