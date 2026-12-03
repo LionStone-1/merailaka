@@ -267,16 +267,25 @@ test("indiaHref produces a URL that resolves in whichever mode it is built for",
 // no dead host before the cutover, and the wiki never moves.
 // ---------------------------------------------------------------------------
 
-/** {india,city,data} -> href, for terser assertions below. */
+/** {india,city,delhi} -> href, for terser assertions below. */
 const linksOf = (host, indiaRoot) =>
   Object.fromEntries(surfaceLinks(host, indiaRoot).map(l => [l.id, l.href]))
 
-test("the switcher always offers the same two surfaces in the same order (Data hidden for now)", () => {
+test("Delhi resolves at /delhi without a host or cutover redirect", () => {
+  for (const host of HOSTS) {
+    for (const indiaRoot of MODES) {
+      assert.deepEqual(ctx({ host, pathname: "/delhi", search: "?from=nav", indiaRoot }), { action: "pass" })
+      assert.equal(linksOf(host, indiaRoot).delhi, "/delhi")
+    }
+  }
+})
+
+test("the switcher offers India, Bengaluru, and Delhi in that order", () => {
   for (const host of HOSTS) {
     for (const indiaRoot of MODES) {
       const links = surfaceLinks(host, indiaRoot)
-      assert.deepEqual(links.map(l => l.id), ["india", "city"], `${host} ${indiaRoot}`)
-      assert.deepEqual(links.map(l => l.label), ["India", LEGACY_CITY_LABEL])
+      assert.deepEqual(links.map(l => l.id), ["india", "city", "delhi"], `${host} ${indiaRoot}`)
+      assert.deepEqual(links.map(l => l.label), ["India", LEGACY_CITY_LABEL, "Delhi"])
       for (const l of links) {
         assert.ok(l.href, `${l.id} on ${host} has an href`)
         assert.equal(l.external, !l.href.startsWith("/"), `${l.id} external flag matches its href`)
@@ -312,7 +321,7 @@ test("on a city subdomain the national entry is an absolute link home, in both m
 
 test("localhost keeps http and its port, so the switcher works in dev", () => {
   assert.deepEqual(linksOf("localhost:3000", false), {
-    india: "/india", city: "/",
+    india: "/india", city: "/", delhi: "/delhi",
   })
   assert.equal(linksOf("localhost:3000", true).city, "http://bengaluru.localhost:3000/")
   assert.equal(linksOf("bengaluru.localhost:3000", false).india, "http://localhost:3000/india")
@@ -373,7 +382,7 @@ test("every switcher href is a URL the routing layer resolves rather than bounce
 test("every host × mode × path combination returns a valid decision", () => {
   const paths = [
     "/", "/india", "/india/c/29-25", "/c/29-25", "/projects", "/projects/702635",
-    "/data", "/how-it-works", "/status", "/admin", "/api/health", "/nonsense",
+    "/data", "/how-it-works", "/status", "/admin", "/delhi", "/api/health", "/nonsense",
   ]
   for (const host of HOSTS) {
     for (const indiaRoot of MODES) {

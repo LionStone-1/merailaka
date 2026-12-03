@@ -35,7 +35,7 @@ function pointInPolygon(lng: number, lat: number, polygon: PolygonCoordinates): 
   return pointInRing(lng, lat, polygon[0]) && polygon.slice(1).every(hole => !pointInRing(lng, lat, hole))
 }
 
-export function featureContains(feature: Feature, lat: number, lng: number): boolean {
+export function featureContains(feature: Pick<Feature, "geometry">, lat: number, lng: number): boolean {
   if (!feature.geometry) return false
   if (feature.geometry.type === "Polygon") {
     return pointInPolygon(lng, lat, feature.geometry.coordinates as PolygonCoordinates)
@@ -44,6 +44,15 @@ export function featureContains(feature: Feature, lat: number, lng: number): boo
     return (feature.geometry.coordinates as PolygonCoordinates[]).some(polygon => pointInPolygon(lng, lat, polygon))
   }
   return false
+}
+
+export function uniqueConstituencyAt<Props>(
+  features: readonly Feature<Feature["geometry"], Props>[],
+  lat: number,
+  lng: number,
+): Props | null {
+  const matches = features.filter(feature => featureContains(feature, lat, lng))
+  return matches.length === 1 ? matches[0].properties : null
 }
 
 export function currentWardFeatureAt(features: readonly Feature[], lat: number, lng: number): Feature | null {

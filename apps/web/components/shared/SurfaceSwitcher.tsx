@@ -44,7 +44,7 @@ export function SurfaceSwitcher({
   className = "",
 }: {
   /** Which surface is rendering this. Renders as text, not a link. */
-  current: SurfaceId
+  current: SurfaceId | null
   /** Request Host header. Absent, links resolve for the production domain. */
   host?: string
   /** Defaults to NEXT_PUBLIC_INDIA_ROOT — pass only in tests/stories. */
