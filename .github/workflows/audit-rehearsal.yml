@@ -6,6 +6,7 @@ on:
     paths:
       - 'supabase/migrations/20261202100000_confirm_pending_ward_report.sql'
       - 'scripts/verify-audit-confirmation.mjs'
+      - 'scripts/verify-audit-tracker.mjs'
       - '.github/workflows/audit-rehearsal.yml'
 permissions:
   contents: read
@@ -37,3 +38,23 @@ jobs:
         run: node scripts/verify-audit-confirmation.mjs
       - name: Verify HTTP confirmation failure and retry contract
         run: node --test --experimental-strip-types tests/audit-routes.test.mjs
+  tracker-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: apps/web
+      - name: Build the actual web application
+        working-directory: apps/web
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: synthetic-local-only
+        run: npm run build
+      - name: Verify tracker outage and empty-state rendering
+        run: node scripts/verify-audit-tracker.mjs
