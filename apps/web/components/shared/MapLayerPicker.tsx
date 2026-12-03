@@ -17,6 +17,7 @@ export interface PickerLayer {
 }
 
 export interface PickerLegend {
+  error?: boolean
   /** The ramp as the map paints it, low value → high value. */
   ramp: readonly string[]
   min: number
@@ -200,8 +201,9 @@ function LegendKey({
   full: boolean
 }) {
   if (loading) return <p role="status" className="text-[11px] text-ink/60">Loading&hellip;</p>
+  if (legend?.error) return <p role="status" className="text-[11px] leading-snug text-ink/60">Could not load this layer. Choose another layer, then retry.</p>
   if (!legend || legend.painted === 0) {
-    return <p className="text-[11px] leading-snug text-ink/60">No data loaded for this layer yet.</p>
+    return <p className="text-[11px] leading-snug text-ink/60">This dataset is not available for this area yet. Try another layer.</p>
   }
 
   const blank = wardsWithoutData(legend.total, legend.painted)

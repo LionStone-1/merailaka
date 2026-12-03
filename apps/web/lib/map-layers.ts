@@ -37,12 +37,19 @@ const GREEN: MapLayerMeta["ramp"]    = ["#bbf7d0", "#86efac", "#4ade80", "#22c55
 
 const ALL_MAP_LAYERS: MapLayerMeta[] = [
   {
+    id: "population",
+    label: "Published ward population",
+    description: "Population supplied with the December 2025 GBA ward boundaries",
+    source: "OpenCity GBA ward delimitation, December 2025",
+    format: "count", unit: "Published population per ward", ramp: SAFFRON,
+  },
+  {
     id: "criminal_cases",
-    label: "MLA criminal cases",
-    description: "Cases declared by each ward's MLA in their election affidavit",
+    label: "Affidavit criminal cases",
+    description: "Cases in imported constituency affidavit records. Current officeholder status is not verified.",
     source: "ECI affidavits via MyNeta",
     format: "count",
-    unit: "Criminal cases declared by the MLA",
+    unit: "Cases declared in the imported affidavit",
     ramp: RED_ASC,
   },
   {

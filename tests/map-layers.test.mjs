@@ -76,3 +76,10 @@ test("formatValue: counts, percentages, rupees", () => {
   assert.equal(formatValue(250, "inr_lakh"), "₹2.5 Cr")
   assert.equal(formatValue(80, "inr_lakh"), "₹80 L")
 })
+
+test("published population and affidavit layers explain their source limits", () => {
+  const population = getLayer("population")
+  assert.equal(population.format, "count")
+  assert.match(population.source, /December 2025/)
+  assert.match(getLayer("criminal_cases").description, /Current officeholder status is not verified/)
+})

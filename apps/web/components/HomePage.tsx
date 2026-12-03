@@ -355,7 +355,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
   const [activeLayer, setActiveLayer] = useState<string | null>(
     () => getLayer(searchParams.get("layer"))?.id ?? null
   )
-  const [layerValues, setLayerValues] = useState<{ values: Record<string, number>; breaks: number[] } | null>(null)
+  const [layerValues, setLayerValues] = useState<{ values: Record<string, number>; breaks: number[]; error?: boolean } | null>(null)
   const [layerLoading, setLayerLoading] = useState(false)
 
   // Fetch per-ward values when a layer is picked; keep the URL shareable
@@ -373,7 +373,10 @@ export default function HomePage({ host = "" }: { host?: string }) {
     let cancelled = false
     setLayerLoading(true)
     fetch(`/api/map-layers?layer=${activeLayer}&city=${activeCity.id}`)
-      .then(r => r.json())
+      .then(async r => {
+        if (!r.ok) throw new Error("Layer request failed")
+        return r.json()
+      })
       .then(data => {
         if (cancelled) return
         setLayerValues({ values: data.values ?? {}, breaks: data.breaks ?? [] })
@@ -381,7 +384,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
       })
       .catch(() => {
         if (cancelled) return
-        setLayerValues({ values: {}, breaks: [] })
+        setLayerValues({ values: {}, breaks: [], error: true })
         setLayerLoading(false)
       })
     return () => { cancelled = true }
@@ -400,6 +403,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
     if (!meta || !layerValues) return null
     const nums = Object.values(layerValues.values)
     return {
+      error: layerValues.error,
       ramp: meta.ramp,
       min: nums.length ? Math.min(...nums) : 0,
       max: nums.length ? Math.max(...nums) : 0,

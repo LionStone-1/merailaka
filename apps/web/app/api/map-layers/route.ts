@@ -56,13 +56,16 @@ async function mlaMetric(
 ): Promise<Values> {
   const [wards, cards] = await Promise.all([
     cityId === "bengaluru"
-      ? supabase.from("gba_wards").select("gba_corporation_id,gba_ward_no,gba_ac")
-      : supabase.from("wards").select("ward_no,assembly_constituency").eq("city_id", cityId),
-    supabase.from("rep_report_cards").select(`constituency,${column}`).eq("role", "MLA"),
+      ? supabase.from("gba_wards").select("gba_corporation_id,gba_ward_no,gba_ac").throwOnError()
+      : supabase.from("wards").select("ward_no,assembly_constituency").eq("city_id", cityId).throwOnError(),
+    column === "criminal_cases"
+      ? supabase.from("elected_reps").select("constituency,criminal_cases").eq("city_id", cityId).eq("role", "MLA").throwOnError()
+      : supabase.from("rep_report_cards").select(`constituency,${column}`).eq("role", "MLA").throwOnError(),
   ])
   const byAc = new Map<string, number>()
   for (const c of (cards.data ?? []) as Array<Record<string, unknown>>) {
     const ac = constituencyKey(String(c.constituency ?? ""))
+    if (c[column] == null) continue
     const v = Number(c[column])
     if (ac && Number.isFinite(v)) byAc.set(ac, v)
   }
@@ -80,6 +83,11 @@ async function mlaMetric(
 
 async function layerValues(supabase: SupabaseClient, layerId: string, cityId: string): Promise<Values> {
   switch (layerId) {
+    case "population": {
+      if (cityId !== "bengaluru") return {}
+      const { data } = await supabase.from("gba_wards").select("gba_corporation_id,gba_ward_no,gba_population").throwOnError()
+      return Object.fromEntries((data ?? []).filter(row => row.gba_population != null).map(row => [`${row.gba_corporation_id}:${row.gba_ward_no}`, Number(row.gba_population)]))
+    }
     case "criminal_cases":
       return mlaMetric(supabase, cityId, "criminal_cases")
     case "attendance":
@@ -90,7 +98,7 @@ async function layerValues(supabase: SupabaseClient, layerId: string, cityId: st
     case "potholes": {
       let query = supabase.from("ward_potholes").select("ward_no,complaints")
       if (cityId !== "bengaluru") query = query.eq("city_id", cityId)
-      const { data } = await query
+      const { data } = await query.throwOnError()
       const values: Values = {}
       for (const r of data ?? []) if (r.complaints != null) values[r.ward_no] = r.complaints
       // ward_potholes is keyed on BBMP's 198-ward map, never a 243 number.
@@ -100,7 +108,7 @@ async function layerValues(supabase: SupabaseClient, layerId: string, cityId: st
     case "ward_spend": {
       let query = supabase.from("ward_spend_category").select("ward_no,grand_total")
       if (cityId !== "bengaluru") query = query.eq("city_id", cityId)
-      const { data } = await query
+      const { data } = await query.throwOnError()
       const values: Values = {}
       // Stored values are rupees; the public layer contract is INR lakh.
       for (const r of data ?? []) if (r.grand_total != null) values[r.ward_no] = Number(r.grand_total) / 100_000
@@ -115,7 +123,7 @@ async function layerValues(supabase: SupabaseClient, layerId: string, cityId: st
         .neq("blacklist_flags", "{}")
         .limit(5000)
       if (cityId !== "bengaluru") query = query.eq("city_id", cityId)
-      const { data } = await query
+      const { data } = await query.throwOnError()
       const profiles = (data ?? []) as Array<{ wards: number[] | null; blacklist_flags: unknown[] | null }>
       if (cityId === "bengaluru") {
         // Same attribution as the ward card: only materially overlapping former
@@ -139,7 +147,7 @@ async function layerValues(supabase: SupabaseClient, layerId: string, cityId: st
       const { data } = await supabase
         .from("ward_amenities")
         .select("ward_no,hospitals")
-        .eq("city_id", cityId)
+        .eq("city_id", cityId).throwOnError()
       const values: Values = {}
       for (const r of data ?? []) if (r.hospitals != null) values[r.ward_no] = r.hospitals
       return cityId === "bengaluru" ? currentizeLegacyValues(values) : values
@@ -181,8 +189,7 @@ export async function GET(req: Request) {
   try {
     values = await layerValues(supabase, layerId, cityId)
   } catch {
-    // A missing table/column for this city degrades to an empty layer
-    // rather than a 500 — the UI shows "no data yet".
+    return Response.json({ error: "Layer data is temporarily unavailable. Try selecting the layer again." }, { status: 503, headers: { ...CORS_HEADERS, "Cache-Control": "no-store" } })
   }
 
   const nums = Object.values(values)
