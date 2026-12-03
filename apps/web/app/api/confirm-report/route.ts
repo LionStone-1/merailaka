@@ -4,49 +4,32 @@ import { enforceRateLimit, makeReportLimiter } from "@/lib/ratelimit"
 export const runtime = "nodejs"
 
 export async function POST(req: Request) {
-  // Reuse report limiter (5/hour/IP)
   const limited = await enforceRateLimit(makeReportLimiter, req, "Report confirmation")
   if (limited) return limited
 
+  const body = await req.json().catch(() => null)
+  const id = body?.id
+  if (typeof id !== "number" || !Number.isSafeInteger(id) || id < 1) {
+    return Response.json({ error: "A valid report id is required" }, { status: 400 })
+  }
+
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+  const unavailable = () => Response.json({ error: "Report confirmation is unavailable" }, { status: 503 })
+  if (!url || !key) return unavailable()
+
   try {
-    const { id } = await req.json() as { id: number }
-    if (!id || typeof id !== "number") {
-      return Response.json({ error: "Missing report id" }, { status: 400 })
-    }
-
-    const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!
-    )
-
-    // Increment upvotes
-    const { data: report, error } = await supabase.rpc("increment_report_upvotes", { report_id: id })
+    const supabase = createClient(url, key)
+    const { data: upvotes, error } = await supabase.rpc("confirm_pending_ward_report", { p_report_id: id })
     if (error) {
-      // Fallback: manual increment if RPC doesn't exist yet
-      const { data: current } = await supabase
-        .from("ward_reports")
-        .select("upvotes, status")
-        .eq("id", id)
-        .single()
-
-      if (!current) return Response.json({ error: "Report not found" }, { status: 404 })
-
-      const newUpvotes = (current.upvotes ?? 0) + 1
-      // Upvotes only boost priority — never auto-approve.
-      // Approval happens only via ingest-signals moderation cron.
-      const { data: updated } = await supabase
-        .from("ward_reports")
-        .update({ upvotes: newUpvotes })
-        .eq("id", id)
-        .select("id, upvotes, status")
-        .single()
-
-      return Response.json({ ok: true, upvotes: updated?.upvotes, status: updated?.status })
+      console.error("Report confirmation failed", error.code)
+      return unavailable()
     }
-
-    return Response.json({ ok: true, ...report })
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err)
-    return Response.json({ error: msg }, { status: 500 })
+    if (upvotes == null) {
+      return Response.json({ error: "No pending report found" }, { status: 404 })
+    }
+    return Response.json({ ok: true, upvotes })
+  } catch {
+    return unavailable()
   }
 }

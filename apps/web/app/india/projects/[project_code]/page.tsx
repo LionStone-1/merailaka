@@ -69,7 +69,7 @@ export default async function ProjectPage({ params }: Props) {
       <PageHeader
         surface="india"
         nav={indiaSectionNav("project")}
-        back={<BackLink href={indiaHref("/projects")} label="Projects" ariaLabel="Back to project overruns" />}
+        back={<BackLink href={indiaHref("/projects")} label="Projects" ariaLabel="Back to central projects" />}
         width="3xl"
       />
 

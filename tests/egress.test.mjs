@@ -41,7 +41,7 @@ test("only safe headers cross the relay, and BBMP's missing intermediate is the 
   assert.ok(FORWARD_REQUEST_HEADERS.includes("cookie"), "IFMS and Sakala sessions need cookies")
   assert.ok(FORWARD_RESPONSE_HEADERS.includes("set-cookie"))
   assert.ok(!FORWARD_RESPONSE_HEADERS.includes("content-encoding"), "the relay asks upstream for identity")
-  assert.equal(GODADDY_G2_INTERMEDIATE.trim(), read("scripts/adapters/ca/godaddy-g2.pem").trim())
+  assert.equal(GODADDY_G2_INTERMEDIATE.trim(), read("scripts/adapters/ca/godaddy-g2.pem").replaceAll("\r\n", "\n").trim())
 })
 
 test("the relay route authenticates, runs in Mumbai, streams, and never follows redirects", () => {
