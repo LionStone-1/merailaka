@@ -10,6 +10,8 @@ Registered cities appear in the Civic Help city directory. The **Check Civic Hel
 
 For a street map and Civic Help entry, follow the [shared city map rollout](superpowers/plans/2026-12-04-city-map-rollout.md). The steps below cover adding a map with municipal ward or zone data.
 
+For a joint change to the city page experience, use the [BMAD city page plan](../_bmad-output/plan-interactive-city-pages.md). The shared [BMAD configuration](../_bmad/config.toml) points at the application's design tokens. Install the project's BMAD Method skills in a fresh checkout with `npx bmad-method@7.2.0 install -m method -t codex -y`, then run `bmad setup` from Codex to initialize the local runtime.
+
 You don't need to write code to add a city. You need:
 1. Ward/zone boundary GeoJSON
 2. A config file describing the city's agencies and jurisdiction

@@ -32,3 +32,11 @@ supabase/.local/
 .vercel/
 .env.*
 !.env.example
+
+# BMAD installs these from its lockfile. The shared config and work plans can be tracked.
+/.agents/skills/bmad*/
+/.agents/skills/bmod-*/
+/_bmad/custom/
+/_bmad/method/
+/_bmad/render/
+/_bmad/scripts/

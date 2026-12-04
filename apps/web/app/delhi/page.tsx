@@ -2,10 +2,9 @@ import type { Metadata } from "next"
 import { headers } from "next/headers"
 import { Suspense } from "react"
 import { PageHeader } from "@/components/shared/PageHeader"
-import { civicCityOptions } from "@/lib/civic-help"
 import { delhiContacts } from "@/lib/delhi-civic"
 import { DelhiMap } from "./DelhiMap"
-import { DelhiCivicIntro } from "./DelhiCivicIntro"
+import { DelhiCivicIntro, DelhiLocalServices } from "./DelhiCivicIntro"
 import { DelhiToday } from "./DelhiToday"
 import { DelhiAreaDetails } from "./DelhiAreaDetails"
 import { DelhiProjects } from "./DelhiProjects"
@@ -29,7 +28,8 @@ export default async function DelhiPage() {
           </div>
           <DelhiMap />
         </section>
-        <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+        <div className="mx-auto max-w-4xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
+          <DelhiLocalServices />
           <DelhiScopedContent city={<DelhiAll />} area={<DelhiAreaDetails />} />
         </div>
         </DelhiScope>
@@ -39,7 +39,6 @@ export default async function DelhiPage() {
 }
 
 function DelhiAll() {
-  const { wardMapUrl, wardViewerUrl } = civicCityOptions("delhi")
   return (
     <>
           <DelhiToday />
@@ -60,10 +59,7 @@ function DelhiAll() {
           <section aria-labelledby="delhi-ward-map" className="space-y-2 border-t border-ink/20 pt-4">
             <h2 id="delhi-ward-map" className="text-xl font-semibold">MCD ward maps</h2>
             <p>MCD’s interactive map shows its 250 wards and 12 zones. It is separate from Delhi’s revenue districts and election constituency maps, and does not provide ward lookup for NDMC or Delhi Cantonment.</p>
-            <div className="flex flex-wrap gap-x-5 gap-y-1">
-              {wardViewerUrl && <a className="inline-flex min-h-11 items-center text-accent underline" href={wardViewerUrl}>Open the interactive MCD ward map</a>}
-              {wardMapUrl && <a className="inline-flex min-h-11 items-center text-accent underline" href={wardMapUrl}>View official MCD ward maps</a>}
-            </div>
+            <a className="inline-flex min-h-11 items-center text-accent underline" href="#local-services">Find official MCD ward map links</a>
             <p className="text-sm text-ink/70">Merailaka doesn’t yet offer its own interactive Delhi ward lookup or representative directory.</p>
           </section>
     </>

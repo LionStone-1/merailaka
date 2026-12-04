@@ -14,6 +14,9 @@ import { OLD_WARD_NUMBERS_LABEL, WardFinder, coveringCurrentWards, type Covering
 import ReportSheet from "@/components/shared/ReportSheet"
 import { MapLayerPicker, type PickerLegend } from "@/components/shared/MapLayerPicker"
 import { PageHeader } from "@/components/shared/PageHeader"
+import { CityCivicIntro } from "@/components/city-map/CityCivicIntro"
+import { CityLocalServices } from "@/components/city-map/CityLocalServices"
+import { cityServices, cityServicesEnglish } from "@/lib/city-services"
 import { getCity } from "@/lib/cities"
 import { MAP_LAYERS, getLayer } from "@/lib/map-layers"
 import type { ChoroplethData } from "@/components/MapView"
@@ -266,6 +269,9 @@ export default function HomePage({ host = "" }: { host?: string }) {
   const [shareMessage, setShareMessage] = useState("")
   const deepLinkHandled = useRef(false)
   const mapRootRef = useRef<HTMLElement>(null)
+  const alignMapStage = useCallback(() => {
+    mapRootRef.current?.scrollIntoView({ block: "start" })
+  }, [])
   // The ward the ?report= deep link opened; ?report= stays in the URL only
   // while that ward is the one on screen.
   const reportResultRef = useRef<PinResult | null>(null)
@@ -285,6 +291,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
   const cancelPickButton = useRef<HTMLButtonElement>(null)
 
   function openReportChoices() {
+    alignMapStage()
     if (actionsOpen) actionsToggleRef.current?.focus()
     setActionsOpen(false)
     if (isBengaluru) recipientDialog.current?.showModal()
@@ -483,6 +490,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
       await mapViewRef.current.selectAt(ward.lat, ward.lng)
       return
     }
+    alignMapStage()
     setPinLoading(true)
     setShowCard(true)
     setOutOfBounds(false)
@@ -539,6 +547,9 @@ export default function HomePage({ host = "" }: { host?: string }) {
     const reportParam = searchParams.get("report")
     const gbaCorporationParam = Number.parseInt(searchParams.get("gba_corporation") ?? "", 10)
     const gbaWardParam = Number.parseInt(searchParams.get("gba_ward") ?? "", 10)
+    if (wardParam !== null || reportParam !== null || (gbaCorporationParam > 0 && gbaWardParam > 0)) {
+      alignMapStage()
+    }
 
     if (reportParam !== null) {
       const stillViewingReport = () => new URLSearchParams(window.location.search).get("report") === reportParam
@@ -634,10 +645,11 @@ export default function HomePage({ host = "" }: { host?: string }) {
         .catch(() => {})
       }
     }
-  }, [activeCity.center, activeCity.id, searchParams, loadWardCollection, loadGbaCrosswalk])
+  }, [activeCity.center, activeCity.id, searchParams, loadWardCollection, loadGbaCrosswalk, alignMapStage])
 
   const handlePin = useCallback((result: PinResult | null | undefined, lat: number, lng: number) => {
     if (result === undefined) {
+      alignMapStage()
       cancelLocationRequest()
       setLocationWard(false)
       setPinLoading(true)
@@ -670,7 +682,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
         }).catch(() => {})
       }
     }
-  }, [cancelLocationRequest])
+  }, [cancelLocationRequest, alignMapStage])
 
   const replaceSearch = useCallback((search: string) => {
     if (search === window.location.search) return
@@ -759,6 +771,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
       const row = crosswalk && indexGbaCrosswalk(crosswalk).get(gbaWardKey(ward.gba_corporation_id, ward.gba_ward_no))
       const meta = currentWardMeta(feature, row || undefined, crosswalk?.version) ?? ward
       const centre = wardOptionsFrom({ features: [feature] })[0]
+      alignMapStage()
       mapViewRef.current?.cancelSelection()
       mapViewRef.current?.panTo(lat, lng)
       setPinResult({ ...currentWardPinResult(meta, null, activeCity.id), lat: centre?.lat, lng: centre?.lng })
@@ -773,12 +786,21 @@ export default function HomePage({ host = "" }: { host?: string }) {
     } finally {
       if (request === locationRequest.current) setGeoLoading(false)
     }
-  }, [activeCity.id, loadWardCollection, loadGbaCrosswalk])
+  }, [activeCity.id, loadWardCollection, loadGbaCrosswalk, alignMapStage])
 
   return (
-    <main ref={mapRootRef} className="signal-map city-map flex h-screen bg-paper-canvas text-ink overflow-hidden">
+    <div className="fixed inset-0 overflow-y-auto bg-paper-canvas text-ink">
+      {isBengaluru && (
+        <CityCivicIntro city="bengaluru" title={t("Bengaluru")}
+          guide={t("Choose an issue and find the official channel. Keep your reference for follow-up.")}
+          complaintLabel={t("Start a complaint")} localServicesLabel={(language === "kn" ? cityServices.bengaluru : cityServicesEnglish).title}
+          languageLabel={t("Language")} locale={{ id: "kn", label: "ಕನ್ನಡ" }}
+          useLocalLanguage={language === "kn"} changeLocalLanguage={value => changeLanguage(value ? "kn" : "en")} />
+      )}
+    <main id="city-map" aria-labelledby="bengaluru-map-title" ref={mapRootRef}
+      className="signal-map city-map relative flex h-dvh overflow-hidden bg-paper-canvas text-ink [contain:paint]">
 
-      <h1 lang={language} className="sr-only">{isBengaluru ? t("Bengaluru wards") : `${activeCity.name} wards`}</h1>
+      <h2 id="bengaluru-map-title" lang={language} className="sr-only">{isBengaluru ? t("Bengaluru wards") : `${activeCity.name} wards`}</h2>
       <div className="relative flex-1 min-w-0 h-full transition-all duration-300">
 
         {/* The shared page header, floating over the map. Leaflet's controls sit
@@ -1164,6 +1186,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
           reportPickMode={reportPickMode}
           choropleth={choropleth}
           onReportPin={(lat, lng, currentWard) => {
+            alignMapStage()
             setReportLat(lat)
             setReportLng(lng)
             setReportWard(currentWard)
@@ -1226,5 +1249,11 @@ export default function HomePage({ host = "" }: { host?: string }) {
         />
       )}
     </main>
+    {isBengaluru && (
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+        <CityLocalServices city="bengaluru" language={language} />
+      </div>
+    )}
+    </div>
   )
 }

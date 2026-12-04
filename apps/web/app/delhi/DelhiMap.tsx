@@ -61,7 +61,7 @@ export function DelhiMap() {
     <div lang={hindi ? "hi" : "en"}>
       <div className="absolute left-3.5 right-[4.5rem] top-[4.25rem] z-10 max-w-sm border border-ink/30 bg-paper p-3">
         <div className="flex items-baseline gap-2">
-          <h1 id="delhi-map-title" className="text-lg font-bold">{t("Delhi")}</h1>
+          <h2 id="delhi-map-title" className="text-lg font-bold">{t("Delhi")}</h2>
           <span className="text-xs text-ink/75">{t("Lok Sabha boundaries")}</span>
         </div>
         <label className="mt-2 block">

@@ -32,6 +32,8 @@ import { regionalMapPadding, scopeConstituencyGeometry } from "@/lib/india/pc-ma
 export type ConstituencyMapActions = {
   focus: (pcCode: string) => void
   constituencyAt: (lat: number, lng: number) => PcFeatureProps | null
+  reset: () => void
+  zoom: (direction: 1 | -1) => void
 }
 
 export interface PcFeatureProps {
@@ -90,12 +92,21 @@ interface Props {
   /** st_code to zoom to and isolate, or null for all of India. */
   stateFilter: number | null
   /** A fixed scope for a standalone regional map, read once when mounted. */
-  region?: { stateCode: number; center: [number, number]; zoom: number }
+  region?: {
+    stateCode: number
+    center: readonly [number, number]
+    zoom: number
+    constituencyCodes?: readonly string[]
+    camera?: "city"
+  }
   selectedSeatCode?: string | null
   onSelect: (pc: PcFeatureProps) => void
   /** Set by the parent so the search box can fly to a seat. */
   focusRef?: MutableRefObject<ConstituencyMapActions | null>
   onFeaturesLoaded?: (features: PcFeatureProps[]) => void
+  onMapReady?: () => void
+  onImageryAvailabilityChange?: (available: boolean) => void
+  seatLabel?: (seat: PcFeatureProps) => string
   /**
    * Where to open the map, when the visitor has been here before in this tab.
    * Read once, at map construction; changing it later does nothing.
@@ -107,9 +118,11 @@ interface Props {
 
 export default function IndiaMapView({
   values, breaks, layer, stateFilter: filter, region, selectedSeatCode, onSelect, focusRef, onFeaturesLoaded,
+  onMapReady, onImageryAvailabilityChange, seatLabel,
   initialView = null, onViewChange,
 }: Props) {
   const stateFilter = region?.stateCode ?? filter
+  const cityCamera = region?.camera === "city"
   const selectedRef = useRef(selectedSeatCode)
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<LeafletMap | null>(null)
@@ -119,6 +132,7 @@ export default function IndiaMapView({
   const layerRef = useRef(layer)
   const filterRef = useRef(stateFilter)
   const onSelectRef = useRef(onSelect)
+  const seatLabelRef = useRef(seatLabel)
   const onViewChangeRef = useRef(onViewChange)
   const resizeCleanupRef = useRef<(() => void) | null>(null)
   const refitRegionRef = useRef<(() => void) | null>(null)
@@ -145,6 +159,13 @@ export default function IndiaMapView({
   const initialViewRef = useRef(initialView)
 
   useEffect(() => { onSelectRef.current = onSelect }, [onSelect])
+  useEffect(() => {
+    seatLabelRef.current = seatLabel
+    geojsonRef.current?.eachLayer(layer => {
+      const p = propsOf((layer as { feature?: Feature }).feature)
+      if (p) layer.setTooltipContent(seatLabel?.(p) ?? p.pc_name)
+    })
+  }, [seatLabel])
   useEffect(() => { onViewChangeRef.current = onViewChange }, [onViewChange])
 
   function propsOf(feature?: Feature): PcFeatureProps | null {
@@ -235,6 +256,14 @@ export default function IndiaMapView({
   useEffect(() => {
     if (!focusRef) return
     focusRef.current = {
+      reset: () => {
+        if (!region) return
+        mapRef.current?.stop().setView([...region.center], region.zoom, { animate: false })
+      },
+      zoom: direction => {
+        const map = mapRef.current
+        if (map) map.setZoom(map.getZoom() + direction)
+      },
       constituencyAt: (lat, lng) => {
         const features: Feature[] = []
         geojsonRef.current?.eachLayer(layer => {
@@ -254,13 +283,14 @@ export default function IndiaMapView({
           const b = (l as unknown as { getBounds: () => ReturnType<LeafletGeoJSON["getBounds"]> }).getBounds()
           autoFitRef.current = false
           map.fitBounds(b, {
-            ...(region ? regionalMapPadding(map.getSize().y) : { padding: [60, 60] }),
+            ...(region && !cityCamera ? regionalMapPadding(map.getSize().y) : { padding: cityCamera ? [40, 40] : [60, 60] }),
             animate: !region,
           })
         })
       },
     }
-  }, [focusRef, region])
+    return () => { focusRef.current = null }
+  }, [focusRef, region, cityCamera])
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return
@@ -272,7 +302,7 @@ export default function IndiaMapView({
     let cancelled = false
 
     const cssHref = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    if (!document.querySelector(`link[href="${cssHref}"]`)) {
+    if (!cityCamera && !document.querySelector(`link[href="${cssHref}"]`)) {
       const link = document.createElement("link")
       link.rel = "stylesheet"
       link.href = cssHref
@@ -286,11 +316,11 @@ export default function IndiaMapView({
         // Coming back from a seat page: open where the visitor left off rather
         // than snapping to the whole country and making them find it again.
         // Otherwise these are only a starting point for the fit just below.
-        center: restored?.center ?? region?.center ?? INDIA_CENTER,
+        center: restored?.center ?? (region ? [...region.center] : INDIA_CENTER),
         zoom: restored?.zoom ?? region?.zoom ?? INDIA_ZOOM,
-        scrollWheelZoom: !region,
-        minZoom: region ? 8 : INDIA_MIN_ZOOM,
-        maxZoom: region ? 16 : INDIA_MAX_ZOOM,
+        scrollWheelZoom: !region || cityCamera,
+        minZoom: cityCamera ? Math.min(8, BASE_TILE_OPTIONS.maxZoom) : region ? 8 : INDIA_MIN_ZOOM,
+        maxZoom: cityCamera ? BASE_TILE_OPTIONS.maxZoom : region ? 16 : INDIA_MAX_ZOOM,
         maxBoundsViscosity: region ? 1 : 0,
         // Fitting India needs a fractional zoom to get Kashmir and Kanyakumari
         // onto one screen at a readable size. Leaflet only honours fractional
@@ -352,12 +382,25 @@ export default function IndiaMapView({
         map.off("moveend", reportView)
         map.off("zoomend", reportView)
       }
-      L.control.zoom({ position: "topright" }).addTo(map)
+      if (!cityCamera) L.control.zoom({ position: "topright" }).addTo(map)
 
-      L.tileLayer(BASE_TILE_URL, {
+      const tiles = L.tileLayer(BASE_TILE_URL, {
         ...BASE_TILE_OPTIONS,
         attribution: `${BASE_TILE_OPTIONS.attribution} · boundaries: DataMeet + shijithpk`,
-      }).addTo(map)
+      })
+      if (onImageryAvailabilityChange) {
+        let displayedTile = false
+        tiles.on({
+          loading() { displayedTile = false },
+          tileload() {
+            displayedTile = true
+            onImageryAvailabilityChange(true)
+          },
+          load() { onImageryAvailabilityChange(displayedTile) },
+        })
+      }
+      tiles.addTo(map)
+      onMapReady?.()
 
       fetch(PC_GEOJSON_URL)
         .then(r => {
@@ -366,26 +409,56 @@ export default function IndiaMapView({
         })
         .then((collection) => {
           if (cancelled) return
-          const data = scopeConstituencyGeometry(collection, region?.stateCode)
-          geojsonRef.current = L.geoJSON(data, {
+          const data = scopeConstituencyGeometry(collection, region?.stateCode, region?.constituencyCodes)
+          if (region?.constituencyCodes && data.features.length !== region.constituencyCodes.length) {
+            throw new Error("Constituency boundaries incomplete")
+          }
+          const boundaries = L.geoJSON(data, {
             style: styleFeature,
             onEachFeature(feature, lyr) {
               const p = propsOf(feature)
               if (!p) return
-              lyr.bindTooltip(p.pc_name, { sticky: true, direction: "top", className: "kaun-pc-tooltip" })
+              lyr.bindTooltip(seatLabelRef.current?.(p) ?? p.pc_name, { sticky: true, direction: "top", className: "kaun-pc-tooltip" })
               lyr.on({
                 mouseover(e) {
                   if (filterRef.current !== null && p.st_code !== filterRef.current) return
                   e.target.setStyle(layerRef.current ? { weight: 1.4, fillOpacity: 0.8 } : SEAT_HOVER_STYLE)
                 },
                 mouseout() { geojsonRef.current?.resetStyle(lyr) },
-                click() { onSelectRef.current(p) },
               })
+              if (!cityCamera) lyr.on("click", () => onSelectRef.current(p))
             },
           }).addTo(map)
+          geojsonRef.current = boundaries
 
-          const bounds = geojsonRef.current.getBounds()
-          if (region && bounds.isValid()) {
+          if (cityCamera) {
+            // A touch can start on a polygon but dispatch its click to the SVG
+            // group. Leaflet still suppresses clicks after drags and pinches.
+            const seatByPath = new WeakMap<Element, PcFeatureProps>()
+            boundaries.eachLayer(layer => {
+              const path = layer instanceof L.Path ? layer.getElement() : undefined
+              const seat = propsOf((layer as { feature?: Feature }).feature)
+              if (path && seat) seatByPath.set(path, seat)
+            })
+            let pointerHit: { x: number; y: number; seat: PcFeatureProps } | null = null
+            const rememberPointerHit = (event: PointerEvent) => {
+              const seat = event.target instanceof Element ? seatByPath.get(event.target) : undefined
+              pointerHit = seat ? { x: event.clientX, y: event.clientY, seat } : null
+            }
+            container.addEventListener("pointerdown", rememberPointerHit, true)
+            map.once("unload", () => container.removeEventListener("pointerdown", rememberPointerHit, true))
+            map.on("click", ({ latlng, originalEvent }) => {
+              const { clientX, clientY } = originalEvent
+              const hit = pointerHit
+              pointerHit = null
+              const hitSeat = hit && Math.hypot(clientX - hit.x, clientY - hit.y) < 5 ? hit.seat : null
+              const seat = hitSeat ?? uniqueConstituencyAt(data.features, latlng.lat, latlng.lng)
+              if (seat) onSelectRef.current(seat)
+            })
+          }
+
+          const bounds = boundaries.getBounds()
+          if (region && !cityCamera && bounds.isValid()) {
             map.setMaxBounds(bounds.pad(0.5))
             function fitRegion(force = false) {
               if (map.getSize().x === 0 || map.getSize().y === 0) return
@@ -427,8 +500,8 @@ export default function IndiaMapView({
   }, [])
 
   return (
-    <div className={`relative h-full w-full ${region ? "delhi-map" : "india-map"}`}>
-      {loading && (
+    <div className={`relative h-full w-full ${cityCamera ? "" : region ? "delhi-map" : "india-map"}`}>
+      {loading && !cityCamera && (
         <div role="status" className="absolute inset-0 z-10 flex items-center justify-center bg-paper-canvas/80
           font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink/70">
           {region ? "Loading constituency boundaries…" : "Loading 543 constituencies…"}

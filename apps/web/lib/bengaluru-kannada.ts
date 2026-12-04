@@ -1,4 +1,6 @@
 export const kannada: Readonly<Record<string, string>> = {
+  "Start a complaint": "ದೂರು ನೀಡಲು ಪ್ರಾರಂಭಿಸಿ",
+  "Choose an issue and find the official channel. Keep your reference for follow-up.": "ಸಮಸ್ಯೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ದೂರು ನೀಡಲು ಅಧಿಕೃತ ಮಾರ್ಗ ಹುಡುಕಿ. ಮುಂದಿನ ವಿಚಾರಣೆಗೆ ದೂರು ಸಂಖ್ಯೆಯನ್ನು ಉಳಿಸಿಕೊಳ್ಳಿ.",
   "Share this report": "ಈ ವರದಿಯನ್ನು ಹಂಚಿಕೊಳ್ಳಿ",
   "Link copied": "ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ",
   "Copy the address from your browser": "ಬ್ರೌಸರ್‌ನಿಂದ ಲಿಂಕ್ ನಕಲಿಸಿ",

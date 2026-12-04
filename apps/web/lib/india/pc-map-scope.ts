@@ -9,12 +9,17 @@ export function regionalMapPadding(height: number): {
     : { paddingTopLeft: [24, 152], paddingBottomRight: [24, 136] }
 }
 
-export function scopeConstituencyGeometry<Props extends { st_code: number }>(
+export function scopeConstituencyGeometry<Props extends { st_code: number; pc_code: string }>(
   collection: FeatureCollection<Geometry, Props>,
   stateCode: number | undefined,
+  constituencyCodes?: readonly string[],
 ): FeatureCollection<Geometry, Props> {
-  return stateCode === undefined ? collection : {
+  if (stateCode === undefined && constituencyCodes === undefined) return collection
+  const allowed = constituencyCodes && new Set(constituencyCodes)
+  return {
     ...collection,
-    features: collection.features.filter(({ properties }) => properties.st_code === stateCode),
+    features: collection.features.filter(({ properties }) =>
+      (stateCode === undefined || properties.st_code === stateCode) &&
+      (allowed === undefined || allowed.has(properties.pc_code))),
   }
 }

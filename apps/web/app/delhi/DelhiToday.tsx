@@ -14,14 +14,6 @@ const UPDATES = [
   ["Water supply · जल आपूर्ति", "Check Delhi Jal Board notices", "https://delhijalboard.delhi.gov.in/jalboard/press-release"],
 ] as const
 
-const GUIDE = [
-  ["Metro network map", "Find stations and interchanges", "https://www.delhimetrorail.com/network_map"],
-  ["Delhi buses", "Check routes and services from DTC", "https://dtc.delhi.gov.in/"],
-  ["Government hospitals", "Find a hospital in the Delhi Health Department directory", "https://health.delhi.gov.in/health/delhi-government-hospitals"],
-  ["Municipal services", "Browse the MCD service portal", "https://mcdonline.nic.in/"],
-  ["Parks and places to visit", "Explore Delhi Tourism’s directory", "https://delhitourism.gov.in/"],
-] as const
-
 function SourceList({ links }: { links: readonly (readonly [string, string, string])[] }) {
   return (
     <ul className="grid gap-2 sm:grid-cols-2">
@@ -85,8 +77,6 @@ export function DelhiToday() {
         <Suspense fallback={<p role="status" className="text-sm">Loading the nearby places index…</p>}>
           <DelhiNearbyData />
         </Suspense>
-        <p className="text-sm text-ink/75">Official directories for getting around and finding services. These links don’t use your device location.</p>
-        <SourceList links={GUIDE} />
       </section>
     </>
   )
