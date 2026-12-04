@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { useSearchParams } from "next/navigation"
+import { CivicCityPicker } from "./CivicCityPicker"
 import { trackCivicAction } from "@/lib/civic-metrics"
 import Link from "next/link"
 import { useBengaluruLanguage } from "@/lib/use-bengaluru-language"
@@ -11,31 +12,77 @@ import { currentWardFeatureAt, currentWardMeta } from "@/lib/current-ward"
 import { deadlineFetch } from "@/lib/deadline-fetch"
 import { locationProblemCopy, requestDeviceLocation } from "@/lib/ward-location"
 import {
-  bescomMithraUrl, CIVIC_AREA_STORAGE_KEY, civicContacts, civicIssues, civicWardKey, COMPLAINT_STORAGE_KEY,
-  complaintReminderState, findCivicWard, findCivicWardByKey, isFollowUpDate, readComplaints, resolveCivicWard,
+  bescomMithraUrl, CIVIC_AREA_STORAGE_KEY, civicContacts, civicWardKey,
+  complaintReminderState, findCivicWard, findCivicWardByKey, isFollowUpDate, resolveCivicWard,
   type CivicIssueId, type CivicWard, type SavedComplaint,
 } from "@/lib/civic-help"
+import {
+  civicCityDetails, civicCityIssues, civicCityNames, civicCityStorageKey,
+  readCivicCityComplaints, type LocalCivicCity,
+} from "@/lib/civic-cities"
 import { complaintFollowUpDraft, karnatakaGrievances } from "@/lib/complaint-follow-up"
 
 const input = "min-h-11 w-full rounded-none border border-ink/30 bg-paper px-3 py-2 text-ink"
-const action = "inline-flex min-h-11 items-center border border-ink/40 bg-paper px-3 py-2 text-sm font-semibold hover:bg-paper-muted"
-const panel = "space-y-4 border border-ink/20 bg-paper p-4 sm:p-6"
+const action = "inline-flex min-h-11 max-w-full items-center border border-ink/40 bg-paper px-3 py-2 text-sm font-semibold hover:bg-paper-muted"
+const panel = "min-w-0 space-y-4 border border-ink/20 bg-paper p-4 sm:p-6"
 const officialServiceLinks: Partial<Record<CivicIssueId, { url: string; label: string }>> = {
   "power-cut": { url: bescomMithraUrl, label: "Check power disruption information in BESCOM Mithra" },
   "blocked-drain": { url: "https://mausam.imd.gov.in/bengalurums/district_nowcast_bngums.php", label: "Check official Bengaluru rain warnings" },
 }
 const shortcutIssues = ["no-water", "power-cut", "garbage"] as const
 const reminderLabels = { due: "Follow-up due today", overdue: "Follow-up overdue", upcoming: "Follow-up scheduled" }
-const followUpDateFormats = {
-  en: new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeZone: "Asia/Kolkata" }),
-  kn: new Intl.DateTimeFormat("kn-IN", { dateStyle: "medium", timeZone: "Asia/Kolkata" }),
-}
-
-export function CivicHelp() {
+export function LocalCivicHelp({ city }: { city: LocalCivicCity }) {
   const params = useSearchParams()
-  const { language, changeLanguage, t } = useBengaluruLanguage()
   const corporation = params.get("gba_corporation")
   const wardNumber = params.get("gba_ward")
+  const isBengaluru = city === "bengaluru"
+  const detailsForCity = civicCityDetails(city)
+  const locale = detailsForCity?.locale
+  const bengaluruLanguage = useBengaluruLanguage(isBengaluru)
+  const [useLocalLanguage, setUseLocalLanguage] = useState(false)
+  const languageKey = `merailaka.civic-help-language.${city}`
+  const language = locale ? (useLocalLanguage ? locale.id : "en") : bengaluruLanguage.language
+  const localLanguage = locale ?? { id: "kn", label: "ಕನ್ನಡ" }
+  const t = (message: string) => locale
+    ? (useLocalLanguage ? locale.messages[message] ?? message : message)
+    : bengaluruLanguage.t(message)
+  const dateFormat = new Intl.DateTimeFormat(`${language}-IN`, { dateStyle: "medium", timeZone: "Asia/Kolkata" })
+  const issues = civicCityIssues(city)
+  const storageKey = civicCityStorageKey(city)
+  const cityName = t(civicCityNames[city])
+
+  useEffect(() => {
+    if (!locale) return
+    function syncLanguage() {
+      try {
+        setUseLocalLanguage(window.localStorage.getItem(languageKey) === locale?.id)
+      } catch {
+        // The language can still be selected for this visit.
+      }
+    }
+    const frame = requestAnimationFrame(syncLanguage)
+    function onStorage(event: StorageEvent) {
+      if (event.key === languageKey || event.key === null) syncLanguage()
+    }
+    window.addEventListener("storage", onStorage)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("storage", onStorage)
+    }
+  }, [languageKey, locale])
+
+  function changeLanguage(useLocal: boolean) {
+    if (!locale) {
+      bengaluruLanguage.changeLanguage(useLocal ? "kn" : "en")
+      return
+    }
+    setUseLocalLanguage(useLocal)
+    try {
+      window.localStorage.setItem(languageKey, useLocal ? locale.id : "en")
+    } catch {
+      // The language still applies for this visit.
+    }
+  }
   const [issueId, setIssueId] = useState<CivicIssueId | "">("")
   function chooseIssue(id: CivicIssueId | "") {
     setIssueId(id)
@@ -58,6 +105,7 @@ export function CivicHelp() {
 
   useEffect(() => {
     function loadSavedArea() {
+      if (!isBengaluru) return
       try {
         setSavedArea(findCivicWardByKey(wardIdentity.wards, window.localStorage.getItem(CIVIC_AREA_STORAGE_KEY)))
         setAreaError("")
@@ -69,15 +117,16 @@ export function CivicHelp() {
     function loadSavedComplaints() {
       let raw: string | null
       try {
-        raw = window.localStorage.getItem(COMPLAINT_STORAGE_KEY)
+        raw = window.localStorage.getItem(storageKey)
       } catch {
         setStorage("unavailable")
         return
       }
       try {
-        setComplaints(readComplaints(raw))
+        setComplaints(readCivicCityComplaints(city, raw))
         setStorage("ready")
       } catch {
+        setComplaints([])
         setStorage("invalid")
       }
     }
@@ -87,25 +136,25 @@ export function CivicHelp() {
     })
     function onStorage(event: StorageEvent) {
       if (event.key === CIVIC_AREA_STORAGE_KEY || event.key === null) loadSavedArea()
-      if (event.key === COMPLAINT_STORAGE_KEY || event.key === null) loadSavedComplaints()
+      if (event.key === storageKey || event.key === null) loadSavedComplaints()
     }
     window.addEventListener("storage", onStorage)
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener("storage", onStorage)
     }
-  }, [])
+  }, [city, isBengaluru, storageKey])
 
-  const issue = civicIssues.find(item => item.id === issueId)
-  const defaultWard = resolveCivicWard(wardIdentity.wards, corporation, wardNumber, savedArea)
-  const ward = wardId === null ? defaultWard : findCivicWardByKey(wardIdentity.wards, wardId)
+  const issue = issues.find(item => item.id === issueId)
+  const defaultWard = isBengaluru ? resolveCivicWard(wardIdentity.wards, corporation, wardNumber, savedArea) : undefined
+  const ward = !isBengaluru ? undefined : wardId === null ? defaultWard : findCivicWardByKey(wardIdentity.wards, wardId)
   const selectedAreaIsSaved = Boolean(ward && savedArea && civicWardKey(ward) === civicWardKey(savedArea))
   const query = wardQuery.trim().toLowerCase()
   const wardMatches = query ? wardIdentity.wards.filter(item =>
     `${item.ward_name} ${item.corporation} ${item.ward_no}`.toLowerCase().includes(query),
   ).slice(0, 8) : []
-  const contact = issue && civicContacts[issue.agency]
-  const serviceLink = issue && officialServiceLinks[issue.id]
+  const contact = issue && (detailsForCity?.contact ?? civicContacts[issue.agency])
+  const serviceLink = isBengaluru && issue && officialServiceLinks[issue.id]
   const now = new Date()
   const dueCount = complaints.filter(item => {
     const reminder = complaintReminderState(item, now)
@@ -172,9 +221,9 @@ export function CivicHelp() {
 
   function updateComplaints(update: (items: SavedComplaint[]) => SavedComplaint[]) {
     try {
-      const items = readComplaints(window.localStorage.getItem(COMPLAINT_STORAGE_KEY))
+      const items = readCivicCityComplaints(city, window.localStorage.getItem(storageKey))
       const next = update(items)
-      window.localStorage.setItem(COMPLAINT_STORAGE_KEY, JSON.stringify(next))
+      window.localStorage.setItem(storageKey, JSON.stringify(next))
       setComplaints(next)
       setSaveError("")
       return true
@@ -202,20 +251,72 @@ export function CivicHelp() {
 
   return (
     <main lang={language} className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold sm:text-4xl">{t("Get help with a civic issue")}</h1>
-        <div role="group" aria-label={t("Language")} className="flex gap-2">
-          <button type="button" lang="en" aria-pressed={language === "en"} className={action + " aria-pressed:bg-paper-muted"} onClick={() => changeLanguage("en")}>English</button>
-          <button type="button" lang="kn" aria-pressed={language === "kn"} className={action + " aria-pressed:bg-paper-muted"} onClick={() => changeLanguage("kn")}>ಕನ್ನಡ</button>
+      <div className="space-y-4">
+        <h1 className="break-words text-3xl font-bold sm:text-4xl">{t("Get help with a civic issue")}</h1>
+        <div className="grid items-end gap-3 sm:grid-cols-[minmax(0,16rem)_1fr]">
+          <CivicCityPicker city={city} t={t} />
+          <div role="group" aria-label={t("Language")} className="flex flex-wrap gap-2">
+            <button type="button" lang="en" aria-pressed={language === "en"} className={action + " aria-pressed:bg-paper-muted"} onClick={() => changeLanguage(false)}>English</button>
+            <button type="button" lang={localLanguage.id} aria-pressed={language === localLanguage.id} className={action + " aria-pressed:bg-paper-muted"} onClick={() => changeLanguage(true)}>{localLanguage.label}</button>
+          </div>
         </div>
+        {detailsForCity && <p className="text-sm text-ink/75">{t(detailsForCity.scope)}</p>}
       </div>
       <div className="flex flex-wrap gap-x-4">
         <a href="#choose-issue" className="inline-flex min-h-11 items-center text-accent underline">{t("Choose an issue")}</a>
+        {isBengaluru && <a href="#my-area" className="inline-flex min-h-11 items-center text-accent underline">{t("My area")}</a>}
         <a href="#my-complaints" className="inline-flex min-h-11 items-center text-accent underline">
-          {t("Go to my complaints")}{dueCount > 0 && (language === "kn" ? ` (${dueCount} ಮತ್ತೆ ವಿಚಾರಿಸಲು)` : ` (${dueCount} to follow up)`)}
+          {t("Go to my complaints")}{dueCount > 0 && (language === "kn" ? ` (${dueCount} ಮತ್ತೆ ವಿಚಾರಿಸಲು)` : ` (${t("{count} to follow up").replace("{count}", String(dueCount))})`)}
         </a>
       </div>
-      <section id="my-area" className={panel} aria-labelledby="my-area-heading">
+      <section className={panel} aria-labelledby="choose-issue">
+        <h2 id="choose-issue" className="text-xl font-semibold">{t("What happened?")}</h2>
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t("Common issues")}>
+          {(isBengaluru ? issues.filter(item => shortcutIssues.some(id => id === item.id)) : issues.slice(0, 3)).map(item =>
+            <button key={item.id} type="button" className={`${action} aria-pressed:border-ink aria-pressed:bg-paper-muted`}
+              aria-pressed={issueId === item.id} onClick={() => chooseIssue(item.id)}>{t(item.label)}</button>
+          )}
+        </div>
+        <label className="block space-y-1">
+          <span>{t("Issue")}</span>
+          <select className={input} value={issueId} onChange={event => {
+            const item = issues.find(candidate => candidate.id === event.target.value)
+            chooseIssue(item?.id ?? "")
+          }}>
+            <option value="">{t("Choose an issue")}</option>
+            {issues.map(item => <option key={item.id} value={item.id}>{t(item.label)}</option>)}
+          </select>
+        </label>
+        {issue && <label className="block space-y-1">
+          <span>{t("Street or nearby landmark (optional)")}</span>
+          <input className={input} value={landmark} maxLength={180} onChange={event => setLandmark(event.target.value)} autoComplete="off" />
+        </label>}
+      </section>
+
+      {issue && contact && (
+        <section className={panel} aria-labelledby="first-contact">
+          <h2 id="first-contact" className="text-xl font-semibold">{t("Suggested first contact")} · {cityName}</h2>
+          <p className="font-semibold">{t(contact.name)}</p>
+          {isBengaluru && <p className="text-sm font-medium">{t("Citywide helpline, not a ward office")}</p>}
+          <p className="text-sm">{t(isBengaluru
+            ? "Ask the helpline to confirm who handles the issue at your location and request a complaint reference."
+            : "Ask the authority to confirm who handles this issue at your location and request a complaint reference.")}</p>
+          {isBengaluru && issue.id === "garbage" && <p className="text-sm">{t("For dry-waste drop-off, ask the municipal helpline which centre serves your area, what it accepts, and when you can visit.")}</p>}
+          <div className="flex flex-wrap gap-2">
+            {contact.phone && <a className={action} onClick={() => trackCivicAction("official_contact_clicked")} href={`tel:${contact.phone}`}>{t("Call")} {contact.phone}</a>}
+            <a className={action} onClick={() => trackCivicAction("official_contact_clicked")} href={contact.fileUrl} target="_blank" rel="noreferrer">
+              {t(detailsForCity?.contact.fileLabel ?? (isBengaluru && issue.agency === "municipal" ? "Find Sahaaya on Google Play" : "Open official complaint form"))}
+            </a>
+            {contact.source !== contact.fileUrl && <a className={action} href={contact.source} target="_blank" rel="noreferrer">{t("View official contact source")}</a>}
+          </div>
+          {serviceLink && <p className="text-sm"><a className="text-accent underline" href={serviceLink.url} target="_blank" rel="noreferrer">{t(serviceLink.label)}</a></p>}
+          <p className="text-sm text-ink/70">{t("Contact source checked")} {contact.checkedOn}.</p>
+          <pre className="whitespace-pre-wrap break-words bg-paper-muted p-3 text-sm">{details}</pre>
+          <button type="button" className={action} onClick={() => void copy(details, "Complaint details copied.")}>{t("Copy complaint details")}</button>
+        </section>
+      )}
+
+      {isBengaluru ? <section id="my-area" className={panel} aria-labelledby="my-area-heading">
         <h2 id="my-area-heading" className="text-xl font-semibold">{t("My area")}</h2>
         <p className="text-sm text-ink/75">{t("Save a Bengaluru ward on this device to return to it next time. A ward link opens the area it names.")}</p>
         {savedArea && <div className="flex flex-wrap items-center gap-x-3">
@@ -255,56 +356,16 @@ export function CivicHelp() {
             </li>)}
           </ul> : <p>{t("No matching wards. You can use a landmark instead.")}</p>)}
         </fieldset>
-      </section>
-      <section className={panel} aria-labelledby="choose-issue">
-        <h2 id="choose-issue" className="text-xl font-semibold">{t("What happened?")} · {t("Bengaluru")}</h2>
-        <div className="flex flex-wrap gap-2" role="group" aria-label={t("Common issues")}>
-          {civicIssues.filter(item => shortcutIssues.some(id => id === item.id)).map(item =>
-            <button key={item.id} type="button" className={`${action} aria-pressed:border-ink aria-pressed:bg-paper-muted`}
-              aria-pressed={issueId === item.id} onClick={() => chooseIssue(item.id)}>{t(item.label)}</button>
-          )}
-        </div>
-        <label className="block space-y-1">
-          <span>{t("Issue")}</span>
-          <select className={input} value={issueId} onChange={event => {
-            const item = civicIssues.find(candidate => candidate.id === event.target.value)
-            chooseIssue(item?.id ?? "")
-          }}>
-            <option value="">{t("Choose an issue")}</option>
-            {civicIssues.map(item => <option key={item.id} value={item.id}>{t(item.label)}</option>)}
-          </select>
-        </label>
-        {issue && <label className="block space-y-1">
-          <span>{t("Street or nearby landmark (optional)")}</span>
-          <input className={input} value={landmark} maxLength={180} onChange={event => setLandmark(event.target.value)} autoComplete="off" />
-        </label>}
-      </section>
-
-      {issue && contact && (
-        <section className={panel} aria-labelledby="first-contact">
-          <h2 id="first-contact" className="text-xl font-semibold">{t("Suggested first contact")} · {t("Bengaluru")}</h2>
-          <p className="font-semibold">{t(contact.name)}</p>
-          <p className="text-sm font-medium">{t("Citywide helpline, not a ward office")}</p>
-          <p className="text-sm">{t("Ask the helpline to confirm who handles the issue at your location and request a complaint reference.")}</p>
-          {issue.id === "garbage" && <p className="text-sm">{t("For dry-waste drop-off, ask the municipal helpline which centre serves your area, what it accepts, and when you can visit.")}</p>}
-          <div className="flex flex-wrap gap-2">
-            <a className={action} onClick={() => trackCivicAction("official_contact_clicked")} href={`tel:${contact.phone}`}>{t("Call")} {contact.phone}</a>
-            <a className={action} onClick={() => trackCivicAction("official_contact_clicked")} href={contact.fileUrl} target="_blank" rel="noreferrer">
-              {issue.agency === "municipal" ? t("Find Sahaaya on Google Play") : t("Open official complaint form")}
-            </a>
-            {contact.source !== contact.fileUrl && <a className={action} href={contact.source} target="_blank" rel="noreferrer">{t("View official contact source")}</a>}
-          </div>
-          {serviceLink && <p className="text-sm"><a className="text-accent underline" href={serviceLink.url} target="_blank" rel="noreferrer">{t(serviceLink.label)}</a></p>}
-          <p className="text-sm text-ink/70">{t("Contact source checked")} {contact.checkedOn}.</p>
-          <pre className="whitespace-pre-wrap break-words bg-paper-muted p-3 text-sm">{details}</pre>
-          <button type="button" className={action} onClick={() => void copy(details, "Complaint details copied.")}>{t("Copy complaint details")}</button>
-        </section>
-      )}
-
+      </section> : detailsForCity && <section id="my-area" className={panel} aria-labelledby="my-area-heading">
+        <h2 id="my-area-heading" className="text-xl font-semibold">{t("Find your area")}</h2>
+        <p className="text-sm text-ink/75">{t(detailsForCity.areaDescription)}</p>
+        {detailsForCity.areaLink && <a className={action} href={detailsForCity.areaLink.url} target="_blank" rel="noreferrer">{t(detailsForCity.areaLink.label)}</a>}
+      </section>}
       <section id="my-complaints" className={panel} aria-labelledby="complaints-heading">
         <h2 id="complaints-heading" className="text-xl font-semibold">{t("My complaints")}</h2>
         <p className="text-sm">{t("File with the authority first, then save its reference here. References and follow-up dates stay in this browser.")}</p>
-        {dueCount > 0 && <p className="text-sm font-semibold">{language === "kn" ? `${dueCount} ದೂರುಗಳ ಬಗ್ಗೆ ಮತ್ತೆ ವಿಚಾರಿಸಿ.` : `${dueCount} ${dueCount === 1 ? "complaint needs" : "complaints need"} follow-up.`}</p>}
+        {dueCount > 0 && <p className="text-sm font-semibold">{language === "kn" ? `${dueCount} ದೂರುಗಳ ಬಗ್ಗೆ ಮತ್ತೆ ವಿಚಾರಿಸಿ.` :
+          t(dueCount === 1 ? "{count} complaint needs follow-up." : "{count} complaints need follow-up.").replace("{count}", String(dueCount))}</p>}
         {storage === "unavailable" && <p role="alert">{t("This browser is blocking access to saved complaints.")}</p>}
         {storage === "invalid" && <p role="alert">{t("Saved complaints could not be read. Their stored data has been preserved.")}</p>}
         <form className="space-y-2" onSubmit={event => {
@@ -330,11 +391,19 @@ export function CivicHelp() {
         {saveError && <p role="alert">{t(saveError)}</p>}
         {complaints.length > 0 && <ul className="divide-y divide-ink/20">
           {complaints.map(item => {
-            const savedIssue = civicIssues.find(candidate => candidate.id === item.issue)!
-            const agency = civicContacts[item.agency]
-            const savedWard = findCivicWardByKey(wardIdentity.wards, item.wardKey ?? null)
+            const savedIssue = issues.find(candidate => candidate.id === item.issue)!
+            const agency = detailsForCity?.contact ?? civicContacts[item.agency]
+            const savedWard = isBengaluru ? findCivicWardByKey(wardIdentity.wards, item.wardKey ?? null) : undefined
             const reminder = complaintReminderState(item, now)
-            const draft = language === "kn" ? [
+            const draft = !isBengaluru ? [
+              `${t("To:")} ${t(agency.name)}`,
+              `${t("Subject:")} ${t("Follow-up on {issue}.").replace("{issue}", t(savedIssue.label))}`,
+              "",
+              `${t("Official reference:")} ${item.reference}`,
+              t("Please tell me the current status, the office handling this complaint, and the next step. If another agency is responsible, please tell me whom to contact."),
+              "",
+              t("Thank you."),
+            ].join("\n") : language === "kn" ? [
               `${t("To:")} ${t(agency.name)}`,
               `${t("Subject:")} ${t(savedIssue.label)} ದೂರಿನ ಬಗ್ಗೆ ವಿಚಾರಣೆ`,
               "",
@@ -348,16 +417,16 @@ export function CivicHelp() {
               <li key={item.id} className="space-y-2 py-4">
                 <h3 className="font-semibold">{t(savedIssue.label)}</h3>
                 <p className="break-all font-mono">{item.reference}</p>
-                <p className="text-sm">{t(agency.name)} · {followUpDateFormats[language].format(new Date(item.savedAt))}</p>
+                <p className="text-sm">{t(agency.name)} · {dateFormat.format(new Date(item.savedAt))}</p>
                 {savedWard && <p className="text-sm">{t("Ward:")} {savedWard.ward_name} ({savedWard.corporation} {savedWard.ward_no})</p>}
                 <p className="text-sm">{item.resolved ? t("Resolved") : t("Open")} · {t("Updated by you")}</p>
-                {reminder && item.followUpOn && <p className="text-sm font-semibold">{t(reminderLabels[reminder])} · <time dateTime={item.followUpOn}>{followUpDateFormats[language].format(new Date(item.followUpOn))}</time></p>}
+                {reminder && item.followUpOn && <p className="text-sm font-semibold">{t(reminderLabels[reminder])} · <time dateTime={item.followUpOn}>{dateFormat.format(new Date(item.followUpOn))}</time></p>}
                 <div className="flex flex-wrap gap-2">
                   <button type="button" className={action} onClick={() => void copy(item.reference, "Complaint reference copied.")}>{t("Copy reference")}</button>
                   <a className={action} onClick={() => trackCivicAction("official_contact_clicked")} href={agency.statusUrl} target="_blank" rel="noreferrer">
-                    {item.agency === "municipal" ? t("Find Sahaaya to track your complaint") : t("Check official status")}
+                    {t(detailsForCity?.contact.statusLabel ?? (isBengaluru && item.agency === "municipal" ? "Find Sahaaya to track your complaint" : "Check official status"))}
                   </a>
-                  <a className={action} onClick={() => trackCivicAction("official_contact_clicked")} href={`tel:${agency.phone}`}>{t("Follow up: call")} {agency.phone}</a>
+                  {agency.phone && <a className={action} onClick={() => trackCivicAction("official_contact_clicked")} href={`tel:${agency.phone}`}>{t("Follow up: call")} {agency.phone}</a>}
                   <button type="button" className={action} onClick={() => {
                     if (updateComplaints(items => items.map(saved => saved.id === item.id ? { ...saved, resolved: !saved.resolved } : saved))) {
                       setStatus("Complaint status updated.")
@@ -383,13 +452,15 @@ export function CivicHelp() {
                 </form>}
                 {!item.resolved && (
                   <details className="border border-ink/20 px-3">
-                    <summary className="cursor-pointer py-3 text-sm font-semibold">{t("Follow-up message and escalation")}</summary>
+                    <summary className="cursor-pointer py-3 text-sm font-semibold">{t(isBengaluru ? "Follow-up message and escalation" : "Follow-up message")}</summary>
                     <div className="space-y-3 pb-3 text-sm">
                       <pre className="whitespace-pre-wrap break-words bg-paper-muted p-3 text-sm">{draft}</pre>
                       <button type="button" className={action} onClick={() => void copy(draft, "Follow-up message copied.")}>{t("Copy follow-up message")}</button>
-                      <p>{t("If the original agency hasn’t resolved the issue after you follow up, you can raise a separate grievance with the relevant department. The state portal gives its own reference; it does not check the status of the number saved here.")}</p>
-                      <a className="text-accent underline" onClick={() => trackCivicAction("official_contact_clicked")} href={karnatakaGrievances.url} target="_blank" rel="noreferrer">{t("Open the Karnataka public grievance portal")}<span className="sr-only">{t(" (opens in a new tab)")}</span></a>
-                      <p className="text-ink/70">{t("Portal checked")} {karnatakaGrievances.checkedOn}. Merailaka does not send this message or your reference.</p>
+                      {isBengaluru && <>
+                        <p>{t("If the original agency hasn’t resolved the issue after you follow up, you can raise a separate grievance with the relevant department. The state portal gives its own reference; it does not check the status of the number saved here.")}</p>
+                        <a className="text-accent underline" onClick={() => trackCivicAction("official_contact_clicked")} href={karnatakaGrievances.url} target="_blank" rel="noreferrer">{t("Open the Karnataka public grievance portal")}<span className="sr-only">{t(" (opens in a new tab)")}</span></a>
+                        <p className="text-ink/70">{t("Portal checked")} {karnatakaGrievances.checkedOn}. Merailaka does not send this message or your reference.</p>
+                      </>}
                     </div>
                   </details>
                 )}
@@ -399,7 +470,7 @@ export function CivicHelp() {
         </ul>}
       </section>
       <p role="status" className="sticky bottom-2 w-fit max-w-full bg-paper px-2 text-sm">{t(status)}</p>
-      <p className="text-sm text-ink/75">{t("Looking for a ward office, a bus stop, or a public work record?")} <Link className="text-accent underline" href="/bengaluru/local-guide">{t("Open the Bengaluru local guide")}</Link>.</p>
+      {isBengaluru && <p className="text-sm text-ink/75">{t("Looking for a ward office, a bus stop, or a public work record?")} <Link className="text-accent underline" href="/bengaluru/local-guide">{t("Open the Bengaluru local guide")}</Link>.</p>}
     </main>
   )
 }

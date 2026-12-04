@@ -39,6 +39,8 @@ export const indoreCivicCity = {
       [statusLabel]: "Indore 311 ऐप में शिकायत की स्थिति देखें",
       "Get help with a civic issue": "स्थानीय समस्या के लिए मदद लें",
       "City": "शहर",
+      "Go": "खोलें",
+      "Open selected city": "चुना हुआ शहर खोलें",
       "Cities covered": "सेवा वाले शहर",
       "Language": "भाषा",
       "Choose an issue": "समस्या चुनें",

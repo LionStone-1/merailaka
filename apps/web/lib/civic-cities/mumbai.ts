@@ -27,6 +27,8 @@ export const mumbaiCivicCity = {
     messages: {
       "Get help with a civic issue": "नागरी समस्येसाठी मदत मिळवा",
       "City": "शहर",
+      "Go": "उघडा",
+      "Open selected city": "निवडलेले शहर उघडा",
       "Cities covered": "सेवा उपलब्ध असलेली शहरे",
       "Language": "भाषा",
       "Mumbai": "मुंबई",
@@ -75,6 +77,9 @@ export const mumbaiCivicCity = {
       "Mark open": "तक्रार प्रलंबित म्हणून नोंदवा",
       "Mark resolved": "तक्रार निकाली म्हणून नोंदवा",
       "Complaint status updated.": "तक्रारीची स्थिती अद्ययावत झाली.",
+      "Open": "प्रलंबित",
+      "Resolved": "निकाली",
+      "Updated by you": "तुम्ही अद्ययावत केले",
       "Delete": "हटवा",
       "Saved reference deleted.": "जतन केलेला तक्रार क्रमांक हटवला.",
       "{count} to follow up": "{count} तक्रारींचा पाठपुरावा",

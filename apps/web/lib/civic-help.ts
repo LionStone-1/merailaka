@@ -142,14 +142,17 @@ export function complaintReminderState(item: SavedComplaint, now = new Date()) {
   return item.followUpOn === today ? "due" : "upcoming"
 }
 
-export function readComplaints(value: string | null): SavedComplaint[] {
+export function readComplaints(
+  value: string | null,
+  issues: readonly { id: CivicIssueId; agency: CivicAgency }[] = civicIssues,
+): SavedComplaint[] {
   if (value === null) return []
   const items: unknown = JSON.parse(value)
   if (!Array.isArray(items)) throw new Error("Invalid saved complaints")
   return items.map(item => {
     if (
       !item || typeof item.id !== "string" ||
-      !civicIssues.some(issue => issue.id === item.issue && issue.agency === item.agency) ||
+      !issues.some(issue => issue.id === item.issue && issue.agency === item.agency) ||
       (item.wardKey !== undefined && (typeof item.wardKey !== "string" || !wardKeyPattern.test(item.wardKey))) ||
       (item.followUpOn !== undefined && (typeof item.followUpOn !== "string" || !isFollowUpDate(item.followUpOn))) ||
       typeof item.reference !== "string" || !item.reference.trim() ||

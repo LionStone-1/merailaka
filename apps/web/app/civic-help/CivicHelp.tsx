@@ -1,18 +1,19 @@
 "use client"
 
-import Link from "next/link"
 import { useEffect, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { BackLink, PageHeader } from "@/components/shared/PageHeader"
-import { civicCityOptions, resolveCivicCity } from "@/lib/civic-help"
+import { civicCityOptions } from "@/lib/civic-help"
+import { resolveCivicHelpCity } from "@/lib/civic-cities"
+import { CivicCityPicker } from "./CivicCityPicker"
 import { delhiAreas, delhiContacts, delhiFollowUpDraft, delhiIssues, pwdRoadInventoryUrl, readDelhiComplaints, resolveDelhiComplaintAgency, type DelhiAssetOwner, type DelhiIssueId, type DelhiJurisdiction, type DelhiSavedComplaint } from "@/lib/delhi-civic"
-import { CivicHelp as BengaluruCivicHelp } from "./BengaluruCivicHelp"
+import { LocalCivicHelp } from "./LocalCivicHelp"
 
 const input = "min-h-11 w-full rounded-none border border-ink/30 bg-paper px-3 py-2 text-ink"
 const action = "inline-flex min-h-11 items-center border border-ink/40 bg-paper px-3 py-2 text-sm font-semibold hover:bg-paper-muted"
 const panel = "space-y-4 border border-ink/20 bg-paper p-4 sm:p-6"
 export function CivicHelpHeader() {
-  const isDelhi = resolveCivicCity(useSearchParams().get("city")) === "delhi"
+  const isDelhi = resolveCivicHelpCity(useSearchParams().get("city")) === "delhi"
   const mapLabel = isDelhi ? "Delhi map" : "Bengaluru map"
   return (
     <PageHeader surface={isDelhi ? "delhi" : "city"} activeSurface={null} context="Civic Help"
@@ -21,17 +22,9 @@ export function CivicHelpHeader() {
 }
 
 export function CivicHelp() {
-  const city = resolveCivicCity(useSearchParams().get("city"))
+  const city = resolveCivicHelpCity(useSearchParams().get("city"))
 
-  return (
-    <>
-      <nav aria-label="Civic Help cities" className="mx-auto flex max-w-4xl flex-wrap gap-2 px-4 pt-4 sm:px-6">
-        <Link href="/civic-help" className={action + " aria-[current=page]:underline"} aria-current={city === "bengaluru" ? "page" : undefined}>Bengaluru</Link>
-        <Link href="/civic-help?city=delhi" className={action + " aria-[current=page]:underline"} aria-current={city === "delhi" ? "page" : undefined}>{civicCityOptions("delhi").label}</Link>
-      </nav>
-      {city === "delhi" ? <DelhiCivicHelp /> : <BengaluruCivicHelp />}
-    </>
-  )
+  return city === "delhi" ? <DelhiCivicHelp /> : <LocalCivicHelp key={city} city={city} />
 }
 
 function DelhiCivicHelp() {
@@ -124,28 +117,7 @@ function DelhiCivicHelp() {
   return (
     <main className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6">
       <h1 className="text-3xl font-bold sm:text-4xl">Get help with a civic issue</h1>
-      {wardLookupUrl && (
-        <section className={panel} aria-labelledby="delhi-coverage">
-          <h2 id="delhi-coverage" className="text-xl font-semibold">Which authority serves the area?</h2>
-          <p id="delhi-area-note">Choose the municipal body only if you know it. A Lok Sabha constituency does not establish municipal jurisdiction or who maintains a road, light or pipe.</p>
-          <fieldset aria-describedby="delhi-area-note">
-            <legend className="sr-only">Delhi municipal area</legend>
-            {delhiAreas.map(option => <label key={option.id} className="flex min-h-12 w-fit items-center gap-2">
-              <input type="radio" name="delhi-area" checked={area === option.id} onChange={() => {
-                setArea(option.id)
-                setOwner("unknown")
-                clearDelhiDraft()
-              }} />
-              {option.label}
-            </label>)}
-          </fieldset>
-          <div className="flex flex-wrap gap-2">
-            <a className={action} href={wardLookupUrl} target="_blank" rel="noreferrer">Check MCD wards and zones</a>
-            <a className={action} href={delhiContacts.ndmc.source} target="_blank" rel="noreferrer">Ask NDMC about coverage</a>
-            <a className={action} href={delhiContacts.cantonment.source} target="_blank" rel="noreferrer">Check with Delhi Cantonment</a>
-          </div>
-        </section>
-      )}
+      <div className="max-w-xs"><CivicCityPicker city="delhi" /></div>
       <a href="#my-complaints" className="inline-flex min-h-11 items-center text-accent underline">Go to my complaints</a>
       <section className={panel} aria-labelledby="choose-issue">
         <h2 id="choose-issue" className="text-xl font-semibold">What happened?</h2>
@@ -161,6 +133,31 @@ function DelhiCivicHelp() {
             {delhiIssues.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
           </select>
         </label>
+        {issue && !isWater && wardLookupUrl && (
+          <div className="space-y-2 border-t border-ink/20 pt-2" aria-labelledby="delhi-coverage">
+            <h3 id="delhi-coverage" className="font-semibold">Which authority serves the area?</h3>
+            <p id="delhi-area-note">Choose the municipal body only if you know it. A Lok Sabha constituency does not establish municipal jurisdiction or who maintains a road, light or pipe.</p>
+            <fieldset aria-describedby="delhi-area-note">
+              <legend className="sr-only">Delhi municipal area</legend>
+              {delhiAreas.map(option => <label key={option.id} className="flex min-h-12 w-fit items-center gap-2">
+                <input type="radio" name="delhi-area" checked={area === option.id} onChange={() => {
+                  setArea(option.id)
+                  setOwner("unknown")
+                  clearDelhiDraft()
+                }} />
+                {option.label}
+              </label>)}
+            </fieldset>
+            <details>
+              <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">Help finding the municipal area</summary>
+              <div className="flex flex-wrap gap-2">
+                <a className={action} href={wardLookupUrl} target="_blank" rel="noreferrer">Check MCD wards and zones</a>
+                <a className={action} href={delhiContacts.ndmc.source} target="_blank" rel="noreferrer">Ask NDMC about coverage</a>
+                <a className={action} href={delhiContacts.cantonment.source} target="_blank" rel="noreferrer">Check with Delhi Cantonment</a>
+              </div>
+            </details>
+          </div>
+        )}
         {(isRoadOrLight || isWater) && <fieldset className="min-w-0 border-t border-ink/20 pt-2" aria-describedby="delhi-owner-note">
           <legend className="pr-2 font-semibold">Who maintains it?</legend>
           <p id="delhi-owner-note" className="text-sm">Choose only if you know who maintains this asset. Being in a municipal area does not mean that its municipal body maintains every asset there.</p>
@@ -173,7 +170,7 @@ function DelhiCivicHelp() {
           </label>)}
         </fieldset>}
         {issue && !contact && <div className="space-y-2 text-sm">
-          <p role="status">No agency suggested. {issueId === "garbage" ? "Confirm the municipal area above." : "Confirm who maintains the asset before filing."}</p>
+          <p role="status">No agency suggested. {issueId === "garbage" ? "Choose the municipal area to find the official channel." : "Confirm who maintains the asset before filing."}</p>
           {isRoadOrLight && <a className="inline-flex min-h-11 items-center text-accent underline" href={pwdRoadInventoryUrl} target="_blank" rel="noreferrer">Check the PWD road inventory</a>}
           {isWater && <a className="inline-flex min-h-11 items-center text-accent underline" href={delhiContacts.djb.source} target="_blank" rel="noreferrer">Check Delhi Jal Board’s water and sewer guidance</a>}
         </div>}

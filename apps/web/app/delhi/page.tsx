@@ -21,14 +21,17 @@ export default async function DelhiPage() {
   return (
     <div className="fixed inset-0 overflow-y-auto bg-paper-canvas text-ink">
       <main>
-        <div className="border-b border-ink/20 bg-paper">
-          <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
-            <Link href="/civic-help?city=delhi" className="inline-flex min-h-11 shrink-0 items-center bg-ink px-4 py-2 text-sm font-semibold text-paper hover:bg-ink/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-              Get civic help
+        <section id="delhi-civic-services" aria-labelledby="delhi-civic-help" className="border-b border-ink/20 bg-paper">
+          <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
+            <div>
+              <h1 id="delhi-civic-help" className="text-2xl font-bold">File a civic complaint in Delhi</h1>
+              <p className="mt-1 text-sm text-ink/75">Choose an issue and find the official channel. Keep your reference for follow-up.</p>
+            </div>
+            <Link href="/civic-help?city=delhi#choose-issue" className="inline-flex min-h-11 items-center bg-ink px-4 py-2 text-sm font-semibold text-paper hover:bg-ink/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              Start a complaint
             </Link>
-            <p className="text-sm text-ink/75">Find the official channel for a civic issue or follow up on a complaint.</p>
           </div>
-        </div>
+        </section>
         <DelhiScope>
         <section aria-labelledby="delhi-map-title" className="relative isolate h-dvh min-h-[34rem] bg-paper-muted">
           <div className="pointer-events-none absolute inset-x-3.5 top-3.5 z-[1010]">
@@ -46,23 +49,13 @@ export default async function DelhiPage() {
 }
 
 function DelhiAll() {
-  const { wardLookupUrl, wardMapUrl, wardViewerUrl } = civicCityOptions("delhi")
+  const { wardMapUrl, wardViewerUrl } = civicCityOptions("delhi")
   return (
     <>
           <DelhiToday />
           <Suspense fallback={<p role="status" className="text-sm">Checking Delhi central projects…</p>}>
             <DelhiProjects />
           </Suspense>
-          <section id="delhi-civic-services" aria-labelledby="delhi-civic-help" className="space-y-4 border border-ink/20 bg-paper p-4 sm:p-6">
-            <h2 id="delhi-civic-help" className="text-2xl font-semibold">Get help with a civic complaint</h2>
-            <p>Find official channels for MCD, NDMC and Delhi Cantonment, or for PWD and Delhi Jal Board if you know they maintain the asset. Save an official reference on this device for follow-up.</p>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/civic-help?city=delhi" className="inline-flex min-h-11 items-center bg-ink px-4 py-2 text-sm font-semibold text-paper hover:bg-ink/85">
-                Get civic help
-              </Link>
-              {wardLookupUrl && <a href={wardLookupUrl} className="inline-flex min-h-11 items-center border border-ink/40 px-4 py-2 text-sm font-semibold hover:bg-paper-muted">Find your MCD ward or zone</a>}
-            </div>
-          </section>
           <section aria-labelledby="other-areas" className="space-y-3">
             <h2 id="other-areas" className="text-xl font-semibold">Other authorities</h2>
             <p>Not sure who owns the service or road? Check the responsible agency before filing. Your Lok Sabha constituency doesn’t tell you who handles your complaint.</p>

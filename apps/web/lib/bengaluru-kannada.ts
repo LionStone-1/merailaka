@@ -176,4 +176,8 @@ export const kannada: Readonly<Record<string, string>> = {
   "Bangalore Water Supply and Sewerage Board (BWSSB)": "ಬೆಂಗಳೂರು ಜಲಮಂಡಳಿ (BWSSB)",
   "Bangalore Electricity Supply Company (BESCOM)": "ಬೆಂಗಳೂರು ವಿದ್ಯುತ್ ಸರಬರಾಜು ಕಂಪನಿ (ಬೆಸ್ಕಾಂ)",
   "Language": "ಭಾಷೆ",
+  "Open selected city": "ಆಯ್ದ ನಗರವನ್ನು ತೆರೆಯಿರಿ",
+  "Go": "ಹೋಗಿ",
+  "City": "ನಗರ",
+  "Civic help": "ನಾಗರಿಕ ನೆರವು",
 }

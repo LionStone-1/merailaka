@@ -93,7 +93,7 @@ async function AreaPlaces({ code }: { code: DelhiAreaCode }) {
 export function DelhiAreaDetails() {
   const panels = Object.fromEntries(DELHI_AREA_CODES.map(code => [code, (
     <article key={code} className="space-y-5" data-delhi-area={code}>
-      <p className="text-sm text-ink/75">Lok Sabha area, not a municipal ward. Citywide alerts, central projects, and the civic complaint guide are under All Delhi.</p>
+      <p className="text-sm text-ink/75">Lok Sabha area, not a municipal ward. Citywide alerts and central projects are under All Delhi.</p>
       <section className="space-y-2">
         <h3 className="text-lg font-semibold">Assembly constituencies in this area</h3>
         <ul className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm sm:grid-cols-3">

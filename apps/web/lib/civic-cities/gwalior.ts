@@ -9,6 +9,8 @@ const messages = {
   [areaDescription]: "अपना पता और पास की कोई पहचान वाली जगह याद रखें। नगर निगम के शिकायत फ़ॉर्म में वार्ड भरने की जगह है।",
   "Get help with a civic issue": "स्थानीय समस्या के लिए मदद पाएं",
   City: "शहर",
+  Go: "खोलें",
+  "Open selected city": "चुना हुआ शहर खोलें",
   "Cities covered": "शामिल शहर",
   Language: "भाषा",
   "My area": "मेरा इलाका",

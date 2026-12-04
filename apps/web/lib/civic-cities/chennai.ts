@@ -33,6 +33,8 @@ export const chennaiCivicCity = {
       [contactName]: "பெருநகர சென்னை மாநகராட்சி (GCC)",
       "Get help with a civic issue": "உள்ளூர்ப் பிரச்சினைக்கு உதவி பெறுங்கள்",
       "City": "நகரம்",
+      "Go": "திற",
+      "Open selected city": "தேர்ந்தெடுத்த நகரத்தைத் திற",
       "Cities covered": "சேவை கிடைக்கும் நகரங்கள்",
       "Language": "மொழி",
       "Choose an issue": "பிரச்சினையைத் தேர்ந்தெடுங்கள்",

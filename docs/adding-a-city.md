@@ -1,5 +1,11 @@
 # Adding a City to Merailaka
 
+## Civic Help
+
+Add your city's verified municipal coverage, supported issues, official complaint and status links, and local-language copy under `apps/web/lib/civic-cities/`. Register it in `apps/web/lib/civic-cities.ts`. Include an official area lookup or helpline where available. Label app links so residents know where filing or tracking takes place.
+
+## City map
+
 You don't need to write code to add a city. You need:
 1. Ward/zone boundary GeoJSON
 2. A config file describing the city's agencies and jurisdiction
