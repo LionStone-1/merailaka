@@ -2,6 +2,8 @@ import { SITE_URL } from "@/lib/site-url"
 import type { Metadata } from "next"
 import { Suspense } from "react"
 import { headers } from "next/headers"
+import { redirect } from "next/navigation"
+import { cityMapPaths, isStreetMapCity } from "@/lib/city-map-pages"
 import HomePage from "@/components/HomePage"
 
 type Props = { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }
@@ -129,7 +131,9 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   return {}
 }
 
-export default async function Page() {
+export default async function Page({ searchParams }: Props) {
+  const { city } = await searchParams
+  if (typeof city === "string" && (city === "delhi" || isStreetMapCity(city))) redirect(cityMapPaths[city])
   // The surface switcher needs to know which host served this page: on
   // bengaluru.merailaka.vercel.app the link to the national layer is an absolute URL back
   // to the root domain. This route is already dynamic (generateMetadata reads

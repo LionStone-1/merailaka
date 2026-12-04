@@ -8,6 +8,8 @@ Registered cities appear in the Civic Help city directory. The **Check Civic Hel
 
 ## City map
 
+For a street map and Civic Help entry, follow the [shared city map rollout](superpowers/plans/2026-12-04-city-map-rollout.md). The steps below cover adding a map with municipal ward or zone data.
+
 You don't need to write code to add a city. You need:
 1. Ward/zone boundary GeoJSON
 2. A config file describing the city's agencies and jurisdiction

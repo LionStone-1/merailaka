@@ -6,6 +6,7 @@ import { CivicCityPicker } from "./CivicCityPicker"
 import { trackCivicAction } from "@/lib/civic-metrics"
 import Link from "next/link"
 import { useBengaluruLanguage } from "@/lib/use-bengaluru-language"
+import { useCityLanguage } from "@/lib/use-city-language"
 import wardIdentity from "@/lib/gba-ward-identity.json"
 import { bengaluru } from "@/lib/cities/bengaluru"
 import { currentWardFeatureAt, currentWardMeta } from "@/lib/current-ward"
@@ -39,8 +40,7 @@ export function LocalCivicHelp({ city }: { city: LocalCivicCity }) {
   const detailsForCity = civicCityDetails(city)
   const locale = detailsForCity?.locale
   const bengaluruLanguage = useBengaluruLanguage(isBengaluru)
-  const [useLocalLanguage, setUseLocalLanguage] = useState(false)
-  const languageKey = `merailaka.civic-help-language.${city}`
+  const { useLocalLanguage, changeLocalLanguage } = useCityLanguage(city, locale?.id)
   const language = locale ? (useLocalLanguage ? locale.id : "en") : bengaluruLanguage.language
   const localLanguage = locale ?? { id: "kn", label: "ಕನ್ನಡ" }
   const t = (message: string) => locale
@@ -51,37 +51,9 @@ export function LocalCivicHelp({ city }: { city: LocalCivicCity }) {
   const storageKey = civicCityStorageKey(city)
   const cityName = t(civicCityNames[city])
 
-  useEffect(() => {
-    if (!locale) return
-    function syncLanguage() {
-      try {
-        setUseLocalLanguage(window.localStorage.getItem(languageKey) === locale?.id)
-      } catch {
-        // The language can still be selected for this visit.
-      }
-    }
-    const frame = requestAnimationFrame(syncLanguage)
-    function onStorage(event: StorageEvent) {
-      if (event.key === languageKey || event.key === null) syncLanguage()
-    }
-    window.addEventListener("storage", onStorage)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener("storage", onStorage)
-    }
-  }, [languageKey, locale])
-
   function changeLanguage(useLocal: boolean) {
-    if (!locale) {
-      bengaluruLanguage.changeLanguage(useLocal ? "kn" : "en")
-      return
-    }
-    setUseLocalLanguage(useLocal)
-    try {
-      window.localStorage.setItem(languageKey, useLocal ? locale.id : "en")
-    } catch {
-      // The language still applies for this visit.
-    }
+    if (locale) changeLocalLanguage(useLocal)
+    else bengaluruLanguage.changeLanguage(useLocal ? "kn" : "en")
   }
   const [issueId, setIssueId] = useState<CivicIssueId | "">("")
   function chooseIssue(id: CivicIssueId | "") {

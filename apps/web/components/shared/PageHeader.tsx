@@ -2,6 +2,8 @@ import Link from "next/link"
 import type { MouseEventHandler, ReactNode } from "react"
 import { indiaHref, type SurfaceId } from "@/lib/host-routing"
 import { SurfaceSwitcher } from "./SurfaceSwitcher"
+import { BrandMark } from "./BrandMark"
+import { cityMapPaths, type StreetMapCity } from "@/lib/city-map-pages"
 
 /**
  * PageHeader — the one header every Mera Elaka page wears.
@@ -13,12 +15,10 @@ import { SurfaceSwitcher } from "./SurfaceSwitcher"
  * re-learn where the way back and the surface switcher were. Now every page has
  * the same pieces in the same order:
  *
- *   [back] Mera Elaka <surface> [India | Bengaluru]  ·······  [section nav] [actions]
+ *   [back] Mera Elaka  [Maps ▾]  ·······  [section nav] [actions]
  *
- * - The wordmark links to the surface's home and names the surface beside it
- *   ("India", "Bengaluru") from sm up. On a phone the switcher's filled
- *   segment already says which surface this is, and the row needs the room.
- * - SurfaceSwitcher marks the current surface as text, never a link.
+ * - The wordmark links to the surface's home.
+ * - SurfaceSwitcher lists map destinations in one disclosure and marks the current choice.
  * - The section nav is optional: only a surface with sections of its own
  *   (India: the map and the project tracker) passes one. On a phone it takes
  *   its own row.
@@ -103,6 +103,7 @@ export function PageHeader({
   host = "",
   variant = "page",
   context,
+  mapCity,
   nav,
   back,
   actions,
@@ -116,6 +117,7 @@ export function PageHeader({
   variant?: "page" | "overlay"
   /** Overrides the surface name beside the wordmark (e.g. another city). */
   context?: string
+  mapCity?: StreetMapCity
   nav?: SectionNav
   /** A BackLink (or BackToMap), leading the row. */
   back?: ReactNode
@@ -130,17 +132,17 @@ export function PageHeader({
     <>
       {back}
       <Link
-        href={home.href()}
+        href={mapCity ? cityMapPaths[mapCity] : home.href()}
         className={`inline-flex min-h-11 shrink-0 items-center gap-2 border-b-2 border-ink bg-paper px-3 leading-none
           ${overlay ? "pointer-events-auto" : ""} ${FOCUS_INSET}`}
       >
+        <BrandMark />
         <span className="text-[17px] font-bold leading-none tracking-[-0.02em] text-ink">
           Mera Elaka
         </span>
-        <span className="hidden text-sm font-normal text-ink/70 sm:inline">{context ?? home.label}</span>
       </Link>
 
-      <SurfaceSwitcher current={activeSurface} host={host} variant={overlay ? "overlay" : "inline"} />
+      <SurfaceSwitcher current={activeSurface} mapCity={mapCity} context={context} host={host} variant={overlay ? "overlay" : "inline"} />
 
       {nav && (
         <nav

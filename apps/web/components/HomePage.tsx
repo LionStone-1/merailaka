@@ -10,7 +10,6 @@ import type { PinResult } from "@/lib/types"
 import { fetchWardByNumber, pinLookup } from "@/lib/api"
 import WardCard from "@/components/WardCard"
 import { CityPulse } from "@/components/CityPulse"
-import { CitySwitcher } from "@/components/CitySwitcher"
 import { OLD_WARD_NUMBERS_LABEL, WardFinder, coveringCurrentWards, type CoveringWard } from "@/components/WardFinder"
 import ReportSheet from "@/components/shared/ReportSheet"
 import { MapLayerPicker, type PickerLegend } from "@/components/shared/MapLayerPicker"
@@ -45,7 +44,7 @@ function OutOfBoundsCard({ onClose }: { onClose: () => void }) {
           <div>
             <p className="text-ink font-semibold text-base">Not in Bengaluru?</p>
             <p className="text-ink/60 text-sm mt-1">
-              Mera Elaka only covers Bengaluru right now.
+              This map shows Bengaluru wards.
             </p>
           </div>
           <button
@@ -57,11 +56,9 @@ function OutOfBoundsCard({ onClose }: { onClose: () => void }) {
           </button>
         </div>
 
-        <p className="text-ink/75 text-sm leading-relaxed">
-          We want to expand to every Indian city. If you want Mera Elaka in your city,
-          open a request on GitHub -- others can vote on it and it helps us
-          prioritise where to go next.
-        </p>
+        <Link href="/civic-help/cities" className="inline-flex min-h-11 w-fit items-center font-semibold text-accent underline">
+          Browse city maps and Civic Help
+        </Link>
 
         <a
           href={CITY_REQUEST_URL}
@@ -917,9 +914,6 @@ export default function HomePage({ host = "" }: { host?: string }) {
               context={t(activeCity.name)}
               actions={
                 <>
-                  <div className="hidden sm:block">
-                    <CitySwitcher activeCityId={activeCity.id} />
-                  </div>
                   {isBengaluru && (
                     <>
                       <Link href="/civic-help" lang={language} aria-label={t("Get help with a civic issue")}

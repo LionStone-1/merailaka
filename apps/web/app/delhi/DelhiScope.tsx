@@ -3,9 +3,14 @@
 import { createContext, useContext, useEffect, useRef, useState, useTransition, type Dispatch, type ReactNode, type SetStateAction } from "react"
 import { useRouter } from "next/navigation"
 import { DELHI_REFRESH_MS, shouldCheckDelhiUpdates, type DelhiAreaCode } from "@/lib/delhi-explorer"
+import { useCityLanguage } from "@/lib/use-city-language"
+import { delhiHindi } from "@/lib/delhi-hindi"
 
 type Selected = { code: DelhiAreaCode; name: string; hindi?: string } | null
-const Scope = createContext<{ selected: Selected; setSelected: Dispatch<SetStateAction<Selected>> } | null>(null)
+const Scope = createContext<{
+  selected: Selected; setSelected: Dispatch<SetStateAction<Selected>>;
+  hindi: boolean; changeLanguage: (hindi: boolean) => void; t: (text: string) => string
+} | null>(null)
 
 export function useDelhiScope() {
   const scope = useContext(Scope)
@@ -15,7 +20,9 @@ export function useDelhiScope() {
 
 export function DelhiScope({ children }: { children: ReactNode }) {
   const [selected, setSelected] = useState<Selected>(null)
-  return <Scope.Provider value={{ selected, setSelected }}>{children}</Scope.Provider>
+  const { useLocalLanguage: hindi, changeLocalLanguage: changeLanguage } = useCityLanguage("delhi", "hi")
+  const t = (text: string) => hindi ? delhiHindi[text] ?? text : text
+  return <Scope.Provider value={{ selected, setSelected, hindi, changeLanguage, t }}>{children}</Scope.Provider>
 }
 
 function DelhiRefresh() {

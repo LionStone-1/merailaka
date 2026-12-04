@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og"
 import { INK, PAPER } from "@/lib/design-tokens"
+import { BrandMark } from "@/components/shared/BrandMark"
 
 export const alt = "Mera Elaka - Bengaluru Civic Accountability"
 export const size = { width: 1200, height: 630 }
@@ -25,6 +26,7 @@ export default function Image() {
       >
         {/* Wordmark */}
         <div style={{ display: "flex", alignItems: "center", alignSelf: "flex-start", gap: "2px", borderBottom: `2px solid ${INK}`, paddingBottom: "4px" }}>
+          <BrandMark size={38} />
           <span style={{ color: INK, fontSize: "32px", fontWeight: 900, letterSpacing: "-1px" }}>Mera Elaka</span>
         </div>
 

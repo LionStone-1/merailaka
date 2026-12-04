@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { BackLink, PageHeader } from "@/components/shared/PageHeader"
 import { civicCityHref, civicCityNames, type CivicHelpCity } from "@/lib/civic-cities"
+import { cityMapPaths } from "@/lib/city-map-pages"
 
 export const metadata: Metadata = {
   title: "Civic Help by city | Mera Elaka",
@@ -19,11 +20,14 @@ export default function CivicHelpCitiesPage() {
         <p>Choose the city where the issue happened to find its official complaint channels.</p>
         <ul className="grid gap-2 sm:grid-cols-2">
           {cities.map(city => (
-            <li key={city}>
-              <Link href={civicCityHref(city)} prefetch={false}
-                className="flex min-h-11 items-center border border-ink/30 bg-paper px-4 py-3 font-semibold hover:bg-paper-muted">
-                {civicCityNames[city]}
-              </Link>
+            <li key={city} className="border border-ink/30 bg-paper px-4 py-3">
+              <p className="font-semibold">{civicCityNames[city]}</p>
+              <div className="flex flex-wrap gap-x-4">
+                <Link href={cityMapPaths[city]} prefetch={false} aria-label={`${civicCityNames[city]} map`}
+                  className="inline-flex min-h-11 items-center text-sm text-accent underline">Map</Link>
+                <Link href={civicCityHref(city)} prefetch={false} aria-label={`${civicCityNames[city]} Civic Help`}
+                  className="inline-flex min-h-11 items-center text-sm text-accent underline">Civic Help</Link>
+              </div>
             </li>
           ))}
         </ul>
