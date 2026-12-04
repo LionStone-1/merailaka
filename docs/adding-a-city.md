@@ -4,6 +4,8 @@
 
 Add your city's verified municipal coverage, supported issues, official complaint and status links, and local-language copy under `apps/web/lib/civic-cities/`. Register it in `apps/web/lib/civic-cities.ts`. Include an official area lookup or helpline where available. Label app links so residents know where filing or tracking takes place.
 
+Registered cities appear in the Civic Help city directory. The **Check Civic Help sources** workflow fetches official complaint, status, and area links daily. Its report records the last reachable date and, where supported, the last time the published phone appeared in the source. Review unreachable pages and phone exceptions before editing routes or changing their verification dates.
+
 ## City map
 
 You don't need to write code to add a city. You need:

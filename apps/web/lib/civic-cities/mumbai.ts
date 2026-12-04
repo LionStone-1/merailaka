@@ -29,6 +29,7 @@ export const mumbaiCivicCity = {
       "City": "शहर",
       "Go": "उघडा",
       "Open selected city": "निवडलेले शहर उघडा",
+      "Browse Civic Help cities": "नागरी मदत उपलब्ध असलेली शहरे",
       "Cities covered": "सेवा उपलब्ध असलेली शहरे",
       "Language": "भाषा",
       "Mumbai": "मुंबई",

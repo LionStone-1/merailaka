@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
+import Link from "next/link"
 import { civicCityHref, civicCityNames, resolveCivicHelpCity, type CivicHelpCity } from "@/lib/civic-cities"
 
 export function CivicCityPicker({ city, t = message => message }: { city: CivicHelpCity; t?: (message: string) => string }) {
@@ -22,6 +23,9 @@ export function CivicCityPicker({ city, t = message => message }: { city: CivicH
       </label>
       <button className="min-h-11 border border-ink/40 bg-paper px-3 py-2 text-sm font-semibold hover:bg-paper-muted disabled:opacity-50"
         disabled={selected === city} aria-label={t("Open selected city")}>{t("Go")}</button>
+      <Link href="/civic-help/cities" className="col-span-2 inline-flex min-h-11 w-fit items-center text-sm text-accent underline">
+        {t("Browse Civic Help cities")}
+      </Link>
     </form>
   )
 }

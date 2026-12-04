@@ -177,6 +177,7 @@ export const kannada: Readonly<Record<string, string>> = {
   "Bangalore Electricity Supply Company (BESCOM)": "ಬೆಂಗಳೂರು ವಿದ್ಯುತ್ ಸರಬರಾಜು ಕಂಪನಿ (ಬೆಸ್ಕಾಂ)",
   "Language": "ಭಾಷೆ",
   "Open selected city": "ಆಯ್ದ ನಗರವನ್ನು ತೆರೆಯಿರಿ",
+  "Browse Civic Help cities": "ನಾಗರಿಕ ನೆರವು ಲಭ್ಯವಿರುವ ನಗರಗಳು",
   "Go": "ಹೋಗಿ",
   "City": "ನಗರ",
   "Civic help": "ನಾಗರಿಕ ನೆರವು",

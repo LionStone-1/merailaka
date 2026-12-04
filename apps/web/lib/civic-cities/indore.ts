@@ -41,6 +41,7 @@ export const indoreCivicCity = {
       "City": "शहर",
       "Go": "खोलें",
       "Open selected city": "चुना हुआ शहर खोलें",
+      "Browse Civic Help cities": "नागरिक सहायता वाले शहर देखें",
       "Cities covered": "सेवा वाले शहर",
       "Language": "भाषा",
       "Choose an issue": "समस्या चुनें",

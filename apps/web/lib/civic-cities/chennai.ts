@@ -35,6 +35,7 @@ export const chennaiCivicCity = {
       "City": "நகரம்",
       "Go": "திற",
       "Open selected city": "தேர்ந்தெடுத்த நகரத்தைத் திற",
+      "Browse Civic Help cities": "உதவி கிடைக்கும் நகரங்கள்",
       "Cities covered": "சேவை கிடைக்கும் நகரங்கள்",
       "Language": "மொழி",
       "Choose an issue": "பிரச்சினையைத் தேர்ந்தெடுங்கள்",

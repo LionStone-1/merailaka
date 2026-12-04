@@ -27,9 +27,14 @@ export default async function DelhiPage() {
               <h1 id="delhi-civic-help" className="text-2xl font-bold">File a civic complaint in Delhi</h1>
               <p className="mt-1 text-sm text-ink/75">Choose an issue and find the official channel. Keep your reference for follow-up.</p>
             </div>
-            <Link href="/civic-help?city=delhi#choose-issue" className="inline-flex min-h-11 items-center bg-ink px-4 py-2 text-sm font-semibold text-paper hover:bg-ink/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-              Start a complaint
-            </Link>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <Link href="/civic-help?city=delhi#choose-issue" className="inline-flex min-h-11 items-center bg-ink px-4 py-2 text-sm font-semibold text-paper hover:bg-ink/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                Start a complaint
+              </Link>
+              <Link href="/civic-help/cities" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline">
+                Civic Help in other cities
+              </Link>
+            </div>
           </div>
         </section>
         <DelhiScope>

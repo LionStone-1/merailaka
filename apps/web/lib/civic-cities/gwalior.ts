@@ -11,6 +11,7 @@ const messages = {
   City: "शहर",
   Go: "खोलें",
   "Open selected city": "चुना हुआ शहर खोलें",
+  "Browse Civic Help cities": "नागरिक सहायता वाले शहर देखें",
   "Cities covered": "शामिल शहर",
   Language: "भाषा",
   "My area": "मेरा इलाका",

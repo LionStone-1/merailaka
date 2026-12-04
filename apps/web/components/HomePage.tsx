@@ -922,7 +922,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
                   </div>
                   {isBengaluru && (
                     <>
-                      <Link href="/civic-help#choose-issue" lang={language} aria-label={t("Get help with a civic issue")}
+                      <Link href="/civic-help" lang={language} aria-label={t("Get help with a civic issue")}
                         className="flex min-h-11 shrink-0 items-center border border-ink/55 bg-paper px-2 text-xs font-semibold text-ink hover:bg-paper-muted sm:px-3">
                         {t("Civic help")}
                       </Link>

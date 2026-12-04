@@ -1,0 +1,47 @@
+name: Check Civic Help sources
+
+on:
+  schedule:
+    - cron: '47 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: civic-help-source-checks
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'LionStone-1/merailaka' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Test source checks
+        run: node --test tests/civic-help-source-refresh.test.mjs
+      - name: Check public sources and record freshness
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous_run=$(gh run list --workflow refresh-civic-help-sources.yml --branch "$GITHUB_REF_NAME" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [[ -n "$previous_run" ]]; then
+            gh run download "$previous_run" --name civic-help-source-report --dir "$RUNNER_TEMP/previous"
+          fi
+          args=("$RUNNER_TEMP/civic-help-source-report.json")
+          previous="$RUNNER_TEMP/previous/civic-help-source-report.json"
+          if [[ -s "$previous" ]]; then
+            args+=("$previous")
+          fi
+          node scripts/refresh-civic-help-sources.mjs "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: civic-help-source-report
+          path: ${{ runner.temp }}/civic-help-source-report.json
+          if-no-files-found: error
+          retention-days: 30
