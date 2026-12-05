@@ -22,6 +22,21 @@ test("blocked permissions and unsupported browsers produce a problem rather than
   assert.deepEqual(await requestDeviceLocation({}), { problem: "unsupported" })
 })
 
+test("device errors still resolve when the Permissions API throws and ignore a later fix", async () => {
+  const device = {
+    geolocation: { getCurrentPosition(success, failure) {
+      failure({ code: 1 })
+      success({ coords: { latitude: 12.97, longitude: 77.59 } })
+    } },
+    permissions: { query() { throw new Error("Permissions API unavailable") } },
+  }
+  assert.deepEqual(await requestDeviceLocation(device), { problem: "blocked" })
+  for (const [code, problem] of [[2, "unavailable"], [3, "timeout"]]) {
+    const geolocation = { getCurrentPosition(_success, failure) { failure({ code }) } }
+    assert.deepEqual(await requestDeviceLocation({ geolocation }), { problem })
+  }
+})
+
 test("Bengaluru polygon lookup identifies both ward and corporation and declines uncovered points", () => {
   const feature = currentWardFeatureAt(features, 12.920864, 77.602676)
   assert.ok(feature)

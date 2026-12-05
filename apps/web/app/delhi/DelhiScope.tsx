@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState, useTransition, type Dispatch, type ReactNode, type SetStateAction } from "react"
 import { useRouter } from "next/navigation"
+import { useMapLocation } from "@/hooks/use-map-location"
 import { DELHI_REFRESH_MS, shouldCheckDelhiUpdates, type DelhiAreaCode } from "@/lib/delhi-explorer"
 import { useCityLanguage } from "@/lib/use-city-language"
 import { delhiHindi } from "@/lib/delhi-hindi"
@@ -9,6 +10,7 @@ import { delhiHindi } from "@/lib/delhi-hindi"
 type Selected = { code: DelhiAreaCode; name: string; hindi?: string } | null
 const Scope = createContext<{
   selected: Selected; setSelected: Dispatch<SetStateAction<Selected>>;
+  location: ReturnType<typeof useMapLocation>;
   hindi: boolean; changeLanguage: (hindi: boolean) => void; t: (text: string) => string
 } | null>(null)
 
@@ -20,9 +22,10 @@ export function useDelhiScope() {
 
 export function DelhiScope({ children }: { children: ReactNode }) {
   const [selected, setSelected] = useState<Selected>(null)
+  const location = useMapLocation()
   const { useLocalLanguage: hindi, changeLocalLanguage: changeLanguage } = useCityLanguage("delhi", "hi")
   const t = (text: string) => hindi ? delhiHindi[text] ?? text : text
-  return <Scope.Provider value={{ selected, setSelected, hindi, changeLanguage, t }}>{children}</Scope.Provider>
+  return <Scope.Provider value={{ selected, setSelected, location, hindi, changeLanguage, t }}>{children}</Scope.Provider>
 }
 
 function DelhiRefresh() {
@@ -60,7 +63,7 @@ function DelhiRefresh() {
 }
 
 export function DelhiScopedContent({ city, area }: { city: ReactNode; area: ReactNode }) {
-  const { selected, setSelected } = useDelhiScope()
+  const { selected, setSelected, location } = useDelhiScope()
   return (
     <section id="delhi-overview" aria-labelledby="delhi-overview-heading" className="space-y-4">
       <header className="border-b border-ink/20 pb-3">
@@ -69,7 +72,10 @@ export function DelhiScopedContent({ city, area }: { city: ReactNode; area: Reac
           <h2 id="delhi-overview-heading" className="text-2xl font-bold" aria-live="polite">{selected?.name ?? "All Delhi"}
             {selected?.hindi && <span lang="hi" className="ml-2 text-lg font-normal">{selected.hindi}</span>}
           </h2>
-          {selected && <button type="button" className="min-h-11 text-sm font-semibold text-accent underline" onClick={() => setSelected(null)}>Show All Delhi</button>}
+          {selected && <button type="button" className="min-h-11 text-sm font-semibold text-accent underline" onClick={() => {
+            location.cancel()
+            setSelected(null)
+          }}>Show All Delhi</button>}
         </div>
         <DelhiRefresh />
       </header>

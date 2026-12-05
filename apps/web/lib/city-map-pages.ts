@@ -1,4 +1,5 @@
 import { civicCityNames, type CivicHelpCity } from "./civic-cities.ts"
+import type { LocationProblem } from "./ward-location.ts"
 
 export const cityMapPaths = {
   bengaluru: "/",
@@ -8,6 +9,64 @@ export const cityMapPaths = {
   gwalior: "/gwalior",
   indore: "/indore",
 } as const satisfies Record<CivicHelpCity, string>
+
+type ConstituencyLocationLabels = {
+  locate: string
+  locating: string
+  manual: string
+  problems: Record<LocationProblem, string>
+}
+
+export const constituencyLocationLabels: Record<"en" | "hi" | "mr" | "ta", ConstituencyLocationLabels> = {
+  en: {
+    locate: "My location", locating: "Finding location…", manual: "Choose a constituency from the list or map.",
+    problems: {
+      blocked: "Location is blocked in your browser or phone settings.",
+      dismissed: "Location wasn’t shared.",
+      unavailable: "Your device couldn’t find your location.",
+      timeout: "Finding your location took too long.",
+      unsupported: "This browser can’t share location.",
+      outside: "We couldn’t match your location to a constituency on this map.",
+      lookup: "We couldn’t check the constituency boundaries.",
+    },
+  },
+  hi: {
+    locate: "मेरी जगह", locating: "जगह ढूँढ रहे हैं…", manual: "सूची या नक्शे से लोकसभा क्षेत्र चुनें।",
+    problems: {
+      blocked: "ब्राउज़र या फ़ोन की सेटिंग में जगह साझा करने की अनुमति बंद है।",
+      dismissed: "आपकी जगह साझा नहीं हुई।",
+      unavailable: "आपके डिवाइस को आपकी जगह नहीं मिली।",
+      timeout: "आपकी जगह ढूँढने में बहुत समय लगा।",
+      unsupported: "यह ब्राउज़र आपकी जगह साझा नहीं कर सकता।",
+      outside: "इस नक्शे पर आपकी जगह किसी लोकसभा क्षेत्र से नहीं मिली।",
+      lookup: "हम लोकसभा क्षेत्रों की सीमाएँ जाँच नहीं पाए।",
+    },
+  },
+  mr: {
+    locate: "माझे स्थान", locating: "स्थान शोधत आहोत…", manual: "यादीतून किंवा नकाशावरून लोकसभा मतदारसंघ निवडा.",
+    problems: {
+      blocked: "ब्राउझर किंवा फोनच्या सेटिंगमध्ये स्थान शेअर करण्याची परवानगी बंद आहे.",
+      dismissed: "तुमचे स्थान शेअर झाले नाही.",
+      unavailable: "तुमच्या उपकरणाला तुमचे स्थान सापडले नाही.",
+      timeout: "तुमचे स्थान शोधण्यास खूप वेळ लागला.",
+      unsupported: "हा ब्राउझर स्थान शेअर करू शकत नाही.",
+      outside: "या नकाशावरील कोणत्याही लोकसभा मतदारसंघाशी तुमचे स्थान जुळले नाही.",
+      lookup: "लोकसभा मतदारसंघांच्या सीमा तपासता आल्या नाहीत.",
+    },
+  },
+  ta: {
+    locate: "எனது இருப்பிடம்", locating: "இருப்பிடம் தேடப்படுகிறது…", manual: "பட்டியலிலோ வரைபடத்திலோ ஒரு மக்களவைத் தொகுதியைத் தேர்ந்தெடுங்கள்.",
+    problems: {
+      blocked: "உலாவி அல்லது தொலைபேசி அமைப்புகளில் இருப்பிடப் பகிர்வு தடுக்கப்பட்டுள்ளது.",
+      dismissed: "உங்கள் இருப்பிடம் பகிரப்படவில்லை.",
+      unavailable: "உங்கள் சாதனத்தால் உங்கள் இருப்பிடத்தைக் கண்டறிய முடியவில்லை.",
+      timeout: "உங்கள் இருப்பிடத்தைக் கண்டறிய அதிக நேரம் எடுத்தது.",
+      unsupported: "இந்த உலாவியால் இருப்பிடத்தைப் பகிர முடியவில்லை.",
+      outside: "இந்த வரைபடத்திலுள்ள எந்த மக்களவைத் தொகுதியுடனும் உங்கள் இருப்பிடம் பொருந்தவில்லை.",
+      lookup: "மக்களவைத் தொகுதி எல்லைகளைச் சரிபார்க்க முடியவில்லை.",
+    },
+  },
+}
 
 type MapLabels = {
   city: string

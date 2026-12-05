@@ -14,14 +14,14 @@ import { OLD_WARD_NUMBERS_LABEL, WardFinder, coveringCurrentWards, type Covering
 import ReportSheet from "@/components/shared/ReportSheet"
 import { MapLayerPicker, type PickerLegend } from "@/components/shared/MapLayerPicker"
 import { PageHeader } from "@/components/shared/PageHeader"
-import { CityCivicIntro } from "@/components/city-map/CityCivicIntro"
+import { CityCivicIntro, cityControl } from "@/components/city-map/CityCivicIntro"
 import { CityLocalServices } from "@/components/city-map/CityLocalServices"
-import { cityServices, cityServicesEnglish } from "@/lib/city-services"
+import { useMapLocation } from "@/hooks/use-map-location"
 import { getCity } from "@/lib/cities"
 import { MAP_LAYERS, getLayer } from "@/lib/map-layers"
 import type { ChoroplethData } from "@/components/MapView"
 import { currentWardFeatureAt, currentWardMeta, currentWardPinResult, featureContains, type CurrentWardMeta } from "@/lib/current-ward"
-import { locationProblemCopy, requestDeviceLocation, type LocationProblem } from "@/lib/ward-location"
+import { locationProblemCopy } from "@/lib/ward-location"
 import { withDeadline } from "@/lib/deadline-fetch"
 import { GBA_CROSSWALK_URL, MATERIAL_OVERLAP, gbaWardKey, indexGbaCrosswalk, type GbaCrosswalkArtifact, type GbaCrosswalkRow } from "@/lib/gba-crosswalk"
 import Link from "next/link"
@@ -243,15 +243,9 @@ export default function HomePage({ host = "" }: { host?: string }) {
   const [pinLoading, setPinLoading]   = useState(false)
   const [showCard, setShowCard]       = useState(false)
   const [outOfBounds, setOutOfBounds] = useState(false)
-  const [geoProblem, setGeoProblem]   = useState<LocationProblem | null>(null)
   const [locationWard, setLocationWard] = useState(false)
-  const locationRequest = useRef(0)
-  const cancelLocationRequest = useCallback(() => {
-    locationRequest.current += 1
-    setGeoLoading(false)
-    setGeoProblem(null)
-  }, [])
-  const [geoLoading, setGeoLoading]   = useState(false)
+  const [locationFromIntro, setLocationFromIntro] = useState(false)
+  const { locate, cancel: cancelLocationRequest, locating: geoLoading, problem: geoProblem } = useMapLocation()
   const [showReport, setShowReport]     = useState(false)
   const [reportPickMode, setReportPickMode] = useState(false)
   const [reportLat, setReportLat]       = useState<number | null>(null)
@@ -272,6 +266,10 @@ export default function HomePage({ host = "" }: { host?: string }) {
   const alignMapStage = useCallback(() => {
     mapRootRef.current?.scrollIntoView({ block: "start" })
   }, [])
+  const replaceSearch = useCallback((search: string) => {
+    if (search === window.location.search) return
+    window.history.replaceState(null, "", `${window.location.pathname}${search}${window.location.hash}`)
+  }, [])
   // The ward the ?report= deep link opened; ?report= stays in the URL only
   // while that ward is the one on screen.
   const reportResultRef = useRef<PinResult | null>(null)
@@ -291,6 +289,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
   const cancelPickButton = useRef<HTMLButtonElement>(null)
 
   function openReportChoices() {
+    cancelLocationRequest()
     alignMapStage()
     if (actionsOpen) actionsToggleRef.current?.focus()
     setActionsOpen(false)
@@ -368,7 +367,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
     if (activeLayer) params.set("layer", activeLayer)
     else params.delete("layer")
     const qs = params.toString()
-    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname)
+    replaceSearch(qs ? `?${qs}` : "")
 
     if (!activeLayer) {
       setLayerValues(null)
@@ -392,7 +391,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
         setLayerLoading(false)
       })
     return () => { cancelled = true }
-  }, [activeLayer, activeCity.id])
+  }, [activeLayer, activeCity.id, replaceSearch])
 
   const choropleth: ChoroplethData | null = useMemo(() => {
     const meta = getLayer(activeLayer)
@@ -528,6 +527,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
   // "Old ward numbers" and former-ward search hits open a current ward exactly
   // as picking it in search does (its published centre, then the map lookup).
   const selectCurrentWard = async (corporationId: number, wardNo: number) => {
+    cancelLocationRequest()
     const options = wardOptions.length > 0
       ? wardOptions
       : wardOptionsFrom(await loadWardCollection().catch(() => ({ features: [] })))
@@ -684,11 +684,6 @@ export default function HomePage({ host = "" }: { host?: string }) {
     }
   }, [cancelLocationRequest, alignMapStage])
 
-  const replaceSearch = useCallback((search: string) => {
-    if (search === window.location.search) return
-    window.history.replaceState(null, "", `${window.location.pathname}${search}${window.location.hash}`)
-  }, [])
-
   // The URL names the open ward, so a reload or a copied address reopens it.
   // replaceState, not push: stepping through wards should not fill history.
   useEffect(() => {
@@ -744,30 +739,18 @@ export default function HomePage({ host = "" }: { host?: string }) {
     }
   }, [showCard])
 
-  const handleFindMyWard = useCallback(async () => {
-    const request = ++locationRequest.current
-    setGeoLoading(true)
-    setGeoProblem(null)
-    try {
-      const location = await requestDeviceLocation(navigator)
-      if (request !== locationRequest.current) return
-      if ("problem" in location) {
-        setGeoProblem(location.problem)
-        return
-      }
-      const { lat, lng } = location
+  function handleFindMyWard(fromIntro: boolean) {
+    setLocationFromIntro(fromIntro)
+    void locate(async ({ lat, lng }, signal) => {
       const collection = await withDeadline(loadWardCollection(), 10_000)
-      if (request !== locationRequest.current) return
-      if (!collection.features?.length) throw new Error("Ward boundaries unavailable")
+      if (signal.aborted) return
+      if (!collection.features?.length) return "lookup"
       const feature = currentWardFeatureAt(collection.features, lat, lng)
-      if (!feature) {
-        setGeoProblem("outside")
-        return
-      }
+      if (!feature) return "outside"
       const ward = currentWardMeta(feature)
-      if (!ward || ward.gba_corporation_id == null || ward.gba_ward_no == null) throw new Error("Invalid ward identity")
+      if (!ward || ward.gba_corporation_id == null || ward.gba_ward_no == null) return "lookup"
       const crosswalk = await withDeadline(loadGbaCrosswalk(), 5_000).catch(() => null)
-      if (request !== locationRequest.current) return
+      if (signal.aborted) return
       const row = crosswalk && indexGbaCrosswalk(crosswalk).get(gbaWardKey(ward.gba_corporation_id, ward.gba_ward_no))
       const meta = currentWardMeta(feature, row || undefined, crosswalk?.version) ?? ward
       const centre = wardOptionsFrom({ features: [feature] })[0]
@@ -781,23 +764,40 @@ export default function HomePage({ host = "" }: { host?: string }) {
       setOutOfBounds(false)
       setPinLoading(false)
       setShowCard(true)
-    } catch {
-      if (request === locationRequest.current) setGeoProblem("lookup")
-    } finally {
-      if (request === locationRequest.current) setGeoLoading(false)
-    }
-  }, [activeCity.id, loadWardCollection, loadGbaCrosswalk, alignMapStage])
+    })
+  }
+
+  function openWardSearch() {
+    cancelLocationRequest()
+    alignMapStage()
+    setSearchOpen(true)
+  }
+
+  const locationMessage = geoProblem
+    ? t(locationProblemCopy(geoProblem))
+    : geoLoading ? t("Finding your Bengaluru ward…") : ""
 
   return (
-    <div className="fixed inset-0 overflow-y-auto bg-paper-canvas text-ink">
+    <main className="fixed inset-0 overflow-y-auto bg-paper-canvas text-ink">
       {isBengaluru && (
         <CityCivicIntro city="bengaluru" title={t("Bengaluru")}
           guide={t("Choose an issue and find the official channel. Keep your reference for follow-up.")}
-          complaintLabel={t("Start a complaint")} localServicesLabel={(language === "kn" ? cityServices.bengaluru : cityServicesEnglish).title}
+          complaintLabel={t("Start a complaint")}
           languageLabel={t("Language")} locale={{ id: "kn", label: "ಕನ್ನಡ" }}
-          useLocalLanguage={language === "kn"} changeLocalLanguage={value => changeLanguage(value ? "kn" : "en")} />
+          useLocalLanguage={language === "kn"} changeLocalLanguage={value => changeLanguage(value ? "kn" : "en")}
+          onFollowLink={cancelLocationRequest}>
+          <button type="button" className="min-h-11 text-sm font-semibold text-accent underline" onClick={openWardSearch}>
+            {t("Find your ward")}
+          </button>
+          <button type="button" className={cityControl} disabled={geoLoading} onClick={() => handleFindMyWard(true)}>
+            {t(geoLoading && locationFromIntro ? "Locating..." : "My location")}
+          </button>
+          <p role="status" className={locationFromIntro && geoProblem ? "basis-full text-sm text-ink/75" : "sr-only"}>
+            {locationFromIntro && locationMessage}
+          </p>
+        </CityCivicIntro>
       )}
-    <main id="city-map" aria-labelledby="bengaluru-map-title" ref={mapRootRef}
+    <section id="city-map" aria-labelledby="bengaluru-map-title" ref={mapRootRef}
       className="signal-map city-map relative flex h-dvh overflow-hidden bg-paper-canvas text-ink [contain:paint]">
 
       <h2 id="bengaluru-map-title" lang={language} className="sr-only">{isBengaluru ? t("Bengaluru wards") : `${activeCity.name} wards`}</h2>
@@ -959,7 +959,7 @@ export default function HomePage({ host = "" }: { host?: string }) {
                     i
                   </a>
                   <button
-                    onClick={() => setSearchOpen(true)}
+                    onClick={openWardSearch}
                     className={`items-center justify-center w-11 h-11 bg-paper border border-ink/55 text-ink hover:bg-paper-muted transition-colors ${activeLayer || showCard ? "flex" : "hidden sm:flex"}`}
                     lang={language}
                     aria-label={t(hasProjects ? "Search wards and projects" : "Search wards")}
@@ -990,17 +990,17 @@ export default function HomePage({ host = "" }: { host?: string }) {
                 className="pointer-events-auto w-[min(420px,calc(100vw-1.75rem))] sm:w-[min(420px,calc(100vw-26rem))]"
               />
             )}
-            <p lang={language} role="status" className={geoProblem ? "pointer-events-auto max-w-[calc(100vw-7.5rem)] bg-paper border border-ink/55 px-3 py-2 text-xs leading-snug text-ink/85" : "sr-only"}>
-              {t(geoProblem ? locationProblemCopy(geoProblem) : geoLoading ? "Finding your Bengaluru ward…" : "")}
+            <p lang={language} role="status" className={!locationFromIntro && geoProblem ? "pointer-events-auto max-w-[calc(100vw-7.5rem)] bg-paper border border-ink/55 px-3 py-2 text-xs leading-snug text-ink/85" : "sr-only"}>
+              {!locationFromIntro && locationMessage}
             </p>
             <div lang={language} className="pointer-events-auto max-w-[calc(100vw-7.5rem)] border border-ink bg-paper">
-              <button type="button" onClick={() => setSearchOpen(true)}
+              <button type="button" onClick={openWardSearch}
                 className="flex min-h-11 w-full flex-wrap items-center justify-center gap-x-2 border-b border-ink/20 px-3 py-2 text-sm font-semibold text-ink hover:bg-paper-muted">
                 {t("Find your ward")} <span className="text-xs font-normal text-ink/70">{t("Search by name")}</span>
               </button>
               <div className="flex items-stretch justify-center">
               <button
-                onClick={handleFindMyWard}
+                onClick={() => handleFindMyWard(false)}
                 disabled={geoLoading}
                 className="
                   signal-primary-action flex shrink-0 items-center gap-2 min-h-11 px-3
@@ -1248,12 +1248,12 @@ export default function HomePage({ host = "" }: { host?: string }) {
           onSubmitted={() => setReportRefresh(r => r + 1)}
         />
       )}
-    </main>
+    </section>
     {isBengaluru && (
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
         <CityLocalServices city="bengaluru" language={language} />
       </div>
     )}
-    </div>
+    </main>
   )
 }

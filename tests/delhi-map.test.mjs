@@ -29,8 +29,8 @@ test("each Delhi seat links to its checked-in Sansad representative record", () 
 })
 
 test("the regional fit leaves room for the map controls and selection card", () => {
-  assert.deepEqual(regionalMapPadding(550), { paddingTopLeft: [16, 134], paddingBottomRight: [16, 116] })
-  assert.deepEqual(regionalMapPadding(900), { paddingTopLeft: [24, 152], paddingBottomRight: [24, 136] })
+  assert.deepEqual(regionalMapPadding(550), { paddingTopLeft: [16, 216], paddingBottomRight: [16, 116] })
+  assert.deepEqual(regionalMapPadding(900), { paddingTopLeft: [24, 228], paddingBottomRight: [24, 136] })
 })
 
 test("the shared map keeps all India features when no scope is specified", () => {

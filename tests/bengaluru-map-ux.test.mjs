@@ -19,6 +19,7 @@ import { MATERIAL_OVERLAP } from "../apps/web/lib/gba-crosswalk.ts"
 
 const read = path => readFileSync(new URL(`../apps/web/${path}`, import.meta.url), "utf8").replaceAll("\r\n", "\n")
 const home = read("components/HomePage.tsx")
+const mapLocation = read("hooks/use-map-location.ts")
 const pulse = read("components/CityPulse.tsx")
 const finder = read("components/WardFinder.tsx")
 const picker = read("components/shared/MapLayerPicker.tsx")
@@ -58,7 +59,7 @@ const { formerWardMatches, wardUrlSearch, normalizeWardName, coveringCurrentWard
 // 1 ─ zoom control and search results never sit under/over header controls
 
 test("zoom buttons sit below the city map header at every width", () => {
-  assert.match(home, /<main[^>]*className="signal-map city-map /)
+  assert.match(home, /<section id="city-map"[^>]*className="signal-map city-map [^"]*\[contain:paint\]/)
   const rule = css.match(/\.city-map \.leaflet-top\.leaflet-right\s*\{([^}]*)\}/)
   assert.ok(rule, "missing .city-map zoom rule")
   const top = Number(rule[1].match(/top:\s*(\d+)px/)?.[1])
@@ -92,7 +93,11 @@ test("finding a ward is one line: my location, or tap the map", () => {
   // the line and its failure message stay clear of the phone "…" button
   assert.equal(home.match(/max-w-\[calc\(100vw-7\.5rem\)\]/g)?.length, 2)
   assert.match(home, /role="status"/)
-  assert.match(home, /setGeoProblem\(null\)/)
+  assert.match(home, /onClick=\{\(\) => handleFindMyWard\(true\)\}/)
+  assert.match(home, /onClick=\{\(\) => handleFindMyWard\(false\)\}/)
+  assert.match(home, /function openWardSearch\(\) \{\s*cancelLocationRequest\(\)/)
+  assert.match(mapLocation, /const cancel = useCallback\(\(\) => \{[\s\S]*?request\.current\?\.abort\(\)[\s\S]*?setProblem\(null\)/)
+  assert.match(mapLocation, /await requestDeviceLocation\(navigator\)\s*if \(signal\.aborted\) return/)
 })
 
 test("a refused location says whether it was blocked, dismissed, unavailable or slow", () => {
@@ -130,7 +135,8 @@ test("wardUrlSearch removes the ward on close, and ?report= unless it is the ope
 })
 
 test("HomePage syncs the URL with replaceState and keeps every deep-link handler", () => {
-  assert.match(home, /replaceState\(null, "", `\$\{window\.location\.pathname\}\$\{search\}/)
+  assert.match(home, /replaceState\(null, "", `\$\{window\.location\.pathname\}\$\{search\}\$\{window\.location\.hash\}`\)/)
+  assert.match(home, /params\.delete\("layer"\)[\s\S]*?replaceSearch\(qs \? `\?\$\{qs\}` : ""\)/)
   assert.match(home, /const handleClose = useCallback\(\(\) => \{[\s\S]*?replaceSearch\(wardUrlSearch\(window\.location\.search, null\)\)/)
   for (const param of ['"report"', '"ward"', '"gba_corporation"', '"gba_ward"']) {
     assert.match(home, new RegExp(`searchParams\\.get\\(${param}\\)`))

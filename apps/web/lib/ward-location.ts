@@ -36,10 +36,15 @@ export function requestDeviceLocation(device: Partial<Pick<Navigator, "geolocati
         finish({ lat: coords.latitude, lng: coords.longitude })
       }, async error => {
         const elapsed = Date.now() - started
-        const permission = error.code === 1
-          ? await device.permissions?.query({ name: "geolocation" }).then(status => status.state, () => null)
-          : null
-        finish({ problem: locationProblem(error.code, permission ?? null, elapsed) })
+        let permission: string | null = null
+        if (error.code === 1) {
+          try {
+            permission = (await device.permissions?.query({ name: "geolocation" }))?.state ?? null
+          } catch {
+            // Geolocation errors are still usable if the Permissions API is unavailable.
+          }
+        }
+        finish({ problem: locationProblem(error.code, permission, elapsed) })
       }, { timeout: 10_000, maximumAge: 0 })
     } catch {
       finish({ problem: "unavailable" })

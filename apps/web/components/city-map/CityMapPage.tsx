@@ -6,8 +6,9 @@ import { useCallback, useMemo, useRef, useState } from "react"
 import "leaflet/dist/leaflet.css"
 import type { ConstituencyMapActions, PcFeatureProps } from "@/components/india/IndiaMapView"
 import { PageHeader } from "@/components/shared/PageHeader"
+import { useMapLocation } from "@/hooks/use-map-location"
 import { civicCityDetails, civicCityNames } from "@/lib/civic-cities"
-import { cityMapLabels, cityMaps, type StreetMapCity } from "@/lib/city-map-pages"
+import { cityMapLabels, cityMaps, constituencyLocationLabels, type StreetMapCity } from "@/lib/city-map-pages"
 import { cityServices, cityServicesEnglish } from "@/lib/city-services"
 import { useCityLanguage } from "@/lib/use-city-language"
 import { indiaHref } from "@/lib/host-routing"
@@ -25,6 +26,8 @@ export function CityMapPage({ city }: { city: StreetMapCity }) {
   const servicesTitle = (useLocalLanguage ? cityServices[city] : cityServicesEnglish).title
   const name = labels.city || civicCityNames[city]
   const language = useLocalLanguage ? locale.id : "en"
+  const locationLabels = constituencyLocationLabels[language]
+  const { locate, cancel: cancelLocation, locating, problem } = useMapLocation()
   const [features, setFeatures] = useState<PcFeatureProps[] | null>(null)
   const [mapReady, setMapReady] = useState(false)
   const [imageryAvailable, setImageryAvailable] = useState<boolean | null>(null)
@@ -44,14 +47,22 @@ export function CityMapPage({ city }: { city: StreetMapCity }) {
     return seat ? (useLocalLanguage ? seat.localName : seat.name) : feature.pc_name
   }, [config, useLocalLanguage])
 
+  function locateConstituency() {
+    void locate(({ lat, lng }) => {
+      const seat = focusRef.current?.constituencyAt(lat, lng)
+      if (!seat) return "outside"
+      setSelectedCode(seat.pc_code)
+      focusRef.current?.focus(seat.pc_code)
+    })
+  }
+
   return (
     <div lang={language} className="fixed inset-0 overflow-y-auto bg-paper-canvas text-ink">
       <main>
-        <CityCivicIntro city={city} width="max-w-4xl" title={name} guide={labels.complaintGuide} complaintLabel={labels.help}
-          localServicesLabel={servicesTitle}
+        <CityCivicIntro city={city} title={name} guide={labels.complaintGuide} complaintLabel={labels.help}
           languageLabel={useLocalLanguage ? locale.messages.Language : "Language"} locale={locale}
-          useLocalLanguage={useLocalLanguage} changeLocalLanguage={changeLocalLanguage}>
-          {details.areaLink && <a href={details.areaLink.url}
+          useLocalLanguage={useLocalLanguage} changeLocalLanguage={changeLocalLanguage} onFollowLink={cancelLocation}>
+          {details.areaLink && <a href={details.areaLink.url} onClick={cancelLocation}
             className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline">{labels.area}</a>}
         </CityCivicIntro>
         <section id="city-map" aria-labelledby="city-map-title" aria-describedby="city-map-hint"
@@ -61,7 +72,10 @@ export function CityMapPage({ city }: { city: StreetMapCity }) {
           </div>
           <div className="absolute inset-0 isolate">
             <MapView values={null} breaks={[]} layer={null} stateFilter={null} region={region}
-              focusRef={focusRef} onSelect={seat => setSelectedCode(seat.pc_code)}
+              focusRef={focusRef} onSelect={seat => {
+                cancelLocation()
+                setSelectedCode(seat.pc_code)
+              }}
               onFeaturesLoaded={setFeatures} onMapReady={() => setMapReady(true)}
               onImageryAvailabilityChange={setImageryAvailable} seatLabel={seatLabel} selectedSeatCode={selectedCode} />
           </div>
@@ -70,6 +84,7 @@ export function CityMapPage({ city }: { city: StreetMapCity }) {
               <span id="city-map-title" className="block font-semibold">{labels.map}</span>
               <select className={cityControl + " mt-1 w-full"} disabled={!choices.length} value={selectedCode}
                 onChange={event => {
+                  cancelLocation()
                   const code = event.target.value
                   setSelectedCode(code)
                   if (code) focusRef.current?.focus(code)
@@ -79,11 +94,17 @@ export function CityMapPage({ city }: { city: StreetMapCity }) {
               </select>
             </label>
             <div className="flex flex-wrap items-center gap-x-4">
+              <button type="button" className={cityControl} disabled={locating || !choices.length} onClick={locateConstituency}>
+                {locating ? locationLabels.locating : locationLabels.locate}
+              </button>
               <button type="button" className="min-h-11 text-sm font-semibold text-accent underline disabled:opacity-60" disabled={!mapReady}
-                onClick={() => { setSelectedCode(""); focusRef.current?.reset() }}>{labels.reset}</button>
-              <a href="#local-services" aria-label={servicesTitle + " ↓"}
+                onClick={() => { cancelLocation(); setSelectedCode(""); focusRef.current?.reset() }}>{labels.reset}</button>
+              <a href="#local-services" onClick={cancelLocation} aria-label={servicesTitle + " ↓"}
                 className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline">{servicesTitle} ↓</a>
             </div>
+            <p role="status" className={problem ? "text-sm text-ink/75" : "sr-only"}>
+              {problem ? `${locationLabels.problems[problem]} ${locationLabels.manual}` : locating ? locationLabels.locating : ""}
+            </p>
             <p role="status" className={features?.length ? "sr-only" : "text-sm text-ink/75"}>
               {features === null ? labels.loading : !features.length ? labels.unavailable : ""}
             </p>
